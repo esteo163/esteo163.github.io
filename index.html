@@ -45,8 +45,10 @@
     .chk-l { display: flex; align-items: center; gap: 10px; font-size: 14px; }
     .chk input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; }
     .chk-v { color: var(--ok); font-weight: 600; font-size: 14px; white-space: nowrap; }
-    .r-hdr { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .r-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 6px; }
+    .inline-inp { width: 95px !important; padding: 6px 9px !important; margin-bottom: 0 !important; text-align: right; font-weight: 600; color: var(--acc) !important; }
     input[type="range"] { width: 100%; accent-color: var(--acc); margin-bottom: 16px; cursor: pointer; }
+    .prog-info { background: var(--inp); border-left: 3px solid var(--acc); padding: 10px 12px; border-radius: 8px; font-size: 12px; color: var(--mut); margin-bottom: 16px; line-height: 1.45; }
     .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--mut); }
     .row.g { color: var(--ok); font-weight: 500; }
     .tot { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; }
@@ -104,18 +106,26 @@
         <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
 
         <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
+        <div class="prog-info" id="progInfo"></div>
+
         <div class="r-hdr">
-          <span>Первоначальный взнос (введите сумму в ₽ или двигайте ползунок)</span>
+          <span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span>
           <span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span>
         </div>
         <input type="number" id="pvRubInput" value="0" min="0" step="10000" placeholder="Сумма первого взноса в ₽" oninput="syncPvFromRub()">
-        <input type="range" id="pv" min="0" max="80" value="30" oninput="syncPvFromPct()">
+        <input type="range" id="pv" min="0" max="85" value="30" oninput="syncPvFromPct()">
 
-        <div class="r-hdr"><span>Срок кредита</span><span id="termLbl">36 мес.</span></div>
-        <input type="range" id="term" min="12" max="84" step="12" value="36" oninput="calc()">
+        <div class="r-hdr">
+          <span>Срок кредита (<span id="termMaxTxt">до 120 мес.</span>)</span>
+          <span id="termLbl" style="color:var(--acc); font-weight:600;">36 мес.</span>
+        </div>
+        <input type="range" id="term" min="12" max="120" step="12" value="36" oninput="calc()">
 
-        <div class="r-hdr"><span>Ставка банка</span><span id="rateLbl">4.5%</span></div>
-        <input type="range" id="rate" min="0.01" max="28" step="0.1" value="4.5" oninput="calc()">
+        <div class="r-hdr">
+          <span>Процентная ставка (от 0,01%)</span>
+          <input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="30" step="0.1" oninput="syncRateFromInp()">
+        </div>
+        <input type="range" id="rate" min="0.01" max="25" step="0.1" value="0.01" oninput="syncRateFromRng()">
       </div>
 
       <div class="card">
@@ -130,6 +140,7 @@
         <div class="cbox">
           <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
           <div class="row"><span>Сумма кредита:</span><span id="rLoan">0 ₽</span></div>
+          <div class="row"><span>Срок и ставка:</span><span id="rTermRate">36 мес. · 0.01%</span></div>
           <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
           <div class="cpay" id="rPay">0 ₽ / мес.</div>
         </div>
@@ -144,14 +155,14 @@
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 
     const CARS = [
-      { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0 },
-      { name: "ESTEO MX · Флагман / Flagship (2.0T 8AT)", price: 4290000, ti: 150000, dir: 250000, sub: 0 },
-      { name: "ESTEO EXLANTIX ET8 · Топ / Top", price: 7690000, ti: 200000, dir: 200000, sub: 500000 },
-      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, ti: 500000, dir: 0, sub: 0 },
-      { name: "ESTEO EXLANTIX ES · Спорт / Sport", price: 6850000, ti: 0, dir: 0, sub: 0 },
-      { name: "ESTEO EXLANTIX ET (2026) · ТОП / TOP", price: 6990000, ti: 200000, dir: 450000, sub: 500000 },
-      { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000 },
-      { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000 }
+      { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
+      { name: "ESTEO MX · Флагман / Flagship (2.0T 8AT)", price: 4290000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
+      { name: "ESTEO EXLANTIX ET8 · Топ / Top", price: 7690000, ti: 200000, dir: 200000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, ti: 500000, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+      { name: "ESTEO EXLANTIX ES · Спорт / Sport", price: 6850000, ti: 0, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+      { name: "ESTEO EXLANTIX ET (2026) · ТОП / TOP", price: 6990000, ti: 200000, dir: 450000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+   { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+      { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" }
     ];
 
     let pvMode = "pct";
@@ -173,6 +184,18 @@
       setOffer("ti", c.ti);
       setOffer("dir", c.dir);
       setOffer("sub", c.sub);
+
+      const pvRange = document.getElementById("pv");
+      pvRange.min = c.minPv;
+      if (+pvRange.value < c.minPv) { pvRange.value = c.minPv; pvMode = "pct"; }
+
+      const termRange = document.getElementById("term");
+      termRange.max = c.maxTerm;
+      if (+termRange.value > c.maxTerm) termRange.value = c.maxTerm;
+
+      document.getElementById("pvMinTxt").innerText = `от ${c.minPv}%`;
+      document.getElementById("termMaxTxt").innerText = `до ${c.maxTerm} мес.`;
+      document.getElementById("progInfo").innerHTML = `Условия программы: ПСК <b>${c.psk}</b> · Ставка <b>от 0,01%</b> · ПВ <b>от ${c.minPv}%</b> · Срок <b>до ${c.maxTerm} мес.</b>`;
       calc();
     }
 
@@ -180,31 +203,27 @@
       const row = document.getElementById("row-" + key);
       const chk = document.getElementById("d_" + key);
       const lbl = document.getElementById("v_" + key);
-      if (val > 0) {
-        row.style.display = "flex";
-        lbl.innerText = "-" + fmt(val);
-      } else {
-        row.style.display = "none";
-        chk.checked = false;
-      }
+      if (val > 0) { row.style.display = "flex"; lbl.innerText = "-" + fmt(val); }
+      else { row.style.display = "none"; chk.checked = false; }
     }
- function syncPvFromPct() { pvMode = "pct"; calc(); }
+
+    function syncPvFromPct() { pvMode = "pct"; calc(); }
     function syncPvFromRub() { pvMode = "rub"; calc(); }
+    function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
+    function syncRateFromInp() {
+      const v = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
+      document.getElementById("rate").value = Math.min(25, v);
+      calc();
+    }
 
     if (localStorage.getItem("esteo_ok") === "1") showApp();
 
     function doLogin() {
       if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) {
-        localStorage.setItem("esteo_ok", "1");
-        showApp();
-      } else {
-        document.getElementById("err").style.display = "block";
-      }
+        localStorage.setItem("esteo_ok", "1"); showApp();
+      } else { document.getElementById("err").style.display = "block"; }
     }
-    function doLogout() {
-      localStorage.removeItem("esteo_ok");
-      location.reload();
-    }
+    function doLogout() { localStorage.removeItem("esteo_ok"); location.reload(); }
     function showApp() {
       document.getElementById("auth").style.display = "none";
       document.getElementById("app").style.display = "block";
@@ -223,7 +242,6 @@
       if (document.getElementById("d_sub").checked) disc += c.sub;
 
       const total = Math.max(0, base + dop - disc);
-
       const pvRange = document.getElementById("pv");
       const pvInput = document.getElementById("pvRubInput");
       let pvRub = 0, pvPct = 0;
@@ -235,19 +253,18 @@
       } else {
         pvRub = Math.min(total, Math.max(0, +pvInput.value || 0));
         pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0;
-        pvRange.value = Math.min(80, pvPct);
+        pvRange.value = Math.min(85, Math.max(c.minPv, pvPct));
       }
 
       const term = +document.getElementById("term").value;
-      const rate = +document.getElementById("rate").value;
+      const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
 
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
-      document.getElementById("rateLbl").innerText = rate + "%";
 
       const loan = Math.max(0, total - pvRub);
       const r = rate / 100 / 12;
-      const pay = loan === 0 ? 0 : (r === 0 ? loan / term : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1));
+      const pay = loan === 0 ? 0 : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
 
       document.getElementById("rBase").innerText = fmt(base);
       document.getElementById("rDop").innerText = fmt(dop);
@@ -255,6 +272,7 @@
       document.getElementById("rTotal").innerText = fmt(total);
       document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
       document.getElementById("rLoan").innerText = fmt(loan);
+      document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
       document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
     }
 
@@ -267,6 +285,7 @@
         "Итоговая стоимость: " + document.getElementById("rTotal").innerText,
         "Первоначальный взнос: " + document.getElementById("rPv").innerText,
         "Сумма кредита: " + document.getElementById("rLoan").innerText,
+        "Условия: " + document.getElementById("rTermRate").innerText,
         "Ежемесячный платёж: " + document.getElementById("rPay").innerText
       ].join("\n");
       navigator.clipboard.writeText(txt).then(() => {
