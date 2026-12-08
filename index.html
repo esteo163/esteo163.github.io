@@ -1,192 +1,272 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESTEO · Отдел продаж</title>
-<style>
-  :root {
-    --bg: #0f1115; --card: #181b21; --inp: #22262f; --brd: #2e3440;
-    --txt: #f3f4f6; --mut: #9ca3af; --acc: #c8a46e; --ok: #10b981; --err: #ef4444;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--txt); min-height: 100vh; display: flex; flex-direction: column; }
-  #auth { margin: auto; width: 100%; max-width: 380px; padding: 20px; }
-  .card { background: var(--card); border: 1px solid var(--brd); border-radius: 16px; padding: 28px; }
-  .logo-box { text-align: center; margin-bottom: 18px; }
-  .logo-box img { max-height: 44px; max-width: 180px; object-fit: contain; }
-  h2 { font-size: 19px; text-align: center; margin-bottom: 6px; }
-  .sub { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 20px; }
-  label { display: block; font-size: 13px; color: var(--mut); margin-bottom: 6px; }
-  input[type="text"], input[type="password"], input[type="number"], select {
-    width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt);
-    padding: 11px 13px; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 14px;
-  }
-  input:focus, select:focus { border-color: var(--acc); }
-  .btn {
-    width: 100%; background: var(--acc); color: #0f1115; font-weight: 600; font-size: 15px;
-    padding: 12px; border: none; border-radius: 10px; cursor: pointer;
-  }
-  .btn:hover { opacity: 0.9; }
-  .err { color: var(--err); font-size: 13px; text-align: center; margin-top: 10px; display: none; }
-  #app { display: none; max-width: 1050px; width: 100%; margin: 0 auto; padding: 20px 16px; }
-  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--brd); margin-bottom: 20px; }
-  .hdr-left { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--acc); }
-  .hdr-left img { height: 32px; object-fit: contain; }
-  .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
-  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
-  .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
-  .chk {
-    display: flex; justify-content: space-between; align-items: center; background: var(--inp);
-    padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; cursor: pointer;
-  }
-  .chk-l { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-  .chk input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; }
-  .chk-v { color: var(--ok); font-weight: 600; font-size: 14px; }
-  .r-hdr { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  input[type="range"] { width: 100%; accent-color: var(--acc); margin-bottom: 14px; }
-  .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--mut); }
-  .row.g { color: var(--ok); font-weight: 500; }
-  .tot { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; }
-  .price { font-size: 28px; font-weight: 700; margin: 4px 0 14px; }
-  .cbox { background: rgba(200,164,110,0.1); border: 1px solid rgba(200,164,110,0.3); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-  .cpay { font-size: 21px; font-weight: 700; color: var(--acc); margin-top: 4px; }
-  .toast { text-align: center; font-size: 13px; color: var(--ok); margin-top: 8px; opacity: 0; transition: 0.3s; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTEO · Отдел продаж</title>
+  <style>
+    :root {
+      --bg: #0f1115; --card: #181b21; --inp: #22262f; --brd: #2e3440;
+      --txt: #f3f4f6; --mut: #9ca3af; --acc: #c8a46e; --acc-h: #dfb980;
+      --ok: #10b981; --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--txt); min-height: 100vh; display: flex; flex-direction: column; }
+    #auth { margin: auto; width: 100%; max-width: 400px; padding: 20px; }
+    .card { background: var(--card); border: 1px solid var(--brd); border-radius: 16px; padding: 28px; }
+    .logo-box { text-align: center; margin-bottom: 16px; }
+    .logo-box img { max-height: 44px; max-width: 180px; }
+    h2 { font-size: 19px; text-align: center; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 22px; }
+    label { display: block; font-size: 13px; color: var(--mut); margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt);
+      padding: 11px 13px; border-radius: 10px; font-size: 14px; outline: none; margin-bottom: 14px;
+    }
+    input:focus, select:focus { border-color: var(--acc); }
+    .btn {
+      width: 100%; background: var(--acc); color: #0f1115; font-weight: 600; font-size: 15px;
+      padding: 12px; border: none; border-radius: 10px; cursor: pointer;
+    }
+    .btn:hover { background: var(--acc-h); }
+    .err { color: var(--err); font-size: 13px; text-align: center; margin-top: 10px; display: none; }
+    #app { display: none; max-width: 1080px; width: 100%; margin: 0 auto; padding: 20px 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--brd); margin-bottom: 20px; }
+    .h-left { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--acc); }
+    .h-left img { height: 30px; }
+    .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
+    .chk {
+      display: flex; justify-content: space-between; align-items: center; background: var(--inp);
+      padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; cursor: pointer;
+    }
+    .chk-l { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; }
+    .chk-v { color: var(--ok); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    .r-hdr { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); margin-bottom: 16px; cursor: pointer; }
+    .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--mut); }
+    .row.g { color: var(--ok); font-weight: 500; }
+    .tot { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; }
+    .price { font-size: 28px; font-weight: 700; margin: 4px 0 14px; }
+    .cbox { background: rgba(200,164,110,0.1); border: 1px solid rgba(200,164,110,0.3); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .cpay { font-size: 21px; font-weight: 700; color: var(--acc); margin-top: 4px; }
+    .toast { text-align: center; font-size: 13px; color: var(--ok); margin-top: 8px; opacity: 0; transition: 0.3s; }
+  </style>
 </head>
 <body>
 
-<div id="auth">
-  <div class="card">
-    <div class="logo-box"><img src="logo.png" alt="ESTEO" onerror="this.style.display='none'"></div>
-    <h2>ESTEO · Отдел продаж</h2>
-    <div class="sub">Вход только для сотрудников</div>
-    <label>Логин</label>
-    <input type="text" id="login" placeholder="Введите логин">
-    <label>Пароль</label>
-    <input type="password" id="pass" placeholder="Введите пароль">
-    <button class="btn" onclick="doLogin()">Войти в калькулятор</button>
-    <div class="err" id="err">Неверный логин или пароль</div>
-  </div>
-</div>
-
-<div id="app">
-  <header>
-    <div class="hdr-left">
-      <img src="logo.png" alt="ESTEO" onerror="this.style.display='none'">
-      <span>Калькулятор сделок</span>
-    </div>
-    <button class="out-btn" onclick="doLogout()">Выйти</button>
-  </header>
-
-  <div class="grid">
+  <div id="auth">
     <div class="card">
-      <div class="ptitle">1. Автомобиль и программы выгоды</div>
-      <label>Модель и комплектация</label>
-      <select id="car" onchange="calc()">
-        <option value="2490000">ESTEO 33M · Comfort (2 490 000 ₽)</option>
-        <option value="2750000">ESTEO 33M · Luxe (2 750 000 ₽)</option>
-        <option value="3150000">ESTEO 51M · Prestige (3 150 000 ₽)</option>
-        <option value="3490000">ESTEO 51M · Flagship (3 490 000 ₽)</option>
-        <option value="3890000">ESTEO 51T · AWD Max (3 890 000 ₽)</option>
-      </select>
-
-      <label class="chk"><span class="chk-l"><input type="checkbox" id="d1" value="150000" onchange="calc()">Выгода по Трейд-ин</span><span class="chk-v">-150 000 ₽</span></label>
-      <label class="chk"><span class="chk-l"><input type="checkbox" id="d2" value="120000" onchange="calc()">Выгода по программе ESTEO Finance</span><span class="chk-v">-120 000 ₽</span></label>
-      <label class="chk"><span class="chk-l"><input type="checkbox" id="d3" value="80000" onchange="calc()">Прямая выгода от дилера</span><span class="chk-v">-80 000 ₽</span></label>
-
-      <label style="margin-top:12px">Дополнительное оборудование (₽)</label>
-      <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
-
-      <div class="ptitle" style="margin-top:18px">2. Параметры кредита</div>
-      <div class="r-hdr"><span>Первоначальный взнос</span><b id="pvLbl">30%</b></div>
-      <input type="range" id="pv" min="0" max="80" step="5" value="30" oninput="calc()">
-
-      <div class="r-hdr"><span>Срок кредита</span><b id="termLbl">60 мес.</b></div>
-      <input type="range" id="term" min="12" max="84" step="12" value="60" oninput="calc()">
-
-      <div class="r-hdr"><span>Ставка банка</span><b id="rateLbl">0.01%</b></div>
-      <input type="range" id="rate" min="0.01" max="25" step="0.5" value="0.01" oninput="calc()">
-    </div>
-
-    <div class="card">
-      <div class="ptitle">Итоговый расчёт для клиента</div>
-      <div class="row"><span>Базовая цена (РРЦ):</span><span id="rBase">0 ₽</span></div>
-      <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
-      <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">0 ₽</span></div>
-      <div class="tot">
-        <div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div>
-        <div class="price" id="rTotal">0 ₽</div>
-      </div>
-      <div class="cbox">
-        <div class="row" style="margin-bottom:4px"><span>Первый взнос:</span><b id="rPv">0 ₽</b></div>
-        <div class="row"><span>Сумма кредита:</span><b id="rLoan">0 ₽</b></div>
-        <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
-        <div class="cpay" id="rPay">0 ₽ / мес.</div>
-      </div>
-      <button class="btn" onclick="copyRes()">Скопировать расчёт для клиента</button>
-      <div class="toast" id="toast">Расчёт скопирован в буфер обмена!</div>
+      <div class="logo-box"><img src="logo.png" alt="ESTEO" onerror="this.style.display='none'"></div>
+      <h2>ESTEO · Отдел продаж</h2>
+      <div class="sub">Вход только для сотрудников</div>
+      <label>Логин</label>
+      <input type="text" id="login" placeholder="Введите логин">
+      <label>Пароль</label>
+      <input type="password" id="pass" placeholder="Введите пароль">
+      <button class="btn" onclick="doLogin()">Войти в калькулятор</button>
+      <div class="err" id="err">Неверный логин или пароль</div>
     </div>
   </div>
-</div>
 
-<script>
-  const USER = "admin", PASS = "esteo163";
-  const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+  <div id="app">
+    <header>
+      <div class="h-left"><img src="logo.png" alt="ESTEO" onerror="this.style.display='none'"><span>Калькулятор сделок</span></div>
+      <button class="out-btn" onclick="doLogout()">Выйти</button>
+    </header>
 
-  if (localStorage.getItem("esteo_ok") === "1") showApp();
+    <div class="grid">
+      <div class="card">
+        <div class="ptitle">1. Автомобиль и программы выгоды</div>
+        <label>Модель и комплектация</label>
+        <select id="car" onchange="onCarChange()"></select>
 
-  function doLogin() {
-    if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) {
-      localStorage.setItem("esteo_ok", "1");
-      showApp();
-    } else {
-      document.getElementById("err").style.display = "block";
+        <label class="chk" id="row-ti">
+          <span class="chk-l"><input type="checkbox" id="d_ti" onchange="calc()"> Выгода по Трейд-ин</span>
+          <span class="chk-v" id="v_ti">-0 ₽</span>
+        </label>
+        <label class="chk" id="row-dir">
+          <span class="chk-l"><input type="checkbox" id="d_dir" onchange="calc()"> Программа «Прямая скидка»</span>
+          <span class="chk-v" id="v_dir">-0 ₽</span>
+        </label>
+        <label class="chk" id="row-sub">
+          <span class="chk-l"><input type="checkbox" id="d_sub" onchange="calc()"> Субсидия от производителя</span>
+          <span class="chk-v" id="v_sub">-0 ₽</span>
+        </label>
+
+        <label>Дополнительная скидка дилера (₽)</label>
+        <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
+
+        <label>Дополнительное оборудование / услуги (₽)</label>
+        <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
+
+        <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
+        <div class="r-hdr">
+          <span>Первоначальный взнос (введите сумму в ₽ или двигайте ползунок)</span>
+          <span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span>
+        </div>
+        <input type="number" id="pvRubInput" value="0" min="0" step="10000" placeholder="Сумма первого взноса в ₽" oninput="syncPvFromRub()">
+        <input type="range" id="pv" min="0" max="80" value="30" oninput="syncPvFromPct()">
+
+        <div class="r-hdr"><span>Срок кредита</span><span id="termLbl">36 мес.</span></div>
+        <input type="range" id="term" min="12" max="84" step="12" value="36" oninput="calc()">
+
+        <div class="r-hdr"><span>Ставка банка</span><span id="rateLbl">4.5%</span></div>
+        <input type="range" id="rate" min="0.01" max="28" step="0.1" value="4.5" oninput="calc()">
+      </div>
+
+      <div class="card">
+        <div class="ptitle">Итоговый расчёт для клиента</div>
+        <div class="row"><span>Базовая цена (РРЦ):</span><span id="rBase">0 ₽</span></div>
+        <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
+        <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">-0 ₽</span></div>
+        <div class="tot">
+          <div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div>
+          <div class="price" id="rTotal">0 ₽</div>
+        </div>
+        <div class="cbox">
+          <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
+          <div class="row"><span>Сумма кредита:</span><span id="rLoan">0 ₽</span></div>
+          <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
+          <div class="cpay" id="rPay">0 ₽ / мес.</div>
+        </div>
+        <button class="btn" onclick="copyRes()">Скопировать расчёт для клиента</button>
+        <div class="toast" id="toast">Скопировано в буфер обмена!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USER = "admin", PASS = "esteo163";
+    const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+
+    const CARS = [
+      { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0 },
+      { name: "ESTEO MX · Флагман / Flagship (2.0T 8AT)", price: 4290000, ti: 150000, dir: 250000, sub: 0 },
+      { name: "ESTEO EXLANTIX ET8 · Топ / Top", price: 7690000, ti: 200000, dir: 200000, sub: 500000 },
+      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, ti: 500000, dir: 0, sub: 0 },
+      { name: "ESTEO EXLANTIX ES · Спорт / Sport", price: 6850000, ti: 0, dir: 0, sub: 0 },
+      { name: "ESTEO EXLANTIX ET (2026) · ТОП / TOP", price: 6990000, ti: 200000, dir: 450000, sub: 500000 },
+      { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000 },
+      { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000 }
+    ];
+
+    let pvMode = "pct";
+
+    function initCars() {
+      const sel = document.getElementById("car");
+      sel.innerHTML = "";
+      CARS.forEach((c, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.text = `${c.name} (${c.price.toLocaleString("ru-RU")} ₽)`;
+        sel.appendChild(opt);
+      });
+      onCarChange();
     }
-  }
-  function doLogout() {
-    localStorage.removeItem("esteo_ok");
-    location.reload();
-  }
-  function showApp() {
-    document.getElementById("auth").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    calc();
-  }
-  function calc() {
-    const base = +document.getElementById("car").value;
-    const dop = +document.getElementById("dop").value || 0;
-    let disc = 0;
-    ["d1","d2","d3"].forEach(id => { if (document.getElementById(id).checked) disc += +document.getElementById(id).value; });
-    const total = Math.max(0, base + dop - disc);
-    const pvPct = +document.getElementById("pv").value;
-    const term = +document.getElementById("term").value;
-    const rate = +document.getElementById("rate").value;
 
-    document.getElementById("pvLbl").innerText = pvPct + "%";
-    document.getElementById("termLbl").innerText = term + " мес.";
-    document.getElementById("rateLbl").innerText = rate + "%";
+    function onCarChange() {
+      const c = CARS[+document.getElementById("car").value];
+      setOffer("ti", c.ti);
+      setOffer("dir", c.dir);
+      setOffer("sub", c.sub);
+      calc();
+    }
 
-    const pvRub = total * (pvPct / 100);
-    const loan = Math.max(0, total - pvRub);
-    const r = rate / 100 / 12;
-    const pay = loan === 0 ? 0 : (r === 0 ? loan / term : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1));
+    function setOffer(key, val) {
+      const row = document.getElementById("row-" + key);
+      const chk = document.getElementById("d_" + key);
+      const lbl = document.getElementById("v_" + key);
+      if (val > 0) {
+        row.style.display = "flex";
+        lbl.innerText = "-" + fmt(val);
+      } else {
+        row.style.display = "none";
+        chk.checked = false;
+      }
+    }
+ function syncPvFromPct() { pvMode = "pct"; calc(); }
+    function syncPvFromRub() { pvMode = "rub"; calc(); }
 
-    document.getElementById("rBase").innerText = fmt(base);
-    document.getElementById("rDop").innerText = fmt(dop);
-    document.getElementById("rDisc").innerText = "-" + fmt(disc);
-    document.getElementById("rTotal").innerText = fmt(total);
-    document.getElementById("rPv").innerText = fmt(pvRub);
-    document.getElementById("rLoan").innerText = fmt(loan);
-    document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
-  }
-  function copyRes() {
-    const sel = document.getElementById("car");
-const txt = [
-        "Расчёт ESTEO (" + sel.options[sel.selectedIndex].text + ")",
-        "Итоговая цена: " + document.getElementById("rTotal").innerText,
-        "Первый взнос: " + document.getElementById("rPv").innerText,
+    if (localStorage.getItem("esteo_ok") === "1") showApp();
+
+    function doLogin() {
+      if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) {
+        localStorage.setItem("esteo_ok", "1");
+        showApp();
+      } else {
+        document.getElementById("err").style.display = "block";
+      }
+    }
+    function doLogout() {
+      localStorage.removeItem("esteo_ok");
+      location.reload();
+    }
+    function showApp() {
+      document.getElementById("auth").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      initCars();
+    }
+
+    function calc() {
+      const c = CARS[+document.getElementById("car").value];
+      const base = c.price;
+      const dop = +document.getElementById("dop").value || 0;
+      const dealerDisc = +document.getElementById("dealerDisc").value || 0;
+
+      let disc = dealerDisc;
+      if (document.getElementById("d_ti").checked) disc += c.ti;
+      if (document.getElementById("d_dir").checked) disc += c.dir;
+      if (document.getElementById("d_sub").checked) disc += c.sub;
+
+      const total = Math.max(0, base + dop - disc);
+
+      const pvRange = document.getElementById("pv");
+      const pvInput = document.getElementById("pvRubInput");
+      let pvRub = 0, pvPct = 0;
+
+      if (pvMode === "pct") {
+        pvPct = +pvRange.value;
+        pvRub = Math.round(total * (pvPct / 100));
+        pvInput.value = pvRub;
+      } else {
+        pvRub = Math.min(total, Math.max(0, +pvInput.value || 0));
+        pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0;
+        pvRange.value = Math.min(80, pvPct);
+      }
+
+      const term = +document.getElementById("term").value;
+      const rate = +document.getElementById("rate").value;
+
+      document.getElementById("pvLbl").innerText = pvPct + "%";
+      document.getElementById("termLbl").innerText = term + " мес.";
+      document.getElementById("rateLbl").innerText = rate + "%";
+
+      const loan = Math.max(0, total - pvRub);
+      const r = rate / 100 / 12;
+      const pay = loan === 0 ? 0 : (r === 0 ? loan / term : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1));
+
+      document.getElementById("rBase").innerText = fmt(base);
+      document.getElementById("rDop").innerText = fmt(dop);
+      document.getElementById("rDisc").innerText = "-" + fmt(disc);
+      document.getElementById("rTotal").innerText = fmt(total);
+      document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
+      document.getElementById("rLoan").innerText = fmt(loan);
+      document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
+    }
+
+    function copyRes() {
+      const c = CARS[+document.getElementById("car").value];
+      const txt = [
+        "Расчёт ESTEO: " + c.name,
+        "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText,
+        "Суммарная выгода: " + document.getElementById("rDisc").innerText,
+        "Итоговая стоимость: " + document.getElementById("rTotal").innerText,
+        "Первоначальный взнос: " + document.getElementById("rPv").innerText,
+        "Сумма кредита: " + document.getElementById("rLoan").innerText,
         "Ежемесячный платёж: " + document.getElementById("rPay").innerText
       ].join("\n");
       navigator.clipboard.writeText(txt).then(() => {
