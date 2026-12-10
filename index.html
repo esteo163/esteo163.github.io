@@ -105,6 +105,9 @@
         <label>Дополнительное оборудование / услуги (₽)</label>
         <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
 
+        <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
+        <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
+
         <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
         <div class="prog-info" id="progInfo"></div>
 
@@ -139,6 +142,7 @@
         </div>
         <div class="cbox">
           <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
+          <div class="row"><span>Кредитные продукты (КАСКО/СЖ/ГАП):</span><span id="rCredProd">0 ₽</span></div>
           <div class="row"><span>Сумма кредита:</span><span id="rLoan">0 ₽</span></div>
           <div class="row"><span>Срок и ставка:</span><span id="rTermRate">36 мес. · 0.01%</span></div>
           <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
@@ -161,7 +165,7 @@
       { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, ti: 500000, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
       { name: "ESTEO EXLANTIX ES · Спорт / Sport", price: 6850000, ti: 0, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
       { name: "ESTEO EXLANTIX ET (2026) · ТОП / TOP", price: 6990000, ti: 200000, dir: 450000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-   { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
+      { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
       { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" }
     ];
 
@@ -234,6 +238,7 @@
       const c = CARS[+document.getElementById("car").value];
       const base = c.price;
       const dop = +document.getElementById("dop").value || 0;
+      const credProd = +document.getElementById("credProd").value || 0;
       const dealerDisc = +document.getElementById("dealerDisc").value || 0;
 
       let disc = dealerDisc;
@@ -262,7 +267,7 @@
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
 
-      const loan = Math.max(0, total - pvRub);
+      const loan = Math.max(0, total - pvRub + credProd);
       const r = rate / 100 / 12;
       const pay = loan === 0 ? 0 : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
 
@@ -271,6 +276,7 @@
       document.getElementById("rDisc").innerText = "-" + fmt(disc);
       document.getElementById("rTotal").innerText = fmt(total);
       document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
+      document.getElementById("rCredProd").innerText = fmt(credProd);
       document.getElementById("rLoan").innerText = fmt(loan);
       document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
       document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
@@ -282,8 +288,9 @@
         "Расчёт ESTEO: " + c.name,
         "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText,
         "Суммарная выгода: " + document.getElementById("rDisc").innerText,
-        "Итоговая стоимость: " + document.getElementById("rTotal").innerText,
+        "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText,
         "Первоначальный взнос: " + document.getElementById("rPv").innerText,
+        "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText,
         "Сумма кредита: " + document.getElementById("rLoan").innerText,
         "Условия: " + document.getElementById("rTermRate").innerText,
         "Ежемесячный платёж: " + document.getElementById("rPay").innerText
