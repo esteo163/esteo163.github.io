@@ -49,8 +49,6 @@
     .cmodel { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .cpay { font-size: 21px; font-weight: 700; color: var(--acc); margin-top: 4px; }
     .toast { text-align: center; font-size: 13px; color: var(--ok); margin-top: 8px; opacity: 0; transition: 0.3s; }
-
-    /* Стили Чек-листа */
     .cl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
     @media (max-width: 980px) { .cl-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .cl-grid { grid-template-columns: 1fr; } }
@@ -104,7 +102,6 @@
       <button class="out-btn" onclick="doLogout()">Выйти</button>
     </header>
 
-    <!-- ВКЛАДКА 1: КАЛЬКУЛЯТОР -->
     <div id="viewCalc">
       <div class="grid">
         <div class="card">
@@ -132,10 +129,72 @@
           <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
 
           <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
-          ---
+          <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
 
-#### Часть 2 (вставьте сразу с новой строки после `</div>` из Части 1)
-```html
+          <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
+          <div class="prog-info" id="progInfo"></div>
+
+          <div class="r-hdr">
+            <span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span>
+            <span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span>
+          </div>
+          <input type="number" id="pvRubInput" value="0" min="0" step="10000" placeholder="Сумма первого взноса в ₽" oninput="syncPvFromRub()">
+          <input type="range" id="pv" min="0" max="85" value="30" oninput="syncPvFromPct()">
+
+          <div class="r-hdr">
+            <span>Срок кредита (<span id="termMaxTxt">до 120 мес.</span>)</span>
+            <span id="termLbl" style="color:var(--acc); font-weight:600;">36 мес.</span>
+          </div>
+          <input type="range" id="term" min="12" max="120" step="12" value="36" oninput="calc()">
+
+          <div class="r-hdr">
+            <span>Процентная ставка (от 0,01%)</span>
+            <input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="30" step="0.1" oninput="syncRateFromInp()">
+          </div>
+          <input type="range" id="rate" min="0.01" max="25" step="0.1" value="0.01" oninput="syncRateFromRng()">
+        </div>
+
+        <div class="card">
+          <div class="ptitle">Итоговый расчёт для клиента</div>
+          <div class="row"><span>Базовая цена (РРЦ):</span><span id="rBase">0 ₽</span></div>
+          <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
+          <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">-0 ₽</span></div>
+          <div class="tot">
+            <div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div>
+            <div class="price" id="rTotal">0 ₽</div>
+          </div>
+          <div class="cbox">
+            <div class="cmodel" id="rModel">ESTEO MX · Премиум / Premium</div>
+            <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
+            <div class="row"><span>Кредитные продукты (КАСКО/СЖ/ГАП):</span><span id="rCredProd">0 ₽</span></div>
+            <div class="row"><span>Сумма кредита:</span><span id="rLoan">0 ₽</span></div>
+            <div class="row"><span>Срок и ставка:</span><span id="rTermRate">36 мес. · 0.01%</span></div>
+            <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
+            <div class="cpay" id="rPay">0 ₽ / мес.</div>
+          </div>
+          <button class="btn" onclick="copyRes()">Скопировать расчёт для клиента</button>
+          <div class="toast" id="toast">Скопировано в буфер обмена!</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewCheck" style="display:none;">
+      <div class="cl-grid" id="clCarsContainer"></div>
+      <div class="salon-box">
+        <div class="salon-hdr">САЛОН</div>
+        <div class="salon-sub">Дилерский центр</div>
+        <div class="salon-items" id="salonDc"></div>
+        <div class="salon-sub" style="margin-top:16px;">Демонстрационные</div>
+        <div class="salon-items" id="salonDemo"></div>
+      </div>
+      <div class="cl-actions">
+        <button class="btn" onclick="copyChecklist()">Скопировать отчёт дежурного</button>
+        <button class="btn btn-sec" onclick="resetChecklist()">Очистить</button>
+      </div>
+      <div class="toast" id="toastCl">Отчёт дежурного скопирован!</div>
+    </div>
+  </div>
+
   <script>
     const USER = "admin", PASS = "esteo163";
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
@@ -238,7 +297,8 @@
           (issues.length ? ` | Замечания: ${issues.join(", ")}` : "") +
           (note ? ` | Прим.: ${note}` : ""));
       });
-      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+      navigator.clipboard.writeText(lines.join("
+")).then(() => {
         const t = document.getElementById("toastCl");
         t.style.opacity = "1";
         setTimeout(() => t.style.opacity = "0", 2000);
@@ -341,6 +401,7 @@
 
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
+
       const loan = Math.max(0, total - pvRub + credProd);
       const r = rate / 100 / 12;
       const pay = loan === 0 ? 0 : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
@@ -369,7 +430,8 @@
         "Сумма кредита: " + document.getElementById("rLoan").innerText,
         "Условия: " + document.getElementById("rTermRate").innerText,
         "Ежемесячный платёж: " + document.getElementById("rPay").innerText
-      ].join("\n");
+      ].join("
+");
       navigator.clipboard.writeText(txt).then(() => {
         const t = document.getElementById("toast");
         t.style.opacity = "1";
@@ -379,3 +441,4 @@
   </script>
 </body>
 </html>
+
