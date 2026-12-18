@@ -223,7 +223,7 @@
       document.getElementById("tabCheck").classList.toggle("active", tab === "check");
     }
 
-        function saveChecklist() {
+            function saveChecklist() {
       const data = {
         checks: Array.from(document.querySelectorAll("#viewCheck input[type='checkbox']")).map(c => c.checked),
         inputs: Array.from(document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea")).map(el => el.value),
@@ -329,7 +329,7 @@
           (issues.length ? ` | Замечания: ${issues.join(", ")}` : "") +
           (note ? ` | Прим.: ${note}` : ""));
       });
-      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+      navigator.clipboard.writeText(lines.join(String.fromCharCode(10))).then(() => {
         const t = document.getElementById("toastCl");
         t.style.opacity = "1";
         setTimeout(() => t.style.opacity = "0", 2000);
