@@ -1,4 +1,4 @@
-<!-- === БЛОК 1 из 18 === --><!-- === БЛОК 1 из 18 === -->
+<!-- === БЛОК 1 из 18 === -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -678,20 +678,18 @@
         }
       } catch (e) {}
     }
-            async function pushNote(action, id, item) {
+                async function pushNote(action, id, item) {
       if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
-      const qs = new URLSearchParams({
-        key: SYNC_KEY,
-        action,
-        id: String(id || "")
-      });
-      if (item) qs.set("item", JSON.stringify(item));
       try {
-        const res = await fetch(`${SYNC_URL}?${qs.toString()}&t=${Date.now()}`, { redirect: "follow" });
-        const data = await res.json();
+        await fetch(SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ key: SYNC_KEY, action, id: String(id || ""), item })
+        });
         const t = document.getElementById("toastNb");
-        if (t && data && data.ok) {
-          t.innerText = "Сохранено в Google Таблицу!";
+        if (t) {
+          t.innerText = "Отправлено в Google Таблицу!";
           t.style.opacity = "1";
           setTimeout(() => t.style.opacity = "0", 2200);
         }
@@ -1213,6 +1211,3 @@
   </script>
 </body>
 </html>
-
-</html>
-
