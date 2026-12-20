@@ -95,6 +95,12 @@
     .nb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .nb-two { grid-template-columns: 1fr; } }
     .nb-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 6px; }
+    .nb-hist-card { margin-top: 16px; }
+    .nb-hist-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+    .nb-hist-item { background: var(--inp); border: 1px solid var(--brd); border-left: 3px solid var(--acc); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.45; }
+    .nb-hist-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; color: var(--txt); font-weight: 600; }
+    .nb-hist-meta { color: var(--mut); font-weight: 400; font-size: 11px; }
+    .nb-hist-diff { color: var(--mut); }
     .cmp-wrap { overflow-x: auto; margin-top: 8px; }
     .cmp-tbl { width: 100%; border-collapse: collapse; min-width: 680px; }
     .cmp-tbl th, .cmp-tbl td { border-bottom: 1px solid var(--brd); padding: 10px 12px; text-align: left; font-size: 14px; vertical-align: middle; }
@@ -213,42 +219,48 @@
           <button type="button" class="btn btn-sec" style="padding:8px 12px;font-size:13px;" onclick="newNote()">+ Новый клиент</button>
           <div class="nb-list" id="nbList"></div>
         </div>
-        <div class="card">
-          <div class="ptitle">Карточка контакта</div>
-          <div class="nb-two">
-            <div><label>ФИО клиента</label><input type="text" id="nbFio" placeholder="Иванов Иван Иванович"></div>
-            <div><label>Номер телефона</label><input type="text" id="nbPhone" value="+7" placeholder="+7 (999) 000-00-00" onfocus="if(!this.value.trim())this.value='+7'" oninput="if(!this.value.startsWith('+7'))this.value='+7'+this.value.replace(/^\+?7?/,'')"></div>
-          </div>
-          <div class="nb-two">
-            <div>
-              <label>Текущее авто</label>
-              <select id="nbCarStatus">
-                <option value="У клиента есть авто. Готов рассмотреть трейдин">У клиента есть авто. Готов рассмотреть трейдин</option>
-                <option value="У клиента есть авто, оставляет себе.">У клиента есть авто, оставляет себе.</option>
-                <option value="У клиента нет авто.">У клиента нет авто.</option>
-              </select>
+        <div>
+          <div class="card">
+            <div class="ptitle">Карточка контакта</div>
+            <div class="nb-two">
+              <div><label>ФИО клиента</label><input type="text" id="nbFio" placeholder="Иванов Иван Иванович"></div>
+              <div><label>Номер телефона</label><input type="text" id="nbPhone" value="+7" placeholder="+7 (999) 000-00-00" onfocus="if(!this.value.trim())this.value='+7'" oninput="if(!this.value.startsWith('+7'))this.value='+7'+this.value.replace(/^\+?7?/,'')"></div>
             </div>
-            <div><label>Автомобиль клиента (вручную)</label><input type="text" id="nbCarText" placeholder="Например: Chery Tiggo 7 Pro, 2022"></div>
-          </div>
-          <div class="nb-two">
-            <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate" onchange="if(this.value && this.value.endsWith('T00:00')) this.value = this.value.slice(0,11) + '09:00'"></div>
-            <div>
-              <label>Ожидаемый результат</label>
-              <select id="nbResult">
-                <option value="Интерес">Интерес</option>
-                <option value="Тест-драйв">Тест-драйв</option>
-                <option value="Сделка">Сделка</option>
-              </select>
+            <div class="nb-two">
+              <div>
+                <label>Текущее авто</label>
+                <select id="nbCarStatus">
+                  <option value="У клиента есть авто. Готов рассмотреть трейдин">У клиента есть авто. Готов рассмотреть трейдин</option>
+                  <option value="У клиента есть авто, оставляет себе.">У клиента есть авто, оставляет себе.</option>
+                  <option value="У клиента нет авто.">У клиента нет авто.</option>
+                </select>
+              </div>
+              <div><label>Автомобиль клиента (вручную)</label><input type="text" id="nbCarText" placeholder="Например: Chery Tiggo 7 Pro, 2022"></div>
             </div>
+            <div class="nb-two">
+              <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate" onchange="if(this.value && this.value.endsWith('T00:00')) this.value = this.value.slice(0,11) + '09:00'"></div>
+              <div>
+                <label>Ожидаемый результат</label>
+                <select id="nbResult">
+                  <option value="Интерес">Интерес</option>
+                  <option value="Тест-драйв">Тест-драйв</option>
+                  <option value="Сделка">Сделка</option>
+                </select>
+              </div>
+            </div>
+            <label>Тема следующего события (описание задачи)</label>
+            <textarea id="nbDesc" rows="3" placeholder="Что обсудили и что сделать при следующем контакте..."></textarea>
+            <div class="nb-btns">
+              <button type="button" class="btn" onclick="saveNote('active')">Записать</button>
+              <button type="button" class="btn btn-ok" onclick="saveNote('done')">ОК</button>
+              <button type="button" class="btn btn-sec" style="width:auto;padding:12px 16px;" onclick="deleteNote()">Удалить</button>
+            </div>
+            <div class="toast" id="toastNb">Сохранено!</div>
           </div>
-          <label>Тема следующего события (описание задачи)</label>
-          <textarea id="nbDesc" rows="3" placeholder="Что обсудили и что сделать при следующем контакте..."></textarea>
-          <div class="nb-btns">
-            <button type="button" class="btn" onclick="saveNote('active')">Записать</button>
-            <button type="button" class="btn btn-ok" onclick="saveNote('done')">ОК</button>
-            <button type="button" class="btn btn-sec" style="width:auto;padding:12px 16px;" onclick="deleteNote()">Удалить</button>
+          <div class="card nb-hist-card">
+            <div class="ptitle" style="margin-bottom:10px;">История изменений</div>
+            <div class="nb-hist-list" id="nbHistory"></div>
           </div>
-          <div class="toast" id="toastNb">Сохранено!</div>
         </div>
         <div class="card">
           <div class="ptitle" style="margin-bottom:10px;">Сегодня и просрочено</div>
@@ -288,7 +300,7 @@
     <button type="button" class="th-btn" data-th="photo" onclick="setTheme('photo')">Обои</button>
   </div>
   <script>
-    const USER = "admin", PASS = "esteo163", NL = String.fromCharCode(10);
+    const USER = "admin", PASS = "esteo163", MANAGER = "Ковалев Сергей Игоревич", NL = String.fromCharCode(10);
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
     const CARS = [
       { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
@@ -571,6 +583,28 @@
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
+    function escHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function renderHistory(note) {
+      const box = document.getElementById("nbHistory");
+      if (!box) return;
+      if (!note) {
+        box.innerHTML = '<div style="font-size:13px;color:var(--mut);">Выберите клиента слева или создайте новую запись — здесь появится вся история.</div>';
+        return;
+      }
+      const fallbackAt = note.createdAt || (!isNaN(+note.id) ? new Date(+note.id).toISOString() : new Date().toISOString());
+      const hist = Array.isArray(note.history) && note.history.length
+        ? note.history
+        : [{ at: fallbackAt, author: note.author || MANAGER, action: "Создание карточки", changes: [] }];
+      box.innerHTML = hist.slice().reverse().map((h, i) => {
+        const num = hist.length - i;
+        const lines = Array.isArray(h.changes) && h.changes.length
+          ? h.changes.map(c => `<div>• ${escHtml(c)}</div>`).join("")
+          : "<div>Без изменений в полях</div>";
+        return `<div class="nb-hist-item"><div class="nb-hist-top"><span>#${num} · ${escHtml(h.action)} — ${escHtml(h.author || MANAGER)}</span><span class="nb-hist-meta">${fmtStamp(h.at)}</span></div><div class="nb-hist-diff">${lines}</div></div>`;
+      }).join("");
+    }
     function newNote() {
       nbEditId = null;
       ["nbFio", "nbCarText", "nbDesc"].forEach(id => document.getElementById(id).value = "");
@@ -579,6 +613,7 @@
       document.getElementById("nbCarStatus").selectedIndex = 0;
       document.getElementById("nbResult").selectedIndex = 0;
       renderNotes();
+      renderHistory(null);
     }
     function openNote(id) {
       const n = getNotes().find(x => x.id === id);
@@ -592,6 +627,7 @@
       document.getElementById("nbResult").value = n.result || "Интерес";
       document.getElementById("nbDesc").value = n.desc || "";
       renderNotes();
+      renderHistory(n);
     }
     function saveNote(status) {
       const fio = document.getElementById("nbFio").value.trim();
@@ -602,9 +638,63 @@
       const id = prev ? prev.id : String(Date.now());
       const createdAt = prev ? (prev.createdAt || (!isNaN(+prev.id) ? new Date(+prev.id).toISOString() : nowIso)) : nowIso;
       const updatedAt = prev ? nowIso : "";
-      const item = { id, fio, phone: document.getElementById("nbPhone").value.trim(), carStatus: document.getElementById("nbCarStatus").value, carText: document.getElementById("nbCarText").value.trim(), date: document.getElementById("nbDate").value, result: document.getElementById("nbResult").value, desc: document.getElementById("nbDesc").value.trim(), status, createdAt, updatedAt };
+      const nextFields = {
+        fio,
+        phone: document.getElementById("nbPhone").value.trim(),
+        carStatus: document.getElementById("nbCarStatus").value,
+        carText: document.getElementById("nbCarText").value.trim(),
+        date: document.getElementById("nbDate").value,
+        result: document.getElementById("nbResult").value,
+        desc: document.getElementById("nbDesc").value.trim(),
+        status
+      };
+      const baseHist = prev
+        ? (Array.isArray(prev.history) && prev.history.length
+            ? prev.history.slice()
+            : [{ at: createdAt, author: prev.author || MANAGER, action: "Создание карточки", changes: [] }])
+        : [];
+      if (!prev) {
+        baseHist.push({
+          at: nowIso,
+          author: MANAGER,
+          action: status === "done" ? "Создание и закрытие (ОК)" : "Создание карточки",
+          changes: [
+            `Клиент: ${nextFields.fio} (${nextFields.phone || "без телефона"})`,
+            `Контакт: ${fmtNbDate(nextFields.date)} · Результат: ${nextFields.result}`,
+            nextFields.desc ? `Задача: ${nextFields.desc}` : "Задача: без описания"
+          ]
+        });
+      } else {
+        const labels = [
+          ["fio", "ФИО"],
+          ["phone", "Телефон"],
+          ["carStatus", "Текущее авто"],
+          ["carText", "Авто клиента"],
+          ["date", "Дата контакта"],
+          ["result", "Ожидаемый результат"],
+          ["desc", "Описание задачи"],
+          ["status", "Статус"]
+        ];
+        const fmtField = (k, v) => {
+          if (k === "date") return fmtNbDate(v);
+          if (k === "status") return v === "done" ? "Обработана" : "В работе";
+          return v || "пусто";
+        };
+        const changes = [];
+        labels.forEach(([k, lbl]) => {
+          const oldVal = prev[k] || "", newVal = nextFields[k] || "";
+          if (oldVal !== newVal) changes.push(`${lbl}: «${fmtField(k, oldVal)}» → «${fmtField(k, newVal)}»`);
+        });
+        baseHist.push({
+          at: nowIso,
+          author: MANAGER,
+          action: status === "done" ? "Завершено (ОК)" : "Изменение",
+          changes
+        });
+      }
+      const item = { id, ...nextFields, author: prev?.author || MANAGER, createdAt, updatedAt, history: baseHist };
       if (idx >= 0) notes[idx] = item; else notes.push(item);
-      setNotes(notes); nbEditId = id; renderNotes();
+      setNotes(notes); nbEditId = id; renderNotes(); renderHistory(item);
       const t = document.getElementById("toastNb");
       t.innerText = status === "done" ? "Обработка завершена (ОК)" : "Задача записана";
       t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000);
@@ -771,6 +861,3 @@
   </script>
 </body>
 </html>
-
-
-
