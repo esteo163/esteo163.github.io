@@ -679,7 +679,7 @@
       } catch (e) {}
     }
     async function pushNote(action, id, item) {
-      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
+           if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
       try {
         const res = await fetch(SYNC_URL, {
           method: "POST",
