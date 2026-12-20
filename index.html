@@ -30,7 +30,7 @@
     .btn-sec { background: transparent; border: 1px solid var(--brd); color: var(--mut); }
     .btn-sec:hover { border-color: var(--mut); color: var(--txt); background: transparent; }
     .err { color: var(--err); font-size: 13px; text-align: center; margin-top: 10px; display: none; }
-    #app { display: none; max-width: 1180px; width: 100%; margin: 0 auto; padding: 20px 16px 64px; }
+    #app { display: none; max-width: 1480px; width: 100%; margin: 0 auto; padding: 20px 16px 64px; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--brd); margin-bottom: 20px; }
     .h-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .h-left img { height: 30px; }
@@ -80,8 +80,8 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
-    .nb-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 820px) { .nb-grid { grid-template-columns: 1fr; } }
+    .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
+    @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
     .nb-item { background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: 0.2s; }
     .nb-item:hover, .nb-item.active { border-color: var(--acc); }
@@ -239,6 +239,10 @@
             <button type="button" class="btn btn-sec" style="width:auto;padding:12px 16px;" onclick="deleteNote()">Удалить</button>
           </div>
           <div class="toast" id="toastNb">Сохранено!</div>
+        </div>
+        <div class="card">
+          <div class="ptitle" style="margin-bottom:10px;">Задачи на сегодня</div>
+          <div class="nb-list" id="nbTodayList" style="margin-top:0;"></div>
         </div>
       </div>
     </div>
@@ -476,6 +480,10 @@
     }
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
+    function todayKey() {
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
     function defaultNbDate() {
       const d = new Date();
       d.setDate(d.getDate() + 1);
@@ -492,8 +500,16 @@
       const d = new Date(iso);
       return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
+    function buildNoteCard(n) {
+      const ph = (n.phone || "").replace(/</g, "&lt;");
+      const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
+      const up = fmtStamp(n.updatedAt);
+      const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
+      return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+    }
     function renderNotes() {
       const list = document.getElementById("nbList");
+      const todayBox = document.getElementById("nbTodayList");
       const q = (document.getElementById("nbSearch")?.value || "").trim().toLowerCase();
       const qDigits = q.replace(/\D/g, "");
       const all = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
@@ -503,17 +519,16 @@
         const phoneMatch = qDigits.length > 0 && phDigits.includes(qDigits);
         return fioMatch || phoneMatch;
       });
-      if (!notes.length) {
-        list.innerHTML = `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
-        return;
+      list.innerHTML = notes.length
+        ? notes.map(buildNoteCard).join("")
+        : `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
+      if (todayBox) {
+        const tk = todayKey();
+        const todayNotes = all.filter(n => (n.date || "").slice(0, 10) === tk);
+        todayBox.innerHTML = todayNotes.length
+          ? todayNotes.map(buildNoteCard).join("")
+          : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня задач нет</div>';
       }
-      list.innerHTML = notes.map(n => {
-        const ph = (n.phone || "").replace(/</g, "&lt;");
-        const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
-        const up = fmtStamp(n.updatedAt);
-        const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
-        return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
-      }).join("");
     }
     function newNote() {
       nbEditId = null;
@@ -576,5 +591,8 @@
     initStars();
     if (localStorage.getItem("esteo_ok") === "1") showApp();
   </script>
+</body>
+</html>
+
 </body>
 </html>
