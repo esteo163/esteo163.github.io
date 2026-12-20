@@ -86,7 +86,10 @@
     .nb-item { background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: 0.2s; }
     .nb-item:hover, .nb-item.active { border-color: var(--acc); }
     .nb-item.done { border-left: 3px solid var(--ok); }
-    .nb-item.overdue { border-left: 3px solid var(--err); }
+    .nb-item.overdue, .nb-item.closed { border-left: 3px solid var(--err); }
+    .nb-pay-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 2px 0 12px; }
+    .nb-pay-opt { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--txt); cursor: pointer; margin: 0; }
+    .nb-pay-opt input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; cursor: pointer; }
     .nb-name { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 4px; }
     .nb-meta { font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .nb-badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(200,164,110,0.16); color: var(--acc); }
@@ -241,12 +244,22 @@
               <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate" onchange="if(this.value && this.value.endsWith('T00:00')) this.value = this.value.slice(0,11) + '09:00'"></div>
               <div>
                 <label>Ожидаемый результат</label>
-                <select id="nbResult">
+                <select id="nbResult" onchange="toggleRefusal()">
                   <option value="Интерес">Интерес</option>
                   <option value="Тест-драйв">Тест-драйв</option>
                   <option value="Сделка">Сделка</option>
+                  <option value="Отказ">Отказ</option>
+                  <option value="Покупка">Покупка</option>
                 </select>
+                <div id="nbRefusalWrap" style="display:none;">
+                  <input type="text" id="nbRefusal" placeholder="Причина отказа..." style="padding:7px 10px;font-size:13px;margin-top:-4px;">
+                </div>
               </div>
+            </div>
+            <div class="nb-pay-row">
+              <label class="nb-pay-opt"><input type="checkbox" id="nbPayCredit"> В кредит</label>
+              <label class="nb-pay-opt"><input type="checkbox" id="nbPayCash"> Без кредита</label>
+              <label class="nb-pay-opt"><input type="checkbox" id="nbPayBoth"> Рассмотрит оба варианта</label>
             </div>
             <label>Тема следующего события (описание задачи)</label>
             <textarea id="nbDesc" rows="3" placeholder="Что обсудили и что сделать при следующем контакте..."></textarea>
@@ -545,17 +558,23 @@
       const d = new Date(iso);
       return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
-    function buildNoteCard(n) {
+    function getNoteBadge(n, inToday) {
       const tk = todayKey(), dk = (n.date || "").slice(0, 10);
       const isOverdue = Boolean(dk && dk < tk && n.status !== "done");
+      if (n.result === "Отказ") return { cls: " err", txt: "Завершено (Отказ)", item: " closed" };
+      if (n.result === "Покупка") return { cls: " err", txt: "Завершено (Покупка)", item: " closed" };
+      if (n.status === "done") return { cls: " ok", txt: "Обработана", item: " done" };
+      if (inToday) return { cls: isOverdue ? " err" : " ok", txt: "Обработать", item: isOverdue ? " overdue" : "" };
+      return { cls: isOverdue ? " err" : "", txt: isOverdue ? "Просрочено" : "В работе", item: isOverdue ? " overdue" : "" };
+    }
+    function buildNoteCard(n, inToday = false) {
       const ph = (n.phone || "").replace(/</g, "&lt;");
       const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
       const up = fmtStamp(n.updatedAt);
       const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
-      const badgeCls = n.status === "done" ? " ok" : isOverdue ? " err" : "";
-      const badgeTxt = n.status === "done" ? "Обработана" : isOverdue ? "Просрочено" : "В работе";
-      const itemCls = "nb-item" + (n.status === "done" ? " done" : isOverdue ? " overdue" : "") + (n.id === nbEditId ? " active" : "");
-      return `<div class="${itemCls}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${badgeCls}">${badgeTxt}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+      const b = getNoteBadge(n, inToday);
+      const itemCls = "nb-item" + b.item + (n.id === nbEditId ? " active" : "");
+      return `<div class="${itemCls}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${b.cls}">${b.txt}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
     }
     function renderNotes() {
       const list = document.getElementById("nbList");
@@ -570,16 +589,17 @@
         return fioMatch || phoneMatch;
       });
       list.innerHTML = notes.length
-        ? notes.map(buildNoteCard).join("")
+        ? notes.map(n => buildNoteCard(n, false)).join("")
         : `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
       if (todayBox) {
         const tk = todayKey();
         const dueNotes = all.filter(n => {
           const dk = (n.date || "").slice(0, 10);
-          return dk === tk || (dk && dk < tk && n.status !== "done");
+          const closed = n.result === "Отказ" || n.result === "Покупка";
+          return !closed && (dk === tk || (dk && dk < tk && n.status !== "done"));
         });
         todayBox.innerHTML = dueNotes.length
-          ? dueNotes.map(buildNoteCard).join("")
+          ? dueNotes.map(n => buildNoteCard(n, true)).join("")
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
@@ -605,13 +625,26 @@
         return `<div class="nb-hist-item"><div class="nb-hist-top"><span>#${num} · ${escHtml(h.action)} — ${escHtml(h.author || MANAGER)}</span><span class="nb-hist-meta">${fmtStamp(h.at)}</span></div><div class="nb-hist-diff">${lines}</div></div>`;
       }).join("");
     }
+    function toggleRefusal() {
+      const wrap = document.getElementById("nbRefusalWrap");
+      if (wrap) wrap.style.display = document.getElementById("nbResult").value === "Отказ" ? "block" : "none";
+    }
+    function getPayText(obj) {
+      const arr = [];
+      if (obj.payCredit) arr.push("В кредит");
+      if (obj.payCash) arr.push("Без кредита");
+      if (obj.payBoth) arr.push("Рассмотрит оба варианта");
+      return arr.length ? arr.join(", ") : "не выбрано";
+    }
     function newNote() {
       nbEditId = null;
-      ["nbFio", "nbCarText", "nbDesc"].forEach(id => document.getElementById(id).value = "");
+      ["nbFio", "nbCarText", "nbDesc", "nbRefusal"].forEach(id => document.getElementById(id).value = "");
+      ["nbPayCredit", "nbPayCash", "nbPayBoth"].forEach(id => document.getElementById(id).checked = false);
       document.getElementById("nbPhone").value = "+7";
       document.getElementById("nbDate").value = defaultNbDate();
       document.getElementById("nbCarStatus").selectedIndex = 0;
       document.getElementById("nbResult").selectedIndex = 0;
+      toggleRefusal();
       renderNotes();
       renderHistory(null);
     }
@@ -625,7 +658,12 @@
       document.getElementById("nbCarText").value = n.carText || "";
       document.getElementById("nbDate").value = n.date || defaultNbDate();
       document.getElementById("nbResult").value = n.result || "Интерес";
+      document.getElementById("nbRefusal").value = n.refusal || "";
+      document.getElementById("nbPayCredit").checked = Boolean(n.payCredit);
+      document.getElementById("nbPayCash").checked = Boolean(n.payCash);
+      document.getElementById("nbPayBoth").checked = Boolean(n.payBoth);
       document.getElementById("nbDesc").value = n.desc || "";
+      toggleRefusal();
       renderNotes();
       renderHistory(n);
     }
@@ -638,15 +676,20 @@
       const id = prev ? prev.id : String(Date.now());
       const createdAt = prev ? (prev.createdAt || (!isNaN(+prev.id) ? new Date(+prev.id).toISOString() : nowIso)) : nowIso;
       const updatedAt = prev ? nowIso : "";
+      const resVal = document.getElementById("nbResult").value;
       const nextFields = {
         fio,
         phone: document.getElementById("nbPhone").value.trim(),
         carStatus: document.getElementById("nbCarStatus").value,
         carText: document.getElementById("nbCarText").value.trim(),
         date: document.getElementById("nbDate").value,
-        result: document.getElementById("nbResult").value,
+        result: resVal,
+        refusal: resVal === "Отказ" ? document.getElementById("nbRefusal").value.trim() : "",
+        payCredit: document.getElementById("nbPayCredit").checked,
+        payCash: document.getElementById("nbPayCash").checked,
+        payBoth: document.getElementById("nbPayBoth").checked,
         desc: document.getElementById("nbDesc").value.trim(),
-        status
+        status: (resVal === "Отказ" || resVal === "Покупка") ? "done" : status
       };
       const baseHist = prev
         ? (Array.isArray(prev.history) && prev.history.length
@@ -654,15 +697,18 @@
             : [{ at: createdAt, author: prev.author || MANAGER, action: "Создание карточки", changes: [] }])
         : [];
       if (!prev) {
+        const initLines = [
+          `Клиент: ${nextFields.fio} (${nextFields.phone || "без телефона"})`,
+          `Контакт: ${fmtNbDate(nextFields.date)} · Результат: ${nextFields.result}`,
+          `Оплата: ${getPayText(nextFields)}`,
+          nextFields.desc ? `Задача: ${nextFields.desc}` : "Задача: без описания"
+        ];
+        if (nextFields.refusal) initLines.push(`Причина отказа: ${nextFields.refusal}`);
         baseHist.push({
           at: nowIso,
           author: MANAGER,
-          action: status === "done" ? "Создание и закрытие (ОК)" : "Создание карточки",
-          changes: [
-            `Клиент: ${nextFields.fio} (${nextFields.phone || "без телефона"})`,
-            `Контакт: ${fmtNbDate(nextFields.date)} · Результат: ${nextFields.result}`,
-            nextFields.desc ? `Задача: ${nextFields.desc}` : "Задача: без описания"
-          ]
+          action: nextFields.status === "done" ? "Создание и завершение" : "Создание карточки",
+          changes: initLines
         });
       } else {
         const labels = [
@@ -672,6 +718,7 @@
           ["carText", "Авто клиента"],
           ["date", "Дата контакта"],
           ["result", "Ожидаемый результат"],
+          ["refusal", "Причина отказа"],
           ["desc", "Описание задачи"],
           ["status", "Статус"]
         ];
@@ -685,10 +732,12 @@
           const oldVal = prev[k] || "", newVal = nextFields[k] || "";
           if (oldVal !== newVal) changes.push(`${lbl}: «${fmtField(k, oldVal)}» → «${fmtField(k, newVal)}»`);
         });
+        const oldPay = getPayText(prev), newPay = getPayText(nextFields);
+        if (oldPay !== newPay) changes.push(`Оплата: «${oldPay}» → «${newPay}»`);
         baseHist.push({
           at: nowIso,
           author: MANAGER,
-          action: status === "done" ? "Завершено (ОК)" : "Изменение",
+          action: nextFields.result === "Отказ" ? "Завершено (Отказ)" : nextFields.result === "Покупка" ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Завершено (ОК)" : "Изменение"),
           changes
         });
       }
@@ -696,7 +745,7 @@
       if (idx >= 0) notes[idx] = item; else notes.push(item);
       setNotes(notes); nbEditId = id; renderNotes(); renderHistory(item);
       const t = document.getElementById("toastNb");
-      t.innerText = status === "done" ? "Обработка завершена (ОК)" : "Задача записана";
+      t.innerText = nextFields.result === "Отказ" ? "Завершено (Отказ)" : nextFields.result === "Покупка" ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Обработка завершена (ОК)" : "Задача записана");
       t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000);
     }
     function deleteNote() {
