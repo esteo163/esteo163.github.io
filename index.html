@@ -99,8 +99,8 @@
     @media (max-width: 640px) { .nb-two { grid-template-columns: 1fr; } }
     .nb-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 6px; }
     .nb-dt-wrap { position: relative; }
-    .nb-dt-pop { position: absolute; left: 0; top: 44px; z-index: 60; width: 318px; max-width: 92vw; background: #ffffff; color: #111827; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); display: none; user-select: none; }
-    .nb-dt-cols { display: grid; grid-template-columns: 1fr 48px 48px; gap: 8px; }
+    .nb-dt-pop { position: absolute; left: 0; top: 68px; z-index: 60; width: 344px; max-width: 92vw; background: #ffffff; color: #111827; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); display: none; user-select: none; }
+    .nb-dt-cols { display: grid; grid-template-columns: 1fr 58px 58px; gap: 8px; }
     .nb-dt-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
     .nb-dt-nav { background: #e5e7eb; border: none; color: #111827; width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-weight: 700; }
     .nb-dt-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 11px; }
@@ -416,7 +416,6 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
-
     function copyChecklist() {
       const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
       const W = 1200, pad = 28, gap = 18, cols = 3, cw = (W - pad * 2 - gap * (cols - 1)) / cols, ch = 315;
@@ -519,7 +518,6 @@
     function syncPvFromRub() { pvMode = "rub"; calc(); }
     function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
     function syncRateFromInp() { document.getElementById("rate").value = Math.min(25, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
-
     function doLogin() {
       if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
       else { document.getElementById("err").style.display = "block"; }
@@ -573,9 +571,10 @@
       return { y: y || 2026, m: (m || 1) - 1, d: d || 1, hh: isNaN(hh) ? 9 : hh, mm: isNaN(mm) ? 0 : mm };
     }
     function openDtPicker() {
+      if (!document.getElementById("nbDate").value) setNbDateVal(defaultNbDate());
       const cur = parseDtVal();
       dtYear = cur.y; dtMonth = cur.m;
-      renderDtPicker();
+      renderDtPicker(true);
       document.getElementById("nbDtPop").style.display = "block";
     }
     function closeDtPicker() {
@@ -586,26 +585,30 @@
       dtMonth += delta;
       if (dtMonth < 0) { dtMonth = 11; dtYear--; }
       if (dtMonth > 11) { dtMonth = 0; dtYear++; }
-      renderDtPicker();
+      renderDtPicker(false);
     }
     function pickDtDay(y, m, d, close) {
+      const hasVal = Boolean(document.getElementById("nbDate").value);
       const cur = parseDtVal();
-      setNbDateVal(`${y}-${pad2(m + 1)}-${pad2(d)}T${pad2(cur.hh)}:${pad2(cur.mm)}`);
-      if (close) closeDtPicker(); else renderDtPicker();
+      const hh = hasVal ? cur.hh : 9, mm = hasVal ? cur.mm : 0;
+      setNbDateVal(`${y}-${pad2(m + 1)}-${pad2(d)}T${pad2(hh)}:${pad2(mm)}`);
+      if (close) closeDtPicker(); else renderDtPicker(false);
     }
     function pickDtHour(h, close) {
       const cur = parseDtVal();
       setNbDateVal(`${cur.y}-${pad2(cur.m + 1)}-${pad2(cur.d)}T${pad2(h)}:${pad2(cur.mm)}`);
-      if (close) closeDtPicker(); else renderDtPicker();
+      if (close) closeDtPicker(); else renderDtPicker(false);
     }
     function pickDtMin(mn, close) {
       const cur = parseDtVal();
       setNbDateVal(`${cur.y}-${pad2(cur.m + 1)}-${pad2(cur.d)}T${pad2(cur.hh)}:${pad2(mn)}`);
-      if (close) closeDtPicker(); else renderDtPicker();
+      if (close) closeDtPicker(); else renderDtPicker(false);
     }
-    function renderDtPicker() {
+    function renderDtPicker(scrollToSel) {
       const pop = document.getElementById("nbDtPop");
       if (!pop) return;
+      const oldHrs = document.getElementById("nbDtHrs"), oldMins = document.getElementById("nbDtMins");
+      const prevHScroll = oldHrs ? oldHrs.scrollTop : 0, prevMScroll = oldMins ? oldMins.scrollTop : 0;
       const cur = parseDtVal(), tk = todayKey();
       const first = new Date(dtYear, dtMonth, 1).getDay();
       const offset = (first + 6) % 7;
@@ -620,14 +623,16 @@
       }
       const hrs = Array.from({ length: 24 }, (_, h) => `<div class="nb-dt-opt${cur.hh === h ? " sel" : ""}" onclick="pickDtHour(${h},false)" ondblclick="pickDtHour(${h},true)">${pad2(h)}</div>`).join("");
       const mins = Array.from({ length: 60 }, (_, mn) => `<div class="nb-dt-opt${cur.mm === mn ? " sel" : ""}" onclick="pickDtMin(${mn},false)" ondblclick="pickDtMin(${mn},true)">${pad2(mn)}</div>`).join("");
-      pop.innerHTML = `<div class="nb-dt-cols"><div><div class="nb-dt-hdr"><span>${DT_MONTHS[dtMonth]} ${dtYear}</span><span><button type="button" class="nb-dt-nav" onclick="shiftDtMonth(-1)">‹</button> <button type="button" class="nb-dt-nav" onclick="shiftDtMonth(1)">›</button></span></div><div class="nb-dt-grid">${daysHtml}</div></div><div class="nb-dt-list">${hrs}</div><div class="nb-dt-list">${mins}</div></div><div class="nb-dt-foot"><button type="button" class="nb-dt-link" onclick="setNbDateVal('');closeDtPicker()">Удалить</button><button type="button" class="nb-dt-link" onclick="setNbDateVal(todayKey()+'T09:00');closeDtPicker()">Сегодня</button></div>`;
+      pop.innerHTML = `<div class="nb-dt-cols"><div><div class="nb-dt-hdr"><span>${DT_MONTHS[dtMonth]} ${dtYear}</span><span><button type="button" class="nb-dt-nav" onclick="shiftDtMonth(-1)">‹</button> <button type="button" class="nb-dt-nav" onclick="shiftDtMonth(1)">›</button></span></div><div class="nb-dt-grid">${daysHtml}</div></div><div class="nb-dt-list" id="nbDtHrs">${hrs}</div><div class="nb-dt-list" id="nbDtMins">${mins}</div></div><div class="nb-dt-foot"><button type="button" class="nb-dt-link" onclick="setNbDateVal('');closeDtPicker()">Удалить</button><button type="button" class="nb-dt-link" onclick="setNbDateVal(todayKey()+'T09:00');closeDtPicker()">Сегодня</button><button type="button" class="nb-dt-link" onclick="closeDtPicker()">ОК</button></div>`;
+      const hBox = document.getElementById("nbDtHrs"), mBox = document.getElementById("nbDtMins");
+      if (hBox) hBox.scrollTop = scrollToSel ? Math.max(0, cur.hh * 26 - 52) : prevHScroll;
+      if (mBox) mBox.scrollTop = scrollToSel ? Math.max(0, cur.mm * 26 - 52) : prevMScroll;
     }
-    document.addEventListener("click", e => {
+    document.addEventListener("mousedown", e => {
       const wrap = document.getElementById("nbDtWrap");
       if (wrap && !wrap.contains(e.target)) closeDtPicker();
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDtPicker(); });
-
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
     function todayKey() {
@@ -700,7 +705,6 @@
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
-
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -837,7 +841,6 @@
       setNotes(getNotes().filter(x => x.id !== nbEditId));
       newNote();
     }
-
     const CMP_OUR = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -853,7 +856,6 @@
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
       { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." }
     ];
-
     const CMP_RIVALS = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
