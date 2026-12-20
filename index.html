@@ -21,7 +21,7 @@
     h2 { font-size: 19px; text-align: center; margin-bottom: 6px; }
     .sub { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 22px; }
     label { display: block; font-size: 13px; color: var(--mut); margin-bottom: 6px; }
-    input[type="text"], input[type="password"], input[type="number"], input[type="datetime-local"], select, textarea { width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; margin-bottom: 12px; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; margin-bottom: 12px; }
     input:focus, select:focus, textarea:focus { border-color: var(--acc); }
     .btn { width: 100%; background: var(--acc); color: #0f1115; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; }
     .btn:hover { background: var(--acc-h); }
@@ -91,13 +91,30 @@
     .nb-pay-opt { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--txt); cursor: pointer; margin: 0; }
     .nb-pay-opt input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; cursor: pointer; }
     .nb-name { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 4px; }
-    .nb-meta { font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .nb-badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(200,164,110,0.16); color: var(--acc); white-space: nowrap; }
+    .nb-meta { font-size: 11px; color: var(--mut); display: flex; justify-content: space-between; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nb-badge { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: rgba(200,164,110,0.16); color: var(--acc); white-space: nowrap; }
     .nb-badge.ok { background: rgba(16,185,129,0.18); color: var(--ok); }
     .nb-badge.err { background: rgba(239,68,68,0.18); color: var(--err); }
     .nb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .nb-two { grid-template-columns: 1fr; } }
     .nb-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 6px; }
+    .nb-dt-wrap { position: relative; }
+    .nb-dt-pop { position: absolute; left: 0; top: 44px; z-index: 60; width: 318px; max-width: 92vw; background: #ffffff; color: #111827; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); display: none; user-select: none; }
+    .nb-dt-cols { display: grid; grid-template-columns: 1fr 48px 48px; gap: 8px; }
+    .nb-dt-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .nb-dt-nav { background: #e5e7eb; border: none; color: #111827; width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .nb-dt-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 11px; }
+    .nb-dt-wd { color: #6b7280; font-weight: 600; padding: 2px 0; }
+    .nb-dt-day { padding: 5px 0; border-radius: 6px; cursor: pointer; }
+    .nb-dt-day:hover { background: #e5e7eb; }
+    .nb-dt-day.sel { background: #2563eb; color: #ffffff; font-weight: 700; }
+    .nb-dt-day.tod { outline: 1px solid #2563eb; }
+    .nb-dt-list { max-height: 196px; overflow-y: auto; border-left: 1px solid #e5e7eb; padding-left: 4px; display: flex; flex-direction: column; gap: 2px; }
+    .nb-dt-opt { text-align: center; font-size: 12px; padding: 4px 2px; border-radius: 6px; cursor: pointer; }
+    .nb-dt-opt:hover { background: #e5e7eb; }
+    .nb-dt-opt.sel { background: #2563eb; color: #ffffff; font-weight: 700; }
+    .nb-dt-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px solid #e5e7eb; font-size: 11px; }
+    .nb-dt-link { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 12px; }
     .nb-hist-card { margin-top: 16px; }
     .nb-hist-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
     .nb-hist-item { background: var(--inp); border: 1px solid var(--brd); border-left: 3px solid var(--acc); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.45; }
@@ -241,7 +258,12 @@
               <div><label>Автомобиль клиента (вручную)</label><input type="text" id="nbCarText" placeholder="Например: Chery Tiggo 7 Pro, 2022"></div>
             </div>
             <div class="nb-two">
-              <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate" onchange="if(this.value && this.value.endsWith('T00:00')) this.value = this.value.slice(0,11) + '09:00'"></div>
+              <div class="nb-dt-wrap" id="nbDtWrap">
+                <label>Дата и время следующего контакта</label>
+                <input type="hidden" id="nbDate">
+                <input type="text" id="nbDateDisp" readonly placeholder="Выберите дату и время" onclick="openDtPicker()" style="cursor:pointer;">
+                <div class="nb-dt-pop" id="nbDtPop"></div>
+              </div>
               <div>
                 <label>Ожидаемый результат</label>
                 <select id="nbResult" onchange="toggleRefusal()">
@@ -281,7 +303,6 @@
         </div>
       </div>
     </div>
-
     <div id="viewCmp" style="display:none;">
       <div class="card">
         <div class="ptitle">Сравнение автомобиля с конкурентом</div>
@@ -312,6 +333,7 @@
     <button type="button" class="th-btn" data-th="gray" onclick="setTheme('gray')">Серая</button>
     <button type="button" class="th-btn" data-th="photo" onclick="setTheme('photo')">Обои</button>
   </div>
+
   <script>
     const USER = "admin", PASS = "esteo163", MANAGER = "Ковалев Сергей Игоревич", NL = String.fromCharCode(10);
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
@@ -329,8 +351,7 @@
     const CL_CHECKS = ["Омывающая", "Коврики и пороги", "Нет ошибок", "Нет пыли", "Багажник"];
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
-    let pvMode = "pct", nbEditId = null;
-
+    let pvMode = "pct", nbEditId = null, dtYear = 2026, dtMonth = 11;
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp"].forEach(k => {
         const key = k.toLowerCase();
@@ -395,6 +416,7 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
+
     function copyChecklist() {
       const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
       const W = 1200, pad = 28, gap = 18, cols = 3, cw = (W - pad * 2 - gap * (cols - 1)) / cols, ch = 315;
@@ -497,6 +519,7 @@
     function syncPvFromRub() { pvMode = "rub"; calc(); }
     function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
     function syncRateFromInp() { document.getElementById("rate").value = Math.min(25, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
+
     function doLogin() {
       if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
       else { document.getElementById("err").style.display = "block"; }
@@ -536,6 +559,75 @@
       const txt = ["Расчёт ESTEO: " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
       navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
+    const DT_MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function setNbDateVal(val) {
+      document.getElementById("nbDate").value = val || "";
+      document.getElementById("nbDateDisp").value = val ? fmtNbDate(val).replace(",", "") : "";
+    }
+    function parseDtVal() {
+      const v = document.getElementById("nbDate").value || defaultNbDate();
+      const [dPart, tPart = "09:00"] = v.split("T");
+      const [y, m, d] = dPart.split("-").map(Number);
+      const [hh, mm] = tPart.split(":").map(Number);
+      return { y: y || 2026, m: (m || 1) - 1, d: d || 1, hh: isNaN(hh) ? 9 : hh, mm: isNaN(mm) ? 0 : mm };
+    }
+    function openDtPicker() {
+      const cur = parseDtVal();
+      dtYear = cur.y; dtMonth = cur.m;
+      renderDtPicker();
+      document.getElementById("nbDtPop").style.display = "block";
+    }
+    function closeDtPicker() {
+      const pop = document.getElementById("nbDtPop");
+      if (pop) pop.style.display = "none";
+    }
+    function shiftDtMonth(delta) {
+      dtMonth += delta;
+      if (dtMonth < 0) { dtMonth = 11; dtYear--; }
+      if (dtMonth > 11) { dtMonth = 0; dtYear++; }
+      renderDtPicker();
+    }
+    function pickDtDay(y, m, d, close) {
+      const cur = parseDtVal();
+      setNbDateVal(`${y}-${pad2(m + 1)}-${pad2(d)}T${pad2(cur.hh)}:${pad2(cur.mm)}`);
+      if (close) closeDtPicker(); else renderDtPicker();
+    }
+    function pickDtHour(h, close) {
+      const cur = parseDtVal();
+      setNbDateVal(`${cur.y}-${pad2(cur.m + 1)}-${pad2(cur.d)}T${pad2(h)}:${pad2(cur.mm)}`);
+      if (close) closeDtPicker(); else renderDtPicker();
+    }
+    function pickDtMin(mn, close) {
+      const cur = parseDtVal();
+      setNbDateVal(`${cur.y}-${pad2(cur.m + 1)}-${pad2(cur.d)}T${pad2(cur.hh)}:${pad2(mn)}`);
+      if (close) closeDtPicker(); else renderDtPicker();
+    }
+    function renderDtPicker() {
+      const pop = document.getElementById("nbDtPop");
+      if (!pop) return;
+      const cur = parseDtVal(), tk = todayKey();
+      const first = new Date(dtYear, dtMonth, 1).getDay();
+      const offset = (first + 6) % 7;
+      const daysIn = new Date(dtYear, dtMonth + 1, 0).getDate();
+      let daysHtml = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(w => `<div class="nb-dt-wd">${w}</div>`).join("");
+      for (let i = 0; i < offset; i++) daysHtml += "<div></div>";
+      for (let d = 1; d <= daysIn; d++) {
+        const key = `${dtYear}-${pad2(dtMonth + 1)}-${pad2(d)}`;
+        const sel = cur.y === dtYear && cur.m === dtMonth && cur.d === d ? " sel" : "";
+        const tod = key === tk ? " tod" : "";
+        daysHtml += `<div class="nb-dt-day${sel}${tod}" onclick="pickDtDay(${dtYear},${dtMonth},${d},false)" ondblclick="pickDtDay(${dtYear},${dtMonth},${d},true)">${d}</div>`;
+      }
+      const hrs = Array.from({ length: 24 }, (_, h) => `<div class="nb-dt-opt${cur.hh === h ? " sel" : ""}" onclick="pickDtHour(${h},false)" ondblclick="pickDtHour(${h},true)">${pad2(h)}</div>`).join("");
+      const mins = Array.from({ length: 60 }, (_, mn) => `<div class="nb-dt-opt${cur.mm === mn ? " sel" : ""}" onclick="pickDtMin(${mn},false)" ondblclick="pickDtMin(${mn},true)">${pad2(mn)}</div>`).join("");
+      pop.innerHTML = `<div class="nb-dt-cols"><div><div class="nb-dt-hdr"><span>${DT_MONTHS[dtMonth]} ${dtYear}</span><span><button type="button" class="nb-dt-nav" onclick="shiftDtMonth(-1)">‹</button> <button type="button" class="nb-dt-nav" onclick="shiftDtMonth(1)">›</button></span></div><div class="nb-dt-grid">${daysHtml}</div></div><div class="nb-dt-list">${hrs}</div><div class="nb-dt-list">${mins}</div></div><div class="nb-dt-foot"><button type="button" class="nb-dt-link" onclick="setNbDateVal('');closeDtPicker()">Удалить</button><button type="button" class="nb-dt-link" onclick="setNbDateVal(todayKey()+'T09:00');closeDtPicker()">Сегодня</button></div>`;
+    }
+    document.addEventListener("click", e => {
+      const wrap = document.getElementById("nbDtWrap");
+      if (wrap && !wrap.contains(e.target)) closeDtPicker();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDtPicker(); });
+
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
     function todayKey() {
@@ -558,9 +650,13 @@
       const d = new Date(iso);
       return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
+    function isNoteOverdue(n) {
+      if (!n || !n.date) return false;
+      const t = new Date(n.date).getTime();
+      return !isNaN(t) && t < Date.now();
+    }
     function getNoteBadge(n, inToday) {
-      const tk = todayKey(), dk = (n.date || "").slice(0, 10);
-      const isOverdue = Boolean(dk && dk < tk);
+      const isOverdue = isNoteOverdue(n);
       if (n.result === "Отказ") return { cls: " err", txt: "Завершено (Отказ)", item: " closed" };
       if (n.result === "Покупка" || n.result === "Сделка") return { cls: " err", txt: "Завершено (Покупка)", item: " closed" };
       if (inToday) return { cls: isOverdue ? " err" : " ok", txt: "Обработать", item: isOverdue ? " overdue" : "" };
@@ -604,6 +700,7 @@
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
+
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -649,10 +746,11 @@
       ["nbFio", "nbCarText", "nbDesc", "nbRefusal"].forEach(id => document.getElementById(id).value = "");
       ["nbPayCredit", "nbPayCash", "nbPayBoth"].forEach(id => document.getElementById(id).checked = false);
       document.getElementById("nbPhone").value = "+7";
-      document.getElementById("nbDate").value = defaultNbDate();
+      setNbDateVal(defaultNbDate());
       document.getElementById("nbCarStatus").selectedIndex = 0;
       document.getElementById("nbResult").selectedIndex = 0;
       toggleRefusal();
+      closeDtPicker();
       renderNotes();
       renderHistory(null);
     }
@@ -664,7 +762,7 @@
       document.getElementById("nbPhone").value = n.phone || "+7";
       document.getElementById("nbCarStatus").value = n.carStatus || "У клиента нет авто.";
       document.getElementById("nbCarText").value = n.carText || "";
-      document.getElementById("nbDate").value = n.date || defaultNbDate();
+      setNbDateVal(n.date || defaultNbDate());
       document.getElementById("nbResult").value = n.result || "Интерес";
       document.getElementById("nbRefusal").value = n.refusal || "";
       document.getElementById("nbPayCredit").checked = Boolean(n.payCredit);
@@ -672,6 +770,7 @@
       document.getElementById("nbPayBoth").checked = !n.payCredit && !n.payCash && Boolean(n.payBoth);
       document.getElementById("nbDesc").value = n.desc || "";
       toggleRefusal();
+      closeDtPicker();
       renderNotes();
       renderHistory(n);
     }
@@ -713,29 +812,10 @@
           nextFields.desc ? `Задача: ${nextFields.desc}` : "Задача: без описания"
         ];
         if (nextFields.refusal) initLines.push(`Причина отказа: ${nextFields.refusal}`);
-        baseHist.push({
-          at: nowIso,
-          author: MANAGER,
-          action: nextFields.status === "done" ? "Создание и завершение" : "Создание карточки",
-          changes: initLines
-        });
+        baseHist.push({ at: nowIso, author: MANAGER, action: nextFields.status === "done" ? "Создание и завершение" : "Создание карточки", changes: initLines });
       } else {
-        const labels = [
-          ["fio", "ФИО"],
-          ["phone", "Телефон"],
-          ["carStatus", "Текущее авто"],
-          ["carText", "Авто клиента"],
-          ["date", "Дата контакта"],
-          ["result", "Ожидаемый результат"],
-          ["refusal", "Причина отказа"],
-          ["desc", "Описание задачи"],
-          ["status", "Статус"]
-        ];
-        const fmtField = (k, v) => {
-          if (k === "date") return fmtNbDate(v);
-          if (k === "status") return v === "done" ? "Обработана" : "В работе";
-          return v || "пусто";
-        };
+        const labels = [["fio", "ФИО"], ["phone", "Телефон"], ["carStatus", "Текущее авто"], ["carText", "Авто клиента"], ["date", "Дата контакта"], ["result", "Ожидаемый результат"], ["refusal", "Причина отказа"], ["desc", "Описание задачи"], ["status", "Статус"]];
+        const fmtField = (k, v) => k === "date" ? fmtNbDate(v) : (k === "status" ? (v === "done" ? "Обработана" : "В работе") : (v || "пусто"));
         const changes = [];
         labels.forEach(([k, lbl]) => {
           const oldVal = prev[k] || "", newVal = nextFields[k] || "";
@@ -743,12 +823,7 @@
         });
         const oldPay = getPayText(prev), newPay = getPayText(nextFields);
         if (oldPay !== newPay) changes.push(`Оплата: «${oldPay}» → «${newPay}»`);
-        baseHist.push({
-          at: nowIso,
-          author: MANAGER,
-          action: nextFields.result === "Отказ" ? "Завершено (Отказ)" : isBuy ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Завершено (ОК)" : "Изменение"),
-          changes
-        });
+        baseHist.push({ at: nowIso, author: MANAGER, action: nextFields.result === "Отказ" ? "Завершено (Отказ)" : isBuy ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Завершено (ОК)" : "Изменение"), changes });
       }
       const item = { id, ...nextFields, author: prev?.author || MANAGER, createdAt, updatedAt, history: baseHist };
       if (idx >= 0) notes[idx] = item; else notes.push(item);
@@ -762,164 +837,7 @@
       setNotes(getNotes().filter(x => x.id !== nbEditId));
       newNote();
     }
-    function escHtml(s) {
-      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function renderHistory(note) {
-      const box = document.getElementById("nbHistory");
-      if (!box) return;
-      if (!note) {
-        box.innerHTML = '<div style="font-size:13px;color:var(--mut);">Выберите клиента слева или создайте новую запись — здесь появится вся история.</div>';
-        return;
-      }
-      const fallbackAt = note.createdAt || (!isNaN(+note.id) ? new Date(+note.id).toISOString() : new Date().toISOString());
-      const hist = Array.isArray(note.history) && note.history.length
-        ? note.history
-        : [{ at: fallbackAt, author: note.author || MANAGER, action: "Создание карточки", changes: [] }];
-      box.innerHTML = hist.slice().reverse().map((h, i) => {
-        const num = hist.length - i;
-        const lines = Array.isArray(h.changes) && h.changes.length
-          ? h.changes.map(c => `<div>• ${escHtml(c)}</div>`).join("")
-          : "<div>Без изменений в полях</div>";
-        return `<div class="nb-hist-item"><div class="nb-hist-top"><span>#${num} · ${escHtml(h.action)} — ${escHtml(h.author || MANAGER)}</span><span class="nb-hist-meta">${fmtStamp(h.at)}</span></div><div class="nb-hist-diff">${lines}</div></div>`;
-      }).join("");
-    }
-    function toggleRefusal() {
-      const wrap = document.getElementById("nbRefusalWrap");
-      if (wrap) wrap.style.display = document.getElementById("nbResult").value === "Отказ" ? "block" : "none";
-    }
-    function pickPay(el) {
-      if (!el.checked) return;
-      ["nbPayCredit", "nbPayCash", "nbPayBoth"].forEach(id => {
-        const box = document.getElementById(id);
-        if (box && box !== el) box.checked = false;
-      });
-    }
-    function getPayText(obj) {
-      const arr = [];
-      if (obj.payCredit) arr.push("В кредит");
-      if (obj.payCash) arr.push("Без кредита");
-      if (obj.payBoth) arr.push("Рассмотрит оба варианта");
-      return arr.length ? arr.join(", ") : "не выбрано";
-    }
-    function newNote() {
-      nbEditId = null;
-      ["nbFio", "nbCarText", "nbDesc", "nbRefusal"].forEach(id => document.getElementById(id).value = "");
-      ["nbPayCredit", "nbPayCash", "nbPayBoth"].forEach(id => document.getElementById(id).checked = false);
-      document.getElementById("nbPhone").value = "+7";
-      document.getElementById("nbDate").value = defaultNbDate();
-      document.getElementById("nbCarStatus").selectedIndex = 0;
-      document.getElementById("nbResult").selectedIndex = 0;
-      toggleRefusal();
-      renderNotes();
-      renderHistory(null);
-    }
-    function openNote(id) {
-      const n = getNotes().find(x => x.id === id);
-      if (!n) return;
-      nbEditId = n.id;
-      document.getElementById("nbFio").value = n.fio || "";
-      document.getElementById("nbPhone").value = n.phone || "+7";
-      document.getElementById("nbCarStatus").value = n.carStatus || "У клиента нет авто.";
-      document.getElementById("nbCarText").value = n.carText || "";
-      document.getElementById("nbDate").value = n.date || defaultNbDate();
-      document.getElementById("nbResult").value = n.result || "Интерес";
-      document.getElementById("nbRefusal").value = n.refusal || "";
-      document.getElementById("nbPayCredit").checked = Boolean(n.payCredit);
-      document.getElementById("nbPayCash").checked = !n.payCredit && Boolean(n.payCash);
-      document.getElementById("nbPayBoth").checked = !n.payCredit && !n.payCash && Boolean(n.payBoth);
-      document.getElementById("nbDesc").value = n.desc || "";
-      toggleRefusal();
-      renderNotes();
-      renderHistory(n);
-    }
-    function saveNote(status) {
-      const fio = document.getElementById("nbFio").value.trim();
-      if (!fio) { alert("Укажите ФИО клиента"); return; }
-      const notes = getNotes(), nowIso = new Date().toISOString();
-      const idx = nbEditId ? notes.findIndex(x => x.id === nbEditId) : -1;
-      const prev = idx >= 0 ? notes[idx] : null;
-      const id = prev ? prev.id : String(Date.now());
-      const createdAt = prev ? (prev.createdAt || (!isNaN(+prev.id) ? new Date(+prev.id).toISOString() : nowIso)) : nowIso;
-      const updatedAt = prev ? nowIso : "";
-      const resVal = document.getElementById("nbResult").value;
-      const isBuy = resVal === "Покупка" || resVal === "Сделка";
-      const nextFields = {
-        fio,
-        phone: document.getElementById("nbPhone").value.trim(),
-        carStatus: document.getElementById("nbCarStatus").value,
-        carText: document.getElementById("nbCarText").value.trim(),
-        date: document.getElementById("nbDate").value,
-        result: resVal,
-        refusal: resVal === "Отказ" ? document.getElementById("nbRefusal").value.trim() : "",
-        payCredit: document.getElementById("nbPayCredit").checked,
-        payCash: document.getElementById("nbPayCash").checked,
-        payBoth: document.getElementById("nbPayBoth").checked,
-        desc: document.getElementById("nbDesc").value.trim(),
-        status: (resVal === "Отказ" || isBuy) ? "done" : status
-      };
-      const baseHist = prev
-        ? (Array.isArray(prev.history) && prev.history.length
-            ? prev.history.slice()
-            : [{ at: createdAt, author: prev.author || MANAGER, action: "Создание карточки", changes: [] }])
-        : [];
-      if (!prev) {
-        const initLines = [
-          `Клиент: ${nextFields.fio} (${nextFields.phone || "без телефона"})`,
-          `Контакт: ${fmtNbDate(nextFields.date)} · Результат: ${nextFields.result}`,
-          `Оплата: ${getPayText(nextFields)}`,
-          nextFields.desc ? `Задача: ${nextFields.desc}` : "Задача: без описания"
-        ];
-        if (nextFields.refusal) initLines.push(`Причина отказа: ${nextFields.refusal}`);
-        baseHist.push({
-          at: nowIso,
-          author: MANAGER,
-          action: nextFields.status === "done" ? "Создание и завершение" : "Создание карточки",
-          changes: initLines
-        });
-      } else {
-        const labels = [
-          ["fio", "ФИО"],
-          ["phone", "Телефон"],
-          ["carStatus", "Текущее авто"],
-          ["carText", "Авто клиента"],
-          ["date", "Дата контакта"],
-          ["result", "Ожидаемый результат"],
-          ["refusal", "Причина отказа"],
-          ["desc", "Описание задачи"],
-          ["status", "Статус"]
-        ];
-        const fmtField = (k, v) => {
-          if (k === "date") return fmtNbDate(v);
-          if (k === "status") return v === "done" ? "Обработана" : "В работе";
-          return v || "пусто";
-        };
-        const changes = [];
-        labels.forEach(([k, lbl]) => {
-          const oldVal = prev[k] || "", newVal = nextFields[k] || "";
-          if (oldVal !== newVal) changes.push(`${lbl}: «${fmtField(k, oldVal)}» → «${fmtField(k, newVal)}»`);
-        });
-        const oldPay = getPayText(prev), newPay = getPayText(nextFields);
-        if (oldPay !== newPay) changes.push(`Оплата: «${oldPay}» → «${newPay}»`);
-        baseHist.push({
-          at: nowIso,
-          author: MANAGER,
-          action: nextFields.result === "Отказ" ? "Завершено (Отказ)" : isBuy ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Завершено (ОК)" : "Изменение"),
-          changes
-        });
-      }
-      const item = { id, ...nextFields, author: prev?.author || MANAGER, createdAt, updatedAt, history: baseHist };
-      if (idx >= 0) notes[idx] = item; else notes.push(item);
-      setNotes(notes); nbEditId = id; renderNotes(); renderHistory(item);
-      const t = document.getElementById("toastNb");
-      t.innerText = nextFields.result === "Отказ" ? "Завершено (Отказ)" : isBuy ? "Завершено (Покупка)" : (nextFields.status === "done" ? "Обработка завершена (ОК)" : "Задача записана");
-      t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000);
-    }
-    function deleteNote() {
-      if (!nbEditId) { newNote(); return; }
-      setNotes(getNotes().filter(x => x.id !== nbEditId));
-      newNote();
-    }
+
     const CMP_OUR = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -935,6 +853,7 @@
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
       { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." }
     ];
+
     const CMP_RIVALS = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
