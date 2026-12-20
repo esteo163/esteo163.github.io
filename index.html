@@ -86,13 +86,23 @@
     .nb-item { background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: 0.2s; }
     .nb-item:hover, .nb-item.active { border-color: var(--acc); }
     .nb-item.done { border-left: 3px solid var(--ok); }
+    .nb-item.overdue { border-left: 3px solid var(--err); }
     .nb-name { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 4px; }
     .nb-meta { font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .nb-badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(200,164,110,0.16); color: var(--acc); }
     .nb-badge.ok { background: rgba(16,185,129,0.18); color: var(--ok); }
+    .nb-badge.err { background: rgba(239,68,68,0.18); color: var(--err); }
     .nb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .nb-two { grid-template-columns: 1fr; } }
     .nb-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 6px; }
+    .cmp-wrap { overflow-x: auto; margin-top: 8px; }
+    .cmp-tbl { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .cmp-tbl th, .cmp-tbl td { border-bottom: 1px solid var(--brd); padding: 10px 12px; text-align: left; font-size: 14px; vertical-align: middle; }
+    .cmp-tbl th { color: var(--acc); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .cmp-inp { margin-bottom: 0 !important; padding: 7px 10px !important; font-size: 13px !important; }
+    .cmp-diff { font-weight: 600; font-size: 13px; color: var(--mut); }
+    .cmp-diff.win { color: var(--ok); }
+    .cmp-diff.lose { color: var(--err); }
     #starsLayer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sparkle { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #fff8dc 0%, #e0be82 45%, transparent 72%); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; }
     .sparkle.dot { clip-path: circle(22% at 50% 50%); }
@@ -129,6 +139,7 @@
           <button class="tab-btn active" id="tabCalc" onclick="switchTab('calc')">Калькулятор сделок</button>
           <button class="tab-btn" id="tabCheck" onclick="switchTab('check')">Чек-лист дежурного</button>
           <button class="tab-btn" id="tabNotes" onclick="switchTab('notes')">Записная книжка</button>
+          <button class="tab-btn" id="tabCmp" onclick="switchTab('cmp')">Сравнение авто</button>
         </div>
       </div>
       <button class="out-btn" onclick="doLogout()">Выйти</button>
@@ -241,8 +252,31 @@
           <div class="toast" id="toastNb">Сохранено!</div>
         </div>
         <div class="card">
-          <div class="ptitle" style="margin-bottom:10px;">Задачи на сегодня</div>
+          <div class="ptitle" style="margin-bottom:10px;">Сегодня и просрочено</div>
           <div class="nb-list" id="nbTodayList" style="margin-top:0;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewCmp" style="display:none;">
+      <div class="card">
+        <div class="ptitle">Сравнение автомобиля ESTEO с конкурентом</div>
+        <div class="nb-two">
+          <div><label>Наш автомобиль</label><select id="cmpOur" onchange="renderCompare()"></select></div>
+          <div><label>Конкурент</label><select id="cmpRival" onchange="renderCompare()"></select></div>
+        </div>
+        <div class="cmp-wrap">
+          <table class="cmp-tbl">
+            <thead>
+              <tr>
+                <th style="width:24%;">Параметр</th>
+                <th style="width:27%;" id="cmpOurHdr">ESTEO</th>
+                <th style="width:27%;" id="cmpRivalHdr">Конкурент</th>
+                <th style="width:22%;">Разница</th>
+              </tr>
+            </thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -274,7 +308,7 @@
     let pvMode = "pct", nbEditId = null;
 
     function switchTab(tab) {
-      ["Calc", "Check", "Notes"].forEach(k => {
+      ["Calc", "Check", "Notes", "Cmp"].forEach(k => {
         const key = k.toLowerCase();
         document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
         document.getElementById("tab" + k).classList.toggle("active", tab === key);
@@ -447,7 +481,7 @@
     function showApp() {
       document.getElementById("auth").style.display = "none";
       document.getElementById("app").style.display = "block";
-      initCars(); initChecklist(); newNote();
+      initCars(); initChecklist(); newNote(); initCompare();
     }
     function calc() {
       const c = CARS[+document.getElementById("car").value];
@@ -501,11 +535,16 @@
       return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
     function buildNoteCard(n) {
+      const tk = todayKey(), dk = (n.date || "").slice(0, 10);
+      const isOverdue = Boolean(dk && dk < tk && n.status !== "done");
       const ph = (n.phone || "").replace(/</g, "&lt;");
       const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
       const up = fmtStamp(n.updatedAt);
       const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
-      return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+      const badgeCls = n.status === "done" ? " ok" : isOverdue ? " err" : "";
+      const badgeTxt = n.status === "done" ? "Обработана" : isOverdue ? "Просрочено" : "В работе";
+      const itemCls = "nb-item" + (n.status === "done" ? " done" : isOverdue ? " overdue" : "") + (n.id === nbEditId ? " active" : "");
+      return `<div class="${itemCls}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${badgeCls}">${badgeTxt}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
     }
     function renderNotes() {
       const list = document.getElementById("nbList");
@@ -524,10 +563,13 @@
         : `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
       if (todayBox) {
         const tk = todayKey();
-        const todayNotes = all.filter(n => (n.date || "").slice(0, 10) === tk);
-        todayBox.innerHTML = todayNotes.length
-          ? todayNotes.map(buildNoteCard).join("")
-          : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня задач нет</div>';
+        const dueNotes = all.filter(n => {
+          const dk = (n.date || "").slice(0, 10);
+          return dk === tk || (dk && dk < tk && n.status !== "done");
+        });
+        todayBox.innerHTML = dueNotes.length
+          ? dueNotes.map(buildNoteCard).join("")
+          : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
     function newNote() {
@@ -573,6 +615,75 @@
       setNotes(getNotes().filter(x => x.id !== nbEditId));
       newNote();
     }
+    const CMP_OUR = [
+      { name: "ESTEO MX (2.0T 8AT)", price: 3990000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ET8 (Топ)", price: 7690000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ES (2025)", price: 6170000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ET (2026 ТОП)", price: 6990000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный" },
+      { name: "ESTEO V27 (Премиум)", price: 5920000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный" }
+    ];
+    const CMP_RIVALS = [
+      { name: "Geely Monjaro", price: 4549990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1780, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный" },
+      { name: "Haval F7 (II)", price: 3499000, len: 4780, wid: 1890, hgt: 1675, base: 2800, clr: 191, mass: 1715, trunk: 533, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 192, hp30: "—", tq: 320, bat: 0, acc: 9.4, range: 0, fuel: 8.6, tank: 55, drv: "Полный" },
+      { name: "Chery Tiggo 8 Pro Max", price: 4040000, len: 4720, wid: 1860, hgt: 1705, base: 2710, clr: 190, mass: 1768, trunk: 479, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.5, tank: 57, drv: "Полный" },
+      { name: "Lixiang L7", price: 6890000, len: 5050, wid: 1995, hgt: 1750, base: 3005, clr: 180, mass: 2450, trunk: 495, eng: "Последовательный гибрид", cc: 1496, hp: 449, hp30: "—", tq: 620, bat: 42.8, acc: 5.3, range: 1100, fuel: 7.6, tank: 65, drv: "Полный" },
+      { name: "Voyah Free", price: 6590000, len: 4905, wid: 1950, hgt: 1645, base: 2960, clr: 213, mass: 2340, trunk: 560, eng: "Последовательный гибрид", cc: 1499, hp: 490, hp30: "—", tq: 720, bat: 39.2, acc: 4.8, range: 960, fuel: 7.4, tank: 56, drv: "Полный" }
+    ];
+    const CMP_ROWS = [
+      { k: "price", l: "Цена (РРЦ)", u: "₽", dir: "low" },
+      { k: "len", l: "Длина", u: "мм", dir: "high" },
+      { k: "wid", l: "Ширина", u: "мм", dir: "high" },
+      { k: "hgt", l: "Высота", u: "мм", dir: "high" },
+      { k: "base", l: "Колёсная база", u: "мм", dir: "high" },
+      { k: "clr", l: "Дорожный просвет (макс.)", u: "мм", dir: "high" },
+      { k: "mass", l: "Снаряжённая масса", u: "кг", dir: "low" },
+      { k: "trunk", l: "Объём багажника (мин.)", u: "л", dir: "high" },
+      { k: "eng", l: "Тип силовой установки", u: "", dir: "txt" },
+      { k: "cc", l: "Объём ДВС", u: "см³", dir: "high" },
+      { k: "hp", l: "Пиковая мощность", u: "л.с.", dir: "high" },
+      { k: "hp30", l: "30-мин. мощность (налог.)", u: "", dir: "txt" },
+      { k: "tq", l: "Крутящий момент", u: "Нм", dir: "high" },
+      { k: "bat", l: "Ёмкость батареи", u: "кВт·ч", dir: "high" },
+      { k: "acc", l: "Разгон 0–100 км/ч", u: "с", dir: "low" },
+      { k: "range", l: "Запас хода (WLTP)", u: "км", dir: "high" },
+      { k: "fuel", l: "Расход (смешанный)", u: "л/100км", dir: "low" },
+      { k: "tank", l: "Объём топливного бака", u: "л", dir: "high" },
+      { k: "drv", l: "Привод", u: "", dir: "txt" }
+    ];
+    function initCompare() {
+      const o = document.getElementById("cmpOur"), r = document.getElementById("cmpRival");
+      if (!o || !r) return;
+      o.innerHTML = CMP_OUR.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+      r.innerHTML = CMP_RIVALS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+      renderCompare();
+    }
+    function renderCompare() {
+      const oi = +document.getElementById("cmpOur").value, ri = +document.getElementById("cmpRival").value;
+      const our = CMP_OUR[oi], riv = CMP_RIVALS[ri];
+      document.getElementById("cmpOurHdr").innerText = our.name;
+      document.getElementById("cmpRivalHdr").innerText = riv.name;
+      document.getElementById("cmpBody").innerHTML = CMP_ROWS.map(row => {
+        const v1 = our[row.k], v2 = riv[row.k];
+        let diff = "—", cls = "cmp-diff";
+        if (row.dir !== "txt") {
+          const d = +(Number(v1) - Number(v2)).toFixed(2);
+          if (d === 0) diff = "Равно";
+          else {
+            const sign = d > 0 ? "+" : "";
+            diff = `${sign}${d.toLocaleString("ru-RU")} ${row.u}`;
+            const win = row.dir === "high" ? d > 0 : d < 0;
+            cls = "cmp-diff " + (win ? "win" : "lose");
+          }
+        } else { diff = String(v1) === String(v2) ? "Совпадает" : "Отличается"; }
+        return `<tr><td>${row.l}</td><td><input class="cmp-inp" type="${row.dir === "txt" ? "text" : "number"}" step="any" value="${v1}" onchange="updCmp('our',${oi},'${row.k}',this.value)"></td><td><input class="cmp-inp" type="${row.dir === "txt" ? "text" : "number"}" step="any" value="${v2}" onchange="updCmp('riv',${ri},'${row.k}',this.value)"></td><td class="${cls}">${diff}</td></tr>`;
+      }).join("");
+    }
+    function updCmp(side, idx, key, val) {
+      const target = side === "our" ? CMP_OUR[idx] : CMP_RIVALS[idx];
+      const row = CMP_ROWS.find(x => x.k === key);
+      target[key] = row.dir === "txt" ? val : (Number(val) || 0);
+      renderCompare();
+    }
     function setTheme(th) {
       document.body.dataset.theme = th;
       localStorage.setItem("esteo_theme", th);
@@ -591,8 +702,5 @@
     initStars();
     if (localStorage.getItem("esteo_ok") === "1") showApp();
   </script>
-</body>
-</html>
-
 </body>
 </html>
