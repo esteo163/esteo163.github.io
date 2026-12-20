@@ -135,6 +135,7 @@
     .pr-kpi-val { font-size: 20px; font-weight: 700; color: var(--txt); }
     .pr-kpi-val.deal { color: var(--ok); }
     .pr-kpi-val.acc { color: var(--acc); }
+    .pr-sec-row td { background: rgba(200,164,110,0.1); color: var(--acc); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     #starsLayer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sparkle { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #fff8dc 0%, #e0be82 45%, transparent 72%); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; }
     .sparkle.dot { clip-path: circle(22% at 50% 50%); }
@@ -998,6 +999,34 @@
       r.innerHTML = CMP_RIVALS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
       renderCompare();
     }
+    function buildPriceExtras(c) {
+      const nm = c.name || "", pr = c.pros || "";
+      const brand = nm.split("·")[0].trim().split(" ").slice(0, 2).join(" ");
+      const trim = nm.includes("·") ? nm.split("·").slice(1).join("·").trim() : "Базовая";
+      const seats = /7\s*мест|2\+3\+2|2\+2\+3/i.test(nm + " " + pr) ? "7 мест" : (/6\s*мест|2\+2\+2/i.test(nm + " " + pr) ? "6 мест" : "5 мест");
+      const body = /седан/i.test(pr) ? `Седан · ${seats}` : (/минивэн/i.test(pr) ? `Минивэн · ${seats}` : (/пикап/i.test(pr) ? `Пикап · ${seats}` : `Кроссовер / внедорожник · ${seats}`));
+      const box = /9AT/i.test(c.eng) ? "Автомат 9AT" : (/8AT/i.test(c.eng) ? "Автомат 8AT" : (/7DCT/i.test(c.eng) ? "Робот 7DCT" : (/6DCT/i.test(c.eng) ? "Робот 6DCT" : (/электро/i.test(c.eng) && !/гибрид/i.test(c.eng) ? "Редуктор (электропривод)" : "Электрическая трансмиссия / редуктор"))));
+      const fuelParts = [];
+      if (/АИ-92/i.test(pr)) fuelParts.push("Бензин АИ-92");
+      if (/зарядк/i.test(pr)) fuelParts.push("Быстрая зарядка DC");
+      if (/V2L/i.test(pr)) fuelParts.push("Внешнее питание V2L");
+      if (/господдержк/i.test(pr)) fuelParts.push("Доступна господдержка");
+      const suspParts = [];
+      if (/рам/i.test(pr)) suspParts.push("Рамная конструкция");
+      if (/пневм/i.test(pr)) suspParts.push("Пневмоподвеска");
+      if (/блокиров|понижайк|XWD|Part-time/i.test(pr)) suspParts.push("Внедорожные блокировки / режимы");
+      if (/брод/i.test(pr)) suspParts.push(pr.match(/брод\s*\d+\s*мм/i)?.[0] || "Защита брода");
+      const siblings = PRICE_CATALOG.filter(x => x.name.split("·")[0].trim() === nm.split("·")[0].trim()).map(x => `${x.name} (${x.price > 0 ? fmt(x.price) : "по запросу"})`).join(" | ");
+      return [
+        ["Модель и комплектация", `${brand} — ${trim}`],
+        ["Тип кузова и посадка", body],
+        ["Коробка передач / трансмиссия", `${box} · ${c.drv || "—"} привод`],
+        ["Топливо, зарядка и программы", fuelParts.length ? fuelParts.join(" · ") : "Стандартные условия прайса"],
+        ["Подвеска и проходимость", suspParts.length ? suspParts.join(" · ") : `Дорожный просвет ${c.clr > 0 ? c.clr + " мм" : "—"}`],
+        ["Оснащение из прайса", pr || "—"],
+        ["Все комплектации этой модели в прайсе", siblings || nm]
+      ];
+    }
     function initPrices() {
       const sel = document.getElementById("priceSel");
       if (!sel) return;
@@ -1015,8 +1044,9 @@
       if (!box || !sel || !PRICE_CATALOG.length) return;
       const c = PRICE_CATALOG[+sel.value] || PRICE_CATALOG[0];
       const disc = c.price > 0 && c.deal > 0 ? Math.max(0, c.price - c.deal) : 0;
-      const rowsHtml = CMP_ROWS.map(row => `<tr><td>${row.l}</td><td><b>${fmtCmpVal(c[row.k], row)}</b></td></tr>`).join("");
-      box.innerHTML = `<div class="pr-hero"><div class="pr-kpi"><div class="pr-kpi-lbl">Базовая цена (РРЦ / МЦП)</div><div class="pr-kpi-val">${c.price > 0 ? fmt(c.price) : "По запросу"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Цена с учётом выгод</div><div class="pr-kpi-val deal">${c.deal > 0 ? fmt(c.deal) : "—"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Максимальная выгода</div><div class="pr-kpi-val acc">${disc > 0 ? "-" + fmt(disc) : "—"}</div></div></div><div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th style="width:36%;">Параметр прайса</th><th>Значение</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+      const baseRows = CMP_ROWS.map(row => `<tr><td>${row.l}</td><td><b>${fmtCmpVal(c[row.k], row)}</b></td></tr>`).join("");
+      const extRows = buildPriceExtras(c).map(([lbl, val]) => `<tr><td>${lbl}</td><td><b>${escHtml(val)}</b></td></tr>`).join("");
+      box.innerHTML = `<div class="pr-hero"><div class="pr-kpi"><div class="pr-kpi-lbl">Базовая цена (РРЦ / МЦП)</div><div class="pr-kpi-val">${c.price > 0 ? fmt(c.price) : "По запросу"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Цена с учётом выгод</div><div class="pr-kpi-val deal">${c.deal > 0 ? fmt(c.deal) : "—"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Максимальная выгода</div><div class="pr-kpi-val acc">${disc > 0 ? "-" + fmt(disc) : "—"}</div></div></div><div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th style="width:36%;">Параметр прайса</th><th>Значение</th></tr></thead><tbody>${baseRows}<tr class="pr-sec-row"><td colspan="2">Расширенные данные и комплектации из прайса</td></tr>${extRows}</tbody></table></div>`;
     }
     function fmtCmpVal(v, row) {
       if (row.dir === "txt") return String(v || "—");
@@ -1068,4 +1098,3 @@
   </script>
 </body>
 </html>
-
