@@ -190,7 +190,7 @@
           <div class="ptitle">Карточка контакта</div>
           <div class="nb-two">
             <div><label>ФИО клиента</label><input type="text" id="nbFio" placeholder="Иванов Иван Иванович"></div>
-            <div><label>Номер телефона</label><input type="text" id="nbPhone" placeholder="+7 (999) 000-00-00"></div>
+            <div><label>Номер телефона</label><input type="text" id="nbPhone" value="+7" placeholder="+7 (999) 000-00-00" onfocus="if(!this.value.trim())this.value='+7'" oninput="if(!this.value.startsWith('+7'))this.value='+7'+this.value.replace(/^\+?7?/,'')"></div>
           </div>
           <div class="nb-two">
             <div>
@@ -204,7 +204,7 @@
             <div><label>Автомобиль клиента (вручную)</label><input type="text" id="nbCarText" placeholder="Например: Chery Tiggo 7 Pro, 2022"></div>
           </div>
           <div class="nb-two">
-            <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate"></div>
+            <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate" onchange="if(this.value && this.value.endsWith('T00:00')) this.value = this.value.slice(0,11) + '09:00'"></div>
             <div>
               <label>Ожидаемый результат</label>
               <select id="nbResult">
@@ -357,7 +357,7 @@
     function showApp() {
       document.getElementById("auth").style.display = "none";
       document.getElementById("app").style.display = "block";
-      initCars(); initChecklist(); renderNotes();
+      initCars(); initChecklist(); newNote();
     }
     function calc() {
       const c = CARS[+document.getElementById("car").value];
@@ -390,6 +390,12 @@
     }
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
+    function defaultNbDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T09:00`;
+    }
     function fmtNbDate(val) {
       if (!val) return "без даты";
       const d = new Date(val);
@@ -398,11 +404,16 @@
     function renderNotes() {
       const list = document.getElementById("nbList"), notes = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
       if (!notes.length) { list.innerHTML = '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">Пока нет записей</div>'; return; }
-      list.innerHTML = notes.map(n => `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div class="nb-name">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span></div></div>`).join("");
+      list.innerHTML = notes.map(n => {
+        const ph = (n.phone || "").replace(/</g, "&lt;");
+        return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div class="nb-name">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+      }).join("");
     }
     function newNote() {
       nbEditId = null;
-      ["nbFio", "nbPhone", "nbCarText", "nbDate", "nbDesc"].forEach(id => document.getElementById(id).value = "");
+      ["nbFio", "nbCarText", "nbDesc"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("nbPhone").value = "+7";
+      document.getElementById("nbDate").value = defaultNbDate();
       document.getElementById("nbCarStatus").selectedIndex = 0;
       document.getElementById("nbResult").selectedIndex = 0;
       renderNotes();
@@ -412,10 +423,10 @@
       if (!n) return;
       nbEditId = n.id;
       document.getElementById("nbFio").value = n.fio || "";
-      document.getElementById("nbPhone").value = n.phone || "";
+      document.getElementById("nbPhone").value = n.phone || "+7";
       document.getElementById("nbCarStatus").value = n.carStatus || "У клиента нет авто.";
       document.getElementById("nbCarText").value = n.carText || "";
-      document.getElementById("nbDate").value = n.date || "";
+      document.getElementById("nbDate").value = n.date || defaultNbDate();
       document.getElementById("nbResult").value = n.result || "Интерес";
       document.getElementById("nbDesc").value = n.desc || "";
       renderNotes();
@@ -439,5 +450,7 @@
     }
     if (localStorage.getItem("esteo_ok") === "1") showApp();
   </script>
+</body>
+</html>
 </body>
 </html>
