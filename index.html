@@ -189,10 +189,10 @@
         <div class="salon-items" id="salonDemo"></div>
       </div>
       <div class="cl-actions">
-        <button class="btn" onclick="copyChecklist()">Скопировать отчёт дежурного</button>
+        <button class="btn" onclick="copyChecklist()">Сохранить / скопировать JPG-отчёт</button>
         <button class="btn btn-sec" onclick="resetChecklist()">Очистить</button>
       </div>
-      <div class="toast" id="toastCl">Отчёт дежурного скопирован!</div>
+      <div class="toast" id="toastCl">JPG-отчёт готов!</div>
     </div>
 
     <div id="viewNotes" style="display:none;">
@@ -334,17 +334,79 @@
       localStorage.removeItem("esteo_cl_v1");
     }
     function copyChecklist() {
-      const lines = ["ЧЕК-ЛИСТ ДЕЖУРНОГО ESTEO (" + new Date().toLocaleDateString("ru-RU") + ")", ""];
+      const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+      const W = 1200, pad = 28, gap = 18, cols = 3, cw = (W - pad * 2 - gap * (cols - 1)) / cols, ch = 315;
+      const rows = Math.ceil(CL_MODELS.length / cols), salonY = 86 + rows * (ch + gap) + 6, H = salonY + 195 + pad;
+      cv.width = W; cv.height = H;
+      ctx.fillStyle = "#0f1115"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#c8a46e"; ctx.font = "bold 22px -apple-system, Segoe UI, sans-serif";
+      const now = new Date(), stamp = now.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      ctx.fillText("ESTEO · ЧЕК-ЛИСТ ДЕЖУРНОГО", pad, 48);
+      ctx.fillStyle = "#9ca3af"; ctx.font = "15px -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(stamp, W - pad - ctx.measureText(stamp).width, 48);
+      const drawMark = (x, y, ok, no) => {
+        ctx.fillStyle = ok ? "#10b981" : "#262b34"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = no ? "#ef4444" : "#262b34"; ctx.fillRect(x + 22, y, 16, 16);
+        ctx.fillStyle = "#0f1115"; ctx.font = "bold 12px sans-serif";
+        if (ok) ctx.fillText("✓", x + 3, y + 13);
+        if (no) ctx.fillText("!", x + 28, y + 13);
+      };
       document.querySelectorAll(".cl-card").forEach((card, i) => {
-        const body = document.getElementById("body-" + i).dataset.state || "не указан";
-        const mil = card.querySelector(".cl-mileage").value || "-";
-        const fuel = card.querySelector(".cl-fuel").value || "-";
-        const note = card.querySelector(".cl-note").value.trim();
-        const issues = [];
-        card.querySelectorAll(".cl-row").forEach(r => { const no = r.querySelector(".cb-no"); if (no && no.checked) issues.push(r.querySelector("span").innerText); });
-        lines.push(`• ${card.dataset.model}: кузов — ${body}, пробег — ${mil}, топливо — ${fuel}%` + (issues.length ? ` | Замечания: ${issues.join(", ")}` : "") + (note ? ` | Прим.: ${note}` : ""));
+        const x = pad + (i % cols) * (cw + gap), y = 80 + Math.floor(i / cols) * (ch + gap);
+        ctx.fillStyle = "#181b21"; ctx.strokeStyle = "#2e3440"; ctx.lineWidth = 1.5;
+        ctx.fillRect(x, y, cw, ch); ctx.strokeRect(x, y, cw, ch);
+        ctx.fillStyle = "#c8a46e"; ctx.font = "bold 17px sans-serif";
+        ctx.fillText(card.dataset.model, x + 16, y + 30);
+        ctx.fillStyle = "#2e3440"; ctx.fillRect(x + 16, y + 40, cw - 32, 1);
+        card.querySelectorAll(".cl-row").forEach((r, ri) => {
+          const ry = y + 66 + ri * 28, lbl = r.querySelector("span").innerText;
+          ctx.fillStyle = "#f3f4f6"; ctx.font = "14px sans-serif";
+          ctx.fillText(lbl, x + 16, ry);
+          const ok = r.querySelector(".cb-ok"), no = r.querySelector(".cb-no");
+          if (ok && no) drawMark(x + cw - 54, ry - 12, ok.checked, no.checked);
+          else {
+            const st = document.getElementById("body-" + i).dataset.state || "—";
+            ctx.fillStyle = st === "чистый" ? "#10b981" : st === "грязный" ? "#ef4444" : "#9ca3af";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText(st, x + cw - 16 - ctx.measureText(st).width, ry);
+          }
+        });
+        const mil = card.querySelector(".cl-mileage").value || "—", fuel = card.querySelector(".cl-fuel").value || "—";
+        const note = (card.querySelector(".cl-note").value || "").trim().slice(0, 44);
+        ctx.fillStyle = "#9ca3af"; ctx.font = "13px sans-serif";
+        ctx.fillText(`Пробег: ${mil}   Топливо: ${fuel}%`, x + 16, y + 252);
+        if (note) { ctx.fillStyle = "#e2be82"; ctx.fillText(note, x + 16, y + 282); }
       });
-      navigator.clipboard.writeText(lines.join(NL)).then(() => { const t = document.getElementById("toastCl"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
+      ctx.fillStyle = "#181b21"; ctx.strokeStyle = "#2e3440";
+      ctx.fillRect(pad, salonY, W - pad * 2, 185); ctx.strokeRect(pad, salonY, W - pad * 2, 185);
+      ctx.fillStyle = "#c8a46e"; ctx.font = "bold 14px sans-serif";
+      ctx.fillText("САЛОН", W / 2 - 26, salonY + 26);
+      const drawSalonGroup = (title, id, gy) => {
+        ctx.fillStyle = "#f3f4f6"; ctx.font = "bold 13px sans-serif"; ctx.fillText(title, pad + 18, gy);
+        let sx = pad + 18;
+        document.querySelectorAll(`#${id} .s-item`).forEach(el => {
+          const txt = el.querySelector("span").innerText;
+          ctx.font = "13px sans-serif";
+          const bw = ctx.measureText(txt).width + 62;
+          ctx.fillStyle = "#22262f"; ctx.fillRect(sx, gy + 10, bw, 30);
+          ctx.fillStyle = "#f3f4f6"; ctx.fillText(txt, sx + 10, gy + 30);
+          drawMark(sx + bw - 46, gy + 17, el.querySelector(".cb-ok").checked, el.querySelector(".cb-no").checked);
+          sx += bw + 10;
+        });
+      };
+      drawSalonGroup("Дилерский центр", "salonDc", salonY + 52);
+      drawSalonGroup("Демонстрационные", "salonDemo", salonY + 118);
+      const jpgUrl = cv.toDataURL("image/jpeg", 0.93);
+      const a = document.createElement("a");
+      a.href = jpgUrl; a.download = `esteo-checklist-${now.toISOString().slice(0, 10)}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      const showToast = msg => { const t = document.getElementById("toastCl"); t.innerText = msg; t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2600); };
+      if (navigator.clipboard && window.ClipboardItem) {
+        cv.toBlob(blob => {
+          if (!blob) { showToast("Файл JPG сохранён!"); return; }
+          navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => showToast("Скопировано в буфер и сохранено в JPG!")).catch(() => showToast("Файл JPG сохранён!"));
+        }, "image/png");
+      } else { showToast("Файл JPG сохранён!"); }
     }
     function initCars() {
       const sel = document.getElementById("car");
