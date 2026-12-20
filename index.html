@@ -1,3 +1,4 @@
+<!-- === БЛОК 1 из 18 === -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -38,6 +39,7 @@
     .tab-btn { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+    /* === БЛОК 2 из 18 === */
     .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
@@ -80,6 +82,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
+    /* === БЛОК 3 из 18 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
@@ -128,14 +131,6 @@
     .cmp-diff { font-weight: 600; font-size: 13px; color: var(--mut); }
     .cmp-diff.win { color: var(--ok); }
     .cmp-diff.lose { color: var(--err); }
-    .pr-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 16px; }
-    @media (max-width: 720px) { .pr-hero { grid-template-columns: 1fr; } }
-    .pr-kpi { background: var(--inp); border: 1px solid var(--brd); border-radius: 12px; padding: 14px 16px; }
-    .pr-kpi-lbl { font-size: 12px; color: var(--mut); margin-bottom: 4px; }
-    .pr-kpi-val { font-size: 20px; font-weight: 700; color: var(--txt); }
-    .pr-kpi-val.deal { color: var(--ok); }
-    .pr-kpi-val.acc { color: var(--acc); }
-    .pr-sec-row td { background: rgba(200,164,110,0.1); color: var(--acc); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     #starsLayer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sparkle { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #fff8dc 0%, #e0be82 45%, transparent 72%); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; }
     .sparkle.dot { clip-path: circle(22% at 50% 50%); }
@@ -148,6 +143,7 @@
     body[data-theme="light"] .btn-sec { color: var(--mut); }
   </style>
 </head>
+<!-- === БЛОК 4 из 18 === -->
 <body>
   <div id="starsLayer"></div>
   <div id="auth">
@@ -224,6 +220,7 @@
         </div>
       </div>
     </div>
+<!-- === БЛОК 5 из 18 === -->
     <div id="viewCheck" style="display:none;">
       <div class="cl-grid" id="clCarsContainer"></div>
       <div class="salon-box">
@@ -312,6 +309,7 @@
         </div>
       </div>
     </div>
+<!-- === БЛОК 6 из 18 === -->
     <div id="viewCmp" style="display:none;">
       <div class="card">
         <div class="ptitle">Сравнение автомобиля с конкурентом</div>
@@ -353,8 +351,9 @@
   </div>
 
   <script>
+    /* === БЛОК 6 из 18 (скрипт) === */
     const USER = "admin", PASS = "esteo163", MANAGER = "Ковалев Сергей Игоревич", NL = String.fromCharCode(10);
-    const SYNC_URL = "https://google.com";
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwtd0ifRfKRjNl21XQCAMicok0p4z2_up_wwaczx34dj6mcbgbAMbKFWRPkTUESbDFi/exec";
     const SYNC_KEY = "esteo163_sync";
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
     const CARS = [
@@ -372,6 +371,7 @@
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
     let pvMode = "pct", nbEditId = null, dtYear = 2026, dtMonth = 11;
+    /* === БЛОК 7 из 18 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
         const key = k.toLowerCase();
@@ -436,6 +436,7 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
+    /* === БЛОК 8 из 18 === */
     function copyChecklist() {
       const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
       const W = 1200, pad = 28, gap = 18, cols = 3, cw = (W - pad * 2 - gap * (cols - 1)) / cols, ch = 315;
@@ -538,6 +539,7 @@
     function syncPvFromRub() { pvMode = "rub"; calc(); }
     function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
     function syncRateFromInp() { document.getElementById("rate").value = Math.min(25, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
+    /* === БЛОК 9 из 18 === */
     function doLogin() {
       if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
       else { document.getElementById("err").style.display = "block"; }
@@ -653,12 +655,13 @@
       if (wrap && !wrap.contains(e.target)) closeDtPicker();
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDtPicker(); });
+    /* === БЛОК 10 из 18 === */
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
     async function pullNotes() {
-      if (!SYNC_URL.startsWith("https://")) return;
+                 if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
       try {
-        const res = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`);
+        const res = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.items)) {
           const local = getNotes();
@@ -675,13 +678,29 @@
         }
       } catch (e) {}
     }
-    function pushNote(action, id, item) {
-      if (!SYNC_URL.startsWith("https://")) return;
-      fetch(SYNC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ key: SYNC_KEY, action, id, item })
-      }).catch(() => {});
+    async function pushNote(action, id, item) {
+      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ key: SYNC_KEY, action, id, item })
+        });
+        const data = await res.json();
+        const t = document.getElementById("toastNb");
+        if (t && data && data.ok) {
+          t.innerText = "Сохранено в Google Таблицу!";
+          t.style.opacity = "1";
+          setTimeout(() => t.style.opacity = "0", 2200);
+        }
+      } catch (e) {
+        const t = document.getElementById("toastNb");
+        if (t) {
+          t.innerText = "Ошибка отправки в таблицу";
+          t.style.opacity = "1";
+        }
+      }
     }
     function todayKey() {
       const d = new Date(), p = n => String(n).padStart(2, "0");
@@ -753,6 +772,124 @@
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
+    /* === БЛОК 10 из 18 === */
+    function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
+    function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
+    async function pullNotes() {
+      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
+      try {
+        const res = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          const local = getNotes();
+          if (data.items.length === 0 && local.length > 0) {
+            local.forEach(it => pushNote("save", it.id, it));
+            return;
+          }
+          setNotes(data.items);
+          renderNotes();
+          if (nbEditId) {
+            const cur = data.items.find(x => x.id === nbEditId);
+            if (cur) renderHistory(cur);
+          }
+        }
+      } catch (e) {}
+    }
+    async function pushNote(action, id, item) {
+      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ key: SYNC_KEY, action, id, item })
+        });
+        const data = await res.json();
+        const t = document.getElementById("toastNb");
+        if (t && data && data.ok) {
+          t.innerText = "Сохранено в Google Таблицу!";
+          t.style.opacity = "1";
+          setTimeout(() => t.style.opacity = "0", 2200);
+        }
+      } catch (e) {
+        const t = document.getElementById("toastNb");
+        if (t) {
+          t.innerText = "Ошибка отправки в таблицу";
+          t.style.opacity = "1";
+        }
+      }
+    }
+    function todayKey() {
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+    function defaultNbDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T09:00`;
+    }
+    function fmtNbDate(val) {
+      if (!val) return "без даты";
+      const d = new Date(val);
+      return isNaN(d) ? val : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    function fmtStamp(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+    function isNoteOverdue(n) {
+      if (!n || !n.date) return false;
+      const t = new Date(n.date).getTime();
+      return !isNaN(t) && t < Date.now();
+    }
+    function getNoteBadge(n, inToday) {
+      const isOverdue = isNoteOverdue(n);
+      if (n.result === "Отказ") return { cls: " err", txt: "Завершено (Отказ)", item: " closed" };
+      if (n.result === "Покупка" || n.result === "Сделка") return { cls: " err", txt: "Завершено (Покупка)", item: " closed" };
+      if (inToday) return { cls: isOverdue ? " err" : " ok", txt: "Обработать", item: isOverdue ? " overdue" : "" };
+      if (isOverdue) return { cls: " err", txt: "Обработать", item: " overdue" };
+      if (n.status === "done") return { cls: " ok", txt: "Обработана", item: " done" };
+      return { cls: "", txt: "В работе", item: "" };
+    }
+    function buildNoteCard(n, inToday = false) {
+      const ph = (n.phone || "").replace(/</g, "&lt;");
+      const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
+      const up = fmtStamp(n.updatedAt);
+      const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
+      const b = getNoteBadge(n, inToday);
+      const itemCls = "nb-item" + b.item + (n.id === nbEditId ? " active" : "");
+      return `<div class="${itemCls}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${b.cls}">${b.txt}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+    }
+    function renderNotes() {
+      const list = document.getElementById("nbList");
+      const todayBox = document.getElementById("nbTodayList");
+      const q = (document.getElementById("nbSearch")?.value || "").trim().toLowerCase();
+      const qDigits = q.replace(/\D/g, "");
+      const all = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+      const notes = !q ? all : all.filter(n => {
+        const fioMatch = (n.fio || "").toLowerCase().includes(q);
+        const phDigits = (n.phone || "").replace(/\D/g, "");
+        const phoneMatch = qDigits.length > 0 && phDigits.includes(qDigits);
+        return fioMatch || phoneMatch;
+      });
+      list.innerHTML = notes.length
+        ? notes.map(n => buildNoteCard(n, false)).join("")
+        : `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
+      if (todayBox) {
+        const tk = todayKey();
+        const dueNotes = all.filter(n => {
+          const dk = (n.date || "").slice(0, 10);
+          const closed = n.result === "Отказ" || n.result === "Покупка" || n.result === "Сделка";
+          return !closed && Boolean(dk && dk <= tk);
+        });
+        todayBox.innerHTML = dueNotes.length
+          ? dueNotes.map(n => buildNoteCard(n, true)).join("")
+          : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
+      }
+    }
+    /* === БЛОК 11 из 18 === */
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -891,6 +1028,7 @@
       pushNote("delete", delId, null);
       newNote();
     }
+    /* === БЛОК 12 из 18 === */
     const CMP_OUR = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -906,6 +1044,7 @@
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
       { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." }
     ];
+    /* === БЛОК 13 из 18 === */
     const CMP_RIVALS = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -919,6 +1058,7 @@
       { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
       { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." },
+      /* === БЛОК 14 из 18 === */
       { name: "HAVAL H9 · Премиум (2.0T 8AT AWD)", price: 4799000, deal: 0, len: 4950, wid: 1976, hgt: 1930, base: 2850, clr: 224, mass: 2470, trunk: 791, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 80, drv: "Полный", pros: "Рамный 7-местный, понижайка, блокировка заднего диффа, бак 80 л" },
       { name: "HAVAL H7 · Премиум (2.0T 7DCT AWD)", price: 3999000, deal: 3799000, len: 4705, wid: 1908, hgt: 1780, base: 2810, clr: 200, mass: 1895, trunk: 483, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.0, tank: 60, drv: "Полный", pros: "Блокировка заднего диффа, Яндекс Авто, обзор 540°" },
       { name: "HAVAL H5 · Оптимум (2.0T 8AT AWD)", price: 4049000, deal: 0, len: 5190, wid: 1905, hgt: 1835, base: 3140, clr: 200, mass: 2240, trunk: 1240, eng: "2.0T бензин (8AT)", cc: 1967, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.8, tank: 80, drv: "Полный", pros: "Длина 5,19 м, багажник 1240–2116 л, рама, Part-time + понижайка" },
@@ -929,6 +1069,7 @@
       { name: "HAVAL Dargo · Оптимум (2.0T 7DCT AWD)", price: 3499000, deal: 0, len: 4620, wid: 1890, hgt: 1780, base: 2738, clr: 200, mass: 1775, trunk: 371, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 8.8, tank: 60, drv: "Полный", pros: "8 режимов движения, клиренс 200 мм, обзор 540°" },
       { name: "HAVAL Jolion · Премиум (1.5T 7DCT AWD)", price: 2849000, deal: 0, len: 4472, wid: 1874, hgt: 1581, base: 2700, clr: 190, mass: 1505, trunk: 337, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 150, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 7.6, tank: 55, drv: "Полный", pros: "Небольшая масса, 4WD, проекция и круговой обзор 360°" },
       { name: "HAVAL M6 · Оптимум (1.5T 7DCT 2WD)", price: 2349000, deal: 0, len: 4664, wid: 1830, hgt: 1729, base: 2680, clr: 170, mass: 1565, trunk: 808, eng: "1.5T бензин (7DCT)", cc: 1497, hp: 143, hp30: "—", tq: 202, bat: 0, acc: 12.7, range: 0, fuel: 8.3, tank: 55, drv: "Передний", pros: "Низкая цена, огромный багажник 808–1700 л, АИ-92" },
+      /* === БЛОК 15 из 18 === */
       { name: "Geely Preface · Люкс (2.0T 7DCT 2WD)", price: 3329990, deal: 3079990, len: 4825, wid: 1880, hgt: 1469, base: 2800, clr: 136, mass: 1610, trunk: 500, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 150, hp30: "—", tq: 325, bat: 0, acc: 9.5, range: 0, fuel: 7.1, tank: 49, drv: "Передний", pros: "Бизнес-седан, налог со 150 л.с., 325 Нм, расход 7,1 л" },
       { name: "Geely Monjaro · Люкс (2.0T 8AT AWD)", price: 4599990, deal: 4409990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1845, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный", pros: "8AT, 7,7 с до 100, 3 экрана по 12,3\", 3-зонный климат" },
       { name: "Geely Okavango · Люкс (2.0T 7DCT 2WD)", price: 3864990, deal: 3514990, len: 4860, wid: 1910, hgt: 1770, base: 2825, clr: 184, mass: 1780, trunk: 628, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 9.6, range: 0, fuel: 7.7, tank: 60, drv: "Передний", pros: "7 раздельных кресел (2+3+2), багажник до 2360 л" },
@@ -938,6 +1079,7 @@
       { name: "Geely EX5 · Про (Электро 2WD)", price: 4299990, deal: 4099990, len: 4615, wid: 1901, hgt: 1670, base: 2750, clr: 173, mass: 1790, trunk: 461, eng: "Электро", cc: 0, hp: 218, hp30: "95 л.с.", tq: 320, bat: 60.2, acc: 6.9, range: 430, fuel: 0, tank: 0, drv: "Передний", pros: "Батарея LFP 60,2 кВт·ч, 6,9 с до 100, зарядка 30–80% за 20 мин" },
       { name: "Geely EX5 Гибрид · EM-i Макс (AWD)", price: 4449990, deal: 4149990, len: 4740, wid: 1905, hgt: 1685, base: 2755, clr: 172, mass: 1985, trunk: 456, eng: "Гибрид (PHEV)", cc: 1499, hp: 327, hp30: "187 л.с.", tq: 412, bat: 29.8, acc: 6.3, range: 1160, fuel: 4.7, tank: 60, drv: "Полный", pros: "Расход 4,7 л, 160 км на электротяге, V2L/V2V, Flyme 16 дин." },
       { name: "Geely EX2 · Про (Электро RWD)", price: 2999990, deal: 2699990, len: 4135, wid: 1805, hgt: 1580, base: 2650, clr: 160, mass: 1375, trunk: 375, eng: "Электро", cc: 0, hp: 116, hp30: "41 л.с.", tq: 150, bat: 39.4, acc: 10.2, range: 395, fuel: 0, tank: 0, drv: "Задний", pros: "Задний привод, передний багажник 70 л, V2L, налог с 41 л.с." },
+      /* === БЛОК 16 из 18 === */
       { name: "TENET A8 · Ультра (2.0T 8AT 2WD)", price: 3499000, deal: 3399000, len: 4757, wid: 1832, hgt: 1469, base: 2770, clr: 145, mass: 1615, trunk: 434, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.0, range: 0, fuel: 8.5, tank: 55, drv: "Передний", pros: "Седан 2.0T 8AT, 375 Нм, экран 15\", 12 динамиков" },
       { name: "TENET T9 · Прайм 5 мест (2.0T 8AT AWD)", price: 3949000, deal: 3749000, len: 4810, wid: 1925, hgt: 1741, base: 2800, clr: 220, mass: 1895, trunk: 402, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 9.3, range: 0, fuel: 9.4, tank: 65, drv: "Полный", pros: "245 л.с. на АИ-92, 8AT, клиренс 220 мм, багажник до 2065 л" },
       { name: "TENET T8 · Прайм (2.0T 7DCT AWD)", price: 3630000, deal: 3480000, len: 4725, wid: 1860, hgt: 1705, base: 2710, clr: 196, mass: 1864, trunk: 889, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.8, tank: 57, drv: "Полный", pros: "7 мест, 8,4 с до 100, АИ-92, полный пакет ADAS" },
@@ -950,6 +1092,7 @@
       { name: "Evolute i-SPACE · 7 мест (Гибрид 2WD)", price: 3685000, deal: 2699000, len: 4760, wid: 1865, hgt: 1710, base: 2785, clr: 180, mass: 0, trunk: 0, eng: "Гибрид (PHEV)", cc: 0, hp: 218, hp30: "95 л.с.", tq: 330, bat: 25.1, acc: 7.8, range: 1250, fuel: 5.6, tank: 60, drv: "Передний", pros: "7 мест с господдержкой, налог с 95 л.с., запас хода до 1250 км" },
       { name: "Evolute i-SKY · Стандарт (Электро 2WD)", price: 3515000, deal: 2950000, len: 4685, wid: 1900, hgt: 1613, base: 2775, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 218, hp30: "—", tq: 310, bat: 62, acc: 8.0, range: 424, fuel: 0, tank: 0, drv: "Передний", pros: "Господдержка, LFP 62 кВт·ч, быстрая зарядка 28 мин, V2L 3,3 кВт" },
       { name: "Evolute i-JOY · Бизнес (Электро 2WD)", price: 3124000, deal: 2199000, len: 4306, wid: 1868, hgt: 1654, base: 2715, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 163, hp30: "—", tq: 290, bat: 51.87, acc: 8.0, range: 386, fuel: 0, tank: 0, drv: "Передний", pros: "Цена с господдержкой от 2,2 млн, зарядка 30–80% за 18 мин, V2L" },
+      /* === БЛОК 17 из 18 === */
       { name: "Voyah Dream · 7 мест (Гибрид AWD)", price: 0, deal: 0, len: 5315, wid: 1985, hgt: 1800, base: 3200, clr: 0, mass: 2665, trunk: 0, eng: "Гибрид (PHEV)", cc: 1497, hp: 422, hp30: "170 л.с.", tq: 620, bat: 43, acc: 5.9, range: 915, fuel: 6.9, tank: 51, drv: "Полный", pros: "7-местный минивэн 2+2+3, пневмоподвеска, 185 км на электротяге, 3 экрана" },
       { name: "Voyah Passion (Последовательный гибрид AWD)", price: 0, deal: 0, len: 5088, wid: 1970, hgt: 1505, base: 3000, clr: 0, mass: 2320, trunk: 410, eng: "Последовательный гибрид", cc: 0, hp: 394, hp30: "170 л.с.", tq: 590, bat: 43, acc: 5.9, range: 1000, fuel: 6.3, tank: 51, drv: "Полный", pros: "Представительский седан, пневма (65 мм), 200 км на электротяге, массаж" },
       { name: "Voyah Taishan · 5 мест (Гибрид AWD)", price: 0, deal: 0, len: 5230, wid: 2025, hgt: 1817, base: 3120, clr: 0, mass: 2897, trunk: 1148, eng: "Последовательный гибрид", cc: 1497, hp: 517, hp30: "197 л.с.", tq: 695, bat: 62.5, acc: 5.7, range: 1120, fuel: 6.9, tank: 65, drv: "Полный", pros: "800 В, зарядка 20–80% за 12 мин, 3-камерная пневма, поворотная ось, 29 дин." },
@@ -968,6 +1111,7 @@
       { name: "TANK 300 · Драйв (2.0T 8AT, 2026)", price: 4499000, deal: 4099000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Рама, Part-Time + понижайка, Tank Turn, брод 700 мм, АИ-92" },
       { name: "TANK 300 · Сити Премиум (2.0T 8AT, 2026)", price: 5249000, deal: 4849000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Torque-On-Demand + 2 блокировки, кожа Nappa, вентиляция, АИ-92" }
     ];
+    /* === БЛОК 18 из 18 === */
     const CMP_ROWS = [
       { k: "price", l: "Цена (РРЦ / МЦП)", u: "₽", dir: "low" },
       { k: "deal", l: "Цена с учётом выгод", u: "₽", dir: "low" },
@@ -999,34 +1143,6 @@
       r.innerHTML = CMP_RIVALS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
       renderCompare();
     }
-    function buildPriceExtras(c) {
-      const nm = c.name || "", pr = c.pros || "";
-      const brand = nm.split("·")[0].trim().split(" ").slice(0, 2).join(" ");
-      const trim = nm.includes("·") ? nm.split("·").slice(1).join("·").trim() : "Базовая";
-      const seats = /7\s*мест|2\+3\+2|2\+2\+3/i.test(nm + " " + pr) ? "7 мест" : (/6\s*мест|2\+2\+2/i.test(nm + " " + pr) ? "6 мест" : "5 мест");
-      const body = /седан/i.test(pr) ? `Седан · ${seats}` : (/минивэн/i.test(pr) ? `Минивэн · ${seats}` : (/пикап/i.test(pr) ? `Пикап · ${seats}` : `Кроссовер / внедорожник · ${seats}`));
-      const box = /9AT/i.test(c.eng) ? "Автомат 9AT" : (/8AT/i.test(c.eng) ? "Автомат 8AT" : (/7DCT/i.test(c.eng) ? "Робот 7DCT" : (/6DCT/i.test(c.eng) ? "Робот 6DCT" : (/электро/i.test(c.eng) && !/гибрид/i.test(c.eng) ? "Редуктор (электропривод)" : "Электрическая трансмиссия / редуктор"))));
-      const fuelParts = [];
-      if (/АИ-92/i.test(pr)) fuelParts.push("Бензин АИ-92");
-      if (/зарядк/i.test(pr)) fuelParts.push("Быстрая зарядка DC");
-      if (/V2L/i.test(pr)) fuelParts.push("Внешнее питание V2L");
-      if (/господдержк/i.test(pr)) fuelParts.push("Доступна господдержка");
-      const suspParts = [];
-      if (/рам/i.test(pr)) suspParts.push("Рамная конструкция");
-      if (/пневм/i.test(pr)) suspParts.push("Пневмоподвеска");
-      if (/блокиров|понижайк|XWD|Part-time/i.test(pr)) suspParts.push("Внедорожные блокировки / режимы");
-      if (/брод/i.test(pr)) suspParts.push(pr.match(/брод\s*\d+\s*мм/i)?.[0] || "Защита брода");
-      const siblings = PRICE_CATALOG.filter(x => x.name.split("·")[0].trim() === nm.split("·")[0].trim()).map(x => `${x.name} (${x.price > 0 ? fmt(x.price) : "по запросу"})`).join(" | ");
-      return [
-        ["Модель и комплектация", `${brand} — ${trim}`],
-        ["Тип кузова и посадка", body],
-        ["Коробка передач / трансмиссия", `${box} · ${c.drv || "—"} привод`],
-        ["Топливо, зарядка и программы", fuelParts.length ? fuelParts.join(" · ") : "Стандартные условия прайса"],
-        ["Подвеска и проходимость", suspParts.length ? suspParts.join(" · ") : `Дорожный просвет ${c.clr > 0 ? c.clr + " мм" : "—"}`],
-        ["Оснащение из прайса", pr || "—"],
-        ["Все комплектации этой модели в прайсе", siblings || nm]
-      ];
-    }
     function initPrices() {
       const sel = document.getElementById("priceSel");
       if (!sel) return;
@@ -1035,7 +1151,7 @@
       CMP_OUR.concat(CMP_RIVALS).forEach(c => {
         if (!seen.has(c.name)) { seen.add(c.name); PRICE_CATALOG.push(c); }
       });
-      sel.innerHTML = PRICE_CATALOG.map((c, i) => `<option value="${i}">${c.name}${c.price > 0 ? " — " + fmt(c.price) : ""}</option>`).join("");
+      sel.innerHTML = PRICE_CATALOG.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
       renderPriceSheet();
     }
     function renderPriceSheet() {
@@ -1043,10 +1159,8 @@
       const sel = document.getElementById("priceSel");
       if (!box || !sel || !PRICE_CATALOG.length) return;
       const c = PRICE_CATALOG[+sel.value] || PRICE_CATALOG[0];
-      const disc = c.price > 0 && c.deal > 0 ? Math.max(0, c.price - c.deal) : 0;
-      const baseRows = CMP_ROWS.map(row => `<tr><td>${row.l}</td><td><b>${fmtCmpVal(c[row.k], row)}</b></td></tr>`).join("");
-      const extRows = buildPriceExtras(c).map(([lbl, val]) => `<tr><td>${lbl}</td><td><b>${escHtml(val)}</b></td></tr>`).join("");
-      box.innerHTML = `<div class="pr-hero"><div class="pr-kpi"><div class="pr-kpi-lbl">Базовая цена (РРЦ / МЦП)</div><div class="pr-kpi-val">${c.price > 0 ? fmt(c.price) : "По запросу"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Цена с учётом выгод</div><div class="pr-kpi-val deal">${c.deal > 0 ? fmt(c.deal) : "—"}</div></div><div class="pr-kpi"><div class="pr-kpi-lbl">Максимальная выгода</div><div class="pr-kpi-val acc">${disc > 0 ? "-" + fmt(disc) : "—"}</div></div></div><div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th style="width:36%;">Параметр прайса</th><th>Значение</th></tr></thead><tbody>${baseRows}<tr class="pr-sec-row"><td colspan="2">Расширенные данные и комплектации из прайса</td></tr>${extRows}</tbody></table></div>`;
+      const rowsHtml = CMP_ROWS.map(row => `<tr><td>${row.l}</td><td>${fmtCmpVal(c[row.k], row)}</td></tr>`).join("");
+      box.innerHTML = `<div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th style="width:36%;">Параметр</th><th>${escHtml(c.name)}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
     }
     function fmtCmpVal(v, row) {
       if (row.dir === "txt") return String(v || "—");
