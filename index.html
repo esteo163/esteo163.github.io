@@ -99,7 +99,6 @@
     .cmp-tbl { width: 100%; border-collapse: collapse; min-width: 680px; }
     .cmp-tbl th, .cmp-tbl td { border-bottom: 1px solid var(--brd); padding: 10px 12px; text-align: left; font-size: 14px; vertical-align: middle; }
     .cmp-tbl th { color: var(--acc); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .cmp-inp { margin-bottom: 0 !important; padding: 7px 10px !important; font-size: 13px !important; }
     .cmp-diff { font-weight: 600; font-size: 13px; color: var(--mut); }
     .cmp-diff.win { color: var(--ok); }
     .cmp-diff.lose { color: var(--err); }
@@ -260,7 +259,7 @@
 
     <div id="viewCmp" style="display:none;">
       <div class="card">
-        <div class="ptitle">Сравнение автомобиля ESTEO с конкурентом</div>
+        <div class="ptitle">Сравнение автомобиля с конкурентом</div>
         <div class="nb-two">
           <div><label>Наш автомобиль</label><select id="cmpOur" onchange="renderCompare()"></select></div>
           <div><label>Конкурент</label><select id="cmpRival" onchange="renderCompare()"></select></div>
@@ -270,7 +269,7 @@
             <thead>
               <tr>
                 <th style="width:24%;">Параметр</th>
-                <th style="width:27%;" id="cmpOurHdr">ESTEO</th>
+                <th style="width:27%;" id="cmpOurHdr">Наш авто</th>
                 <th style="width:27%;" id="cmpRivalHdr">Конкурент</th>
                 <th style="width:22%;">Разница</th>
               </tr>
@@ -616,28 +615,61 @@
       newNote();
     }
     const CMP_OUR = [
-      { name: "ESTEO MX (2.0T 8AT)", price: 3990000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный" },
-      { name: "ESTEO EXLANTIX ET8 (Топ)", price: 7690000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный" },
-      { name: "ESTEO EXLANTIX ES (2025)", price: 6170000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный" },
-      { name: "ESTEO EXLANTIX ET (2026 ТОП)", price: 6990000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный" },
-      { name: "ESTEO V27 (Премиум)", price: 5920000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный" }
+      { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный" },
+      { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ET8 · Топ", price: 7690000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный" },
+      { name: "ESTEO EXLANTIX ET · ТОП (2026)", price: 6990000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный" },
+      { name: "ESTEO V27 · Премиум", price: 5920000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный" },
+      { name: "Jetour X90+ · Премиум (2.0T 8AT AWD)", price: 4199000, len: 4858, wid: 1925, hgt: 1795, base: 2850, clr: 210, mass: 1905, trunk: 486, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 8.9, tank: 57, drv: "Полный" },
+      { name: "Jetour X70+ · Комфорт (1.6T 7DCT 2WD)", price: 3099000, len: 4724, wid: 1900, hgt: 1720, base: 2720, clr: 204, mass: 1662, trunk: 438, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 190, hp30: "—", tq: 275, bat: 0, acc: 11.7, range: 0, fuel: 7.9, tank: 57, drv: "Передний" },
+      { name: "Jetour Dashing · Комфорт (1.5T 6DCT 2WD)", price: 2709900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний" },
+      { name: "Jetour T2 · Престиж (2.0T 7DCT AWD)", price: 4449000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1915, trunk: 580, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.7, range: 0, fuel: 9.3, tank: 70, drv: "Полный" },
+      { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный" },
+      { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный" },
+      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний" }
     ];
     const CMP_RIVALS = [
-      { name: "Geely Monjaro", price: 4549990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1780, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный" },
-      { name: "Haval F7 (II)", price: 3499000, len: 4780, wid: 1890, hgt: 1675, base: 2800, clr: 191, mass: 1715, trunk: 533, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 192, hp30: "—", tq: 320, bat: 0, acc: 9.4, range: 0, fuel: 8.6, tank: 55, drv: "Полный" },
-      { name: "Chery Tiggo 8 Pro Max", price: 4040000, len: 4720, wid: 1860, hgt: 1705, base: 2710, clr: 190, mass: 1768, trunk: 479, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.5, tank: 57, drv: "Полный" },
-      { name: "Lixiang L7", price: 6890000, len: 5050, wid: 1995, hgt: 1750, base: 3005, clr: 180, mass: 2450, trunk: 495, eng: "Последовательный гибрид", cc: 1496, hp: 449, hp30: "—", tq: 620, bat: 42.8, acc: 5.3, range: 1100, fuel: 7.6, tank: 65, drv: "Полный" },
-      { name: "Voyah Free", price: 6590000, len: 4905, wid: 1950, hgt: 1645, base: 2960, clr: 213, mass: 2340, trunk: 560, eng: "Последовательный гибрид", cc: 1499, hp: 490, hp30: "—", tq: 720, bat: 39.2, acc: 4.8, range: 960, fuel: 7.4, tank: 56, drv: "Полный" }
+      { name: "Jetour X90+ · Премиум (2.0T 8AT AWD)", price: 4199000, len: 4858, wid: 1925, hgt: 1795, base: 2850, clr: 210, mass: 1905, trunk: 486, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 8.9, tank: 57, drv: "Полный" },
+      { name: "Jetour X70+ · Комфорт (1.6T 7DCT 2WD)", price: 3099000, len: 4724, wid: 1900, hgt: 1720, base: 2720, clr: 204, mass: 1662, trunk: 438, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 190, hp30: "—", tq: 275, bat: 0, acc: 11.7, range: 0, fuel: 7.9, tank: 57, drv: "Передний" },
+      { name: "Jetour Dashing · Комфорт (1.5T 6DCT 2WD)", price: 2709900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний" },
+      { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный" },
+      { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный" },
+      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний" },
+      { name: "HAVAL H9 · Премиум (2.0T 8AT AWD)", price: 4799000, len: 4950, wid: 1976, hgt: 1930, base: 2850, clr: 224, mass: 2470, trunk: 791, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 80, drv: "Полный" },
+      { name: "HAVAL H7 · Премиум (2.0T 7DCT AWD)", price: 3999000, len: 4705, wid: 1908, hgt: 1780, base: 2810, clr: 200, mass: 1895, trunk: 483, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.0, tank: 60, drv: "Полный" },
+      { name: "HAVAL H5 · Оптимум (2.0T 8AT AWD)", price: 4049000, len: 5190, wid: 1905, hgt: 1835, base: 3140, clr: 200, mass: 2240, trunk: 1240, eng: "2.0T бензин (8AT)", cc: 1967, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.8, tank: 80, drv: "Полный" },
+      { name: "HAVAL H3 · Оптимум (1.5T 7DCT AWD)", price: 3099000, len: 4520, wid: 1875, hgt: 1745, base: 2710, clr: 196, mass: 1645, trunk: 493, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 177, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 8.2, tank: 55, drv: "Полный" },
+      { name: "GWM POER · Оптимум (2.0T 8AT AWD)", price: 3699000, len: 5416, wid: 1947, hgt: 1884, base: 3230, clr: 232, mass: 2140, trunk: 0, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 78, drv: "Полный" },
+      { name: "HAVAL F7x · Премиум (2.0T 7DCT AWD)", price: 3799000, len: 4780, wid: 1890, hgt: 1707, base: 2800, clr: 191, mass: 1795, trunk: 376, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 7.8, range: 0, fuel: 8.5, tank: 60, drv: "Полный" },
+      { name: "HAVAL F7 · Премиум (2.0T 7DCT AWD)", price: 3599000, len: 4780, wid: 1890, hgt: 1707, base: 2800, clr: 191, mass: 1795, trunk: 376, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 8.7, range: 0, fuel: 8.5, tank: 60, drv: "Полный" },
+      { name: "HAVAL Dargo · Оптимум (2.0T 7DCT AWD)", price: 3499000, len: 4620, wid: 1890, hgt: 1780, base: 2738, clr: 200, mass: 1775, trunk: 371, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 8.8, tank: 60, drv: "Полный" },
+      { name: "HAVAL Jolion · Премиум (1.5T 7DCT AWD)", price: 2849000, len: 4472, wid: 1874, hgt: 1581, base: 2700, clr: 190, mass: 1505, trunk: 337, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 150, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 7.6, tank: 55, drv: "Полный" },
+      { name: "HAVAL M6 · Оптимум (1.5T 7DCT 2WD)", price: 2349000, len: 4664, wid: 1830, hgt: 1729, base: 2680, clr: 170, mass: 1565, trunk: 808, eng: "1.5T бензин (7DCT)", cc: 1497, hp: 143, hp30: "—", tq: 202, bat: 0, acc: 12.7, range: 0, fuel: 8.3, tank: 55, drv: "Передний" },
+      { name: "Geely Preface · Люкс (2.0T 7DCT 2WD)", price: 3329990, len: 4825, wid: 1880, hgt: 1469, base: 2800, clr: 136, mass: 1610, trunk: 500, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 150, hp30: "—", tq: 325, bat: 0, acc: 9.5, range: 0, fuel: 7.1, tank: 49, drv: "Передний" },
+      { name: "Geely Monjaro · Люкс (2.0T 8AT AWD)", price: 4599990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1845, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный" },
+      { name: "Geely Okavango · Люкс (2.0T 7DCT 2WD)", price: 3864990, len: 4860, wid: 1910, hgt: 1770, base: 2825, clr: 184, mass: 1780, trunk: 628, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 9.6, range: 0, fuel: 7.7, tank: 60, drv: "Передний" },
+      { name: "Geely Atlas · Люкс (2.0T 8AT AWD)", price: 3909990, len: 4670, wid: 1900, hgt: 1705, base: 2777, clr: 215, mass: 1800, trunk: 650, eng: "2.0T бензин (8AT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 8.2, range: 0, fuel: 8.3, tank: 54, drv: "Полный" },
+      { name: "Geely Cityray · Люкс (1.5T 7DCT 2WD)", price: 3204990, len: 4510, wid: 1865, hgt: 1650, base: 2701, clr: 185, mass: 1545, trunk: 571, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 147, hp30: "—", tq: 270, bat: 0, acc: 8.9, range: 0, fuel: 6.5, tank: 51, drv: "Передний" },
+      { name: "Geely Coolray · Спорт (1.5T 7DCT 2WD)", price: 2774990, len: 4380, wid: 1810, hgt: 1615, base: 2600, clr: 182, mass: 1445, trunk: 330, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 147, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 6.5, tank: 45, drv: "Передний" },
+      { name: "Geely EX5 · Про (Электро 2WD)", price: 4299990, len: 4615, wid: 1901, hgt: 1670, base: 2750, clr: 173, mass: 1790, trunk: 461, eng: "Электро", cc: 0, hp: 218, hp30: "95 л.с.", tq: 320, bat: 60.2, acc: 6.9, range: 430, fuel: 0, tank: 0, drv: "Передний" },
+      { name: "Geely EX5 Гибрид · EM-i Макс (AWD)", price: 4449990, len: 4740, wid: 1905, hgt: 1685, base: 2755, clr: 172, mass: 1985, trunk: 456, eng: "Гибрид (PHEV)", cc: 1499, hp: 327, hp30: "187 л.с.", tq: 412, bat: 29.8, acc: 6.3, range: 1160, fuel: 4.7, tank: 60, drv: "Полный" },
+      { name: "Geely EX2 · Про (Электро RWD)", price: 2999990, len: 4135, wid: 1805, hgt: 1580, base: 2650, clr: 160, mass: 1375, trunk: 375, eng: "Электро", cc: 0, hp: 116, hp30: "41 л.с.", tq: 150, bat: 39.4, acc: 10.2, range: 395, fuel: 0, tank: 0, drv: "Задний" },
+      { name: "TENET A8 · Ультра (2.0T 8AT 2WD)", price: 3499000, len: 4757, wid: 1832, hgt: 1469, base: 2770, clr: 145, mass: 1615, trunk: 434, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.0, range: 0, fuel: 8.5, tank: 55, drv: "Передний" },
+      { name: "TENET T9 · Прайм 5 мест (2.0T 8AT AWD)", price: 3949000, len: 4810, wid: 1925, hgt: 1741, base: 2800, clr: 220, mass: 1895, trunk: 402, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 9.3, range: 0, fuel: 9.4, tank: 65, drv: "Полный" },
+      { name: "TENET T8 · Прайм (2.0T 7DCT AWD)", price: 3630000, len: 4725, wid: 1860, hgt: 1705, base: 2710, clr: 196, mass: 1864, trunk: 889, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.8, tank: 57, drv: "Полный" },
+      { name: "TENET T7 · Прайм (1.6T 7DCT AWD)", price: 3210000, len: 4553, wid: 1862, hgt: 1696, base: 2670, clr: 197, mass: 1643, trunk: 475, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 150, hp30: "—", tq: 275, bat: 0, acc: 9.8, range: 0, fuel: 7.9, tank: 57, drv: "Полный" },
+      { name: "TENET T4L · Прайм (1.5T 7DCT AWD)", price: 2670000, len: 4506, wid: 1828, hgt: 1701, base: 2650, clr: 197, mass: 1620, trunk: 475, eng: "1.5T бензин (7DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 12.0, range: 0, fuel: 8.8, tank: 57, drv: "Полный" }
     ];
     const CMP_ROWS = [
-      { k: "price", l: "Цена (РРЦ)", u: "₽", dir: "low" },
+      { k: "price", l: "Цена (РРЦ / МЦП)", u: "₽", dir: "low" },
       { k: "len", l: "Длина", u: "мм", dir: "high" },
       { k: "wid", l: "Ширина", u: "мм", dir: "high" },
       { k: "hgt", l: "Высота", u: "мм", dir: "high" },
       { k: "base", l: "Колёсная база", u: "мм", dir: "high" },
-      { k: "clr", l: "Дорожный просвет (макс.)", u: "мм", dir: "high" },
+      { k: "clr", l: "Дорожный просвет", u: "мм", dir: "high" },
       { k: "mass", l: "Снаряжённая масса", u: "кг", dir: "low" },
-      { k: "trunk", l: "Объём багажника (мин.)", u: "л", dir: "high" },
+      { k: "trunk", l: "Объём багажника (5 мест)", u: "л", dir: "high" },
       { k: "eng", l: "Тип силовой установки", u: "", dir: "txt" },
       { k: "cc", l: "Объём ДВС", u: "см³", dir: "high" },
       { k: "hp", l: "Пиковая мощность", u: "л.с.", dir: "high" },
@@ -645,7 +677,7 @@
       { k: "tq", l: "Крутящий момент", u: "Нм", dir: "high" },
       { k: "bat", l: "Ёмкость батареи", u: "кВт·ч", dir: "high" },
       { k: "acc", l: "Разгон 0–100 км/ч", u: "с", dir: "low" },
-      { k: "range", l: "Запас хода (WLTP)", u: "км", dir: "high" },
+      { k: "range", l: "Запас хода", u: "км", dir: "high" },
       { k: "fuel", l: "Расход (смешанный)", u: "л/100км", dir: "low" },
       { k: "tank", l: "Объём топливного бака", u: "л", dir: "high" },
       { k: "drv", l: "Привод", u: "", dir: "txt" }
@@ -657,32 +689,33 @@
       r.innerHTML = CMP_RIVALS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
       renderCompare();
     }
+    function fmtCmpVal(v, row) {
+      if (row.dir === "txt") return String(v || "—");
+      return Number(v) > 0 ? `${Number(v).toLocaleString("ru-RU")} ${row.u}` : "—";
+    }
     function renderCompare() {
-      const oi = +document.getElementById("cmpOur").value, ri = +document.getElementById("cmpRival").value;
-      const our = CMP_OUR[oi], riv = CMP_RIVALS[ri];
+      const our = CMP_OUR[+document.getElementById("cmpOur").value];
+      const riv = CMP_RIVALS[+document.getElementById("cmpRival").value];
       document.getElementById("cmpOurHdr").innerText = our.name;
       document.getElementById("cmpRivalHdr").innerText = riv.name;
       document.getElementById("cmpBody").innerHTML = CMP_ROWS.map(row => {
         const v1 = our[row.k], v2 = riv[row.k];
         let diff = "—", cls = "cmp-diff";
         if (row.dir !== "txt") {
-          const d = +(Number(v1) - Number(v2)).toFixed(2);
-          if (d === 0) diff = "Равно";
-          else {
-            const sign = d > 0 ? "+" : "";
-            diff = `${sign}${d.toLocaleString("ru-RU")} ${row.u}`;
-            const win = row.dir === "high" ? d > 0 : d < 0;
-            cls = "cmp-diff " + (win ? "win" : "lose");
+          const n1 = Number(v1) || 0, n2 = Number(v2) || 0;
+          if (n1 > 0 && n2 > 0) {
+            const d = +(n1 - n2).toFixed(2);
+            if (d === 0) diff = "Равно";
+            else {
+              diff = `${d > 0 ? "+" : ""}${d.toLocaleString("ru-RU")} ${row.u}`;
+              cls = "cmp-diff " + ((row.dir === "high" ? d > 0 : d < 0) ? "win" : "lose");
+            }
           }
-        } else { diff = String(v1) === String(v2) ? "Совпадает" : "Отличается"; }
-        return `<tr><td>${row.l}</td><td><input class="cmp-inp" type="${row.dir === "txt" ? "text" : "number"}" step="any" value="${v1}" onchange="updCmp('our',${oi},'${row.k}',this.value)"></td><td><input class="cmp-inp" type="${row.dir === "txt" ? "text" : "number"}" step="any" value="${v2}" onchange="updCmp('riv',${ri},'${row.k}',this.value)"></td><td class="${cls}">${diff}</td></tr>`;
+        } else {
+          diff = String(v1) === String(v2) ? "Совпадает" : "Отличается";
+        }
+        return `<tr><td>${row.l}</td><td>${fmtCmpVal(v1, row)}</td><td>${fmtCmpVal(v2, row)}</td><td class="${cls}">${diff}</td></tr>`;
       }).join("");
-    }
-    function updCmp(side, idx, key, val) {
-      const target = side === "our" ? CMP_OUR[idx] : CMP_RIVALS[idx];
-      const row = CMP_ROWS.find(x => x.k === key);
-      target[key] = row.dir === "txt" ? val : (Number(val) || 0);
-      renderCompare();
     }
     function setTheme(th) {
       document.body.dataset.theme = th;
@@ -704,3 +737,4 @@
   </script>
 </body>
 </html>
+
