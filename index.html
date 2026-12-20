@@ -183,6 +183,7 @@
       <div class="nb-grid">
         <div class="card">
           <div class="ptitle" style="margin-bottom:10px;">Клиенты и задачи</div>
+          <input type="text" id="nbSearch" placeholder="Поиск по ФИО или цифрам номера..." oninput="renderNotes()" style="padding:8px 11px;font-size:13px;margin-bottom:8px;">
           <button type="button" class="btn btn-sec" style="padding:8px 12px;font-size:13px;" onclick="newNote()">+ Новый клиент</button>
           <div class="nb-list" id="nbList"></div>
         </div>
@@ -402,8 +403,20 @@
       return isNaN(d) ? val : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
     function renderNotes() {
-      const list = document.getElementById("nbList"), notes = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
-      if (!notes.length) { list.innerHTML = '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">Пока нет записей</div>'; return; }
+      const list = document.getElementById("nbList");
+      const q = (document.getElementById("nbSearch")?.value || "").trim().toLowerCase();
+      const qDigits = q.replace(/\D/g, "");
+      const all = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+      const notes = !q ? all : all.filter(n => {
+        const fioMatch = (n.fio || "").toLowerCase().includes(q);
+        const phDigits = (n.phone || "").replace(/\D/g, "");
+        const phoneMatch = qDigits.length > 0 && phDigits.includes(qDigits);
+        return fioMatch || phoneMatch;
+      });
+      if (!notes.length) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
+        return;
+      }
       list.innerHTML = notes.map(n => {
         const ph = (n.phone || "").replace(/</g, "&lt;");
         return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div class="nb-name">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
@@ -450,7 +463,5 @@
     }
     if (localStorage.getItem("esteo_ok") === "1") showApp();
   </script>
-</body>
-</html>
 </body>
 </html>
