@@ -614,49 +614,21 @@
       setNotes(getNotes().filter(x => x.id !== nbEditId));
       newNote();
     }
-    function newNote() {
-      nbEditId = null;
-      ["nbFio", "nbCarText", "nbDesc"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("nbPhone").value = "+7";
-      document.getElementById("nbDate").value = defaultNbDate();
-      document.getElementById("nbCarStatus").selectedIndex = 0;
-      document.getElementById("nbResult").selectedIndex = 0;
-      renderNotes();
-    }
-    function openNote(id) {
-      const n = getNotes().find(x => x.id === id);
-      if (!n) return;
-      nbEditId = n.id;
-      document.getElementById("nbFio").value = n.fio || "";
-      document.getElementById("nbPhone").value = n.phone || "+7";
-      document.getElementById("nbCarStatus").value = n.carStatus || "У клиента нет авто.";
-      document.getElementById("nbCarText").value = n.carText || "";
-      document.getElementById("nbDate").value = n.date || defaultNbDate();
-      document.getElementById("nbResult").value = n.result || "Интерес";
-      document.getElementById("nbDesc").value = n.desc || "";
-      renderNotes();
-    }
-    function saveNote(status) {
-      const fio = document.getElementById("nbFio").value.trim();
-      if (!fio) { alert("Укажите ФИО клиента"); return; }
-      const notes = getNotes(), nowIso = new Date().toISOString();
-      const idx = nbEditId ? notes.findIndex(x => x.id === nbEditId) : -1;
-      const prev = idx >= 0 ? notes[idx] : null;
-      const id = prev ? prev.id : String(Date.now());
-      const createdAt = prev ? (prev.createdAt || (!isNaN(+prev.id) ? new Date(+prev.id).toISOString() : nowIso)) : nowIso;
-      const updatedAt = prev ? nowIso : "";
-      const item = { id, fio, phone: document.getElementById("nbPhone").value.trim(), carStatus: document.getElementById("nbCarStatus").value, carText: document.getElementById("nbCarText").value.trim(), date: document.getElementById("nbDate").value, result: document.getElementById("nbResult").value, desc: document.getElementById("nbDesc").value.trim(), status, createdAt, updatedAt };
-      if (idx >= 0) notes[idx] = item; else notes.push(item);
-      setNotes(notes); nbEditId = id; renderNotes();
-      const t = document.getElementById("toastNb");
-      t.innerText = status === "done" ? "Обработка завершена (ОК)" : "Задача записана";
-      t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000);
-    }
-    function deleteNote() {
-      if (!nbEditId) { newNote(); return; }
-      setNotes(getNotes().filter(x => x.id !== nbEditId));
-      newNote();
-    }
+    const CMP_OUR = [
+      { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
+      { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
+      { name: "ESTEO EXLANTIX ET8 · Топ", price: 7690000, deal: 6790000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный", pros: "6 мест с капитанскими креслами, экран 30\" + 17,3\" потолочный, 23 дин." },
+      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, deal: 5670000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный", pros: "Запас хода 1231 км, 4,6 с до 100, 6-поршневые суппорты, 23 дин." },
+      { name: "ESTEO EXLANTIX ET · ТОП (2026)", price: 6990000, deal: 5840000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный", pros: "Пневма IAS (до 227 мм), массаж 4 кресел, W-HUD 21\", доводчики" },
+      { name: "ESTEO V27 · Премиум", price: 5920000, deal: 4840000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный", pros: "Багажник 715–1818 л, налог со 152 л.с., V2L до 6 кВт, Pioneer 15 дин." },
+      { name: "Jetour X90+ · Премиум (2.0T 8AT AWD)", price: 4199000, deal: 3899000, len: 4858, wid: 1925, hgt: 1795, base: 2850, clr: 210, mass: 1905, trunk: 486, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "7 мест, 8AT, клиренс 210 мм, обзор 540°, Sony 8 дин." },
+      { name: "Jetour X70+ · Комфорт (1.6T 7DCT 2WD)", price: 3099000, deal: 2549000, len: 4724, wid: 1900, hgt: 1720, base: 2720, clr: 204, mass: 1662, trunk: 438, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 190, hp30: "—", tq: 275, bat: 0, acc: 11.7, range: 0, fuel: 7.9, tank: 57, drv: "Передний", pros: "Клиренс 204 мм, панорама, вентиляция и память кресла водителя" },
+      { name: "Jetour Dashing · Комфорт (1.5T 6DCT 2WD)", price: 2709900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Доступная цена, зарядка 50 Вт, вентиляция передних кресел" },
+      { name: "Jetour T2 · Престиж (2.0T 7DCT AWD)", price: 4449000, deal: 3879000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1915, trunk: 580, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.7, range: 0, fuel: 9.3, tank: 70, drv: "Полный", pros: "Привод XWD с блокировкой, брод 700 мм, Sony 12 дин." },
+      { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
+      { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
+      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." }
+    ];
     const CMP_RIVALS = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
