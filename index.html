@@ -8,8 +8,7 @@
     :root { --bg: #0f1115; --card: #181b21; --inp: #22262f; --brd: #2e3440; --txt: #f3f4f6; --mut: #9ca3af; --acc: #c8a46e; --acc-h: #dfb980; --ok: #10b981; --err: #ef4444; }
     body[data-theme="light"] { --bg: #f3f4f6; --card: #ffffff; --inp: #e5e7eb; --brd: #cbd5e1; --txt: #111827; --mut: #4b5563; --acc: #9a6b24; --acc-h: #7d551b; --ok: #047857; --err: #b91c1c; }
     body[data-theme="gray"] { --bg: #2b2f36; --card: #363b44; --inp: #434954; --brd: #565e6b; --txt: #f3f4f6; --mut: #cbd5e1; --acc: #d4b078; --acc-h: #e3c493; --ok: #34d399; --err: #f87171; }
-        body[data-theme="photo"] { --bg: #141714; --card: rgba(18, 22, 18, 0.84); --inp: rgba(30, 36, 30, 0.88); --brd: rgba(212, 176, 120, 0.32); --txt: #f8fafc; --mut: #d6d3d1; --acc: #e2be82; --acc-h: #f0d29e; --ok: #34d399; --err: #f87171; background: linear-gradient(rgba(12, 15, 12, 0.45), rgba(12, 15, 12, 0.62)), url("jyErH2__news-v27-launch-1.webp") center / cover fixed no-repeat; }
-
+    body[data-theme="photo"] { --bg: #141714; --card: rgba(18, 22, 18, 0.84); --inp: rgba(30, 36, 30, 0.88); --brd: rgba(212, 176, 120, 0.32); --txt: #f8fafc; --mut: #d6d3d1; --acc: #e2be82; --acc-h: #f0d29e; --ok: #34d399; --err: #f87171; background: linear-gradient(rgba(12, 15, 12, 0.45), rgba(12, 15, 12, 0.62)), url("jyErH2__news-v27-launch-1.webp") center / cover fixed no-repeat; }
     body[data-theme="photo"] .card, body[data-theme="photo"] .cl-card, body[data-theme="photo"] .salon-box { backdrop-filter: blur(8px); }
     body[data-theme="light"] .logo-box img, body[data-theme="light"] .h-left img { filter: invert(1); }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -426,6 +425,11 @@
       const d = new Date(val);
       return isNaN(d) ? val : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
+    function fmtStamp(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
     function renderNotes() {
       const list = document.getElementById("nbList");
       const q = (document.getElementById("nbSearch")?.value || "").trim().toLowerCase();
@@ -443,7 +447,10 @@
       }
       list.innerHTML = notes.map(n => {
         const ph = (n.phone || "").replace(/</g, "&lt;");
-        return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div class="nb-name">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
+        const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
+        const up = fmtStamp(n.updatedAt);
+        const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
+        return `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
       }).join("");
     }
     function newNote() {
@@ -471,9 +478,13 @@
     function saveNote(status) {
       const fio = document.getElementById("nbFio").value.trim();
       if (!fio) { alert("Укажите ФИО клиента"); return; }
-      const notes = getNotes(), id = nbEditId || String(Date.now());
-      const item = { id, fio, phone: document.getElementById("nbPhone").value.trim(), carStatus: document.getElementById("nbCarStatus").value, carText: document.getElementById("nbCarText").value.trim(), date: document.getElementById("nbDate").value, result: document.getElementById("nbResult").value, desc: document.getElementById("nbDesc").value.trim(), status };
-      const idx = notes.findIndex(x => x.id === id);
+      const notes = getNotes(), nowIso = new Date().toISOString();
+      const idx = nbEditId ? notes.findIndex(x => x.id === nbEditId) : -1;
+      const prev = idx >= 0 ? notes[idx] : null;
+      const id = prev ? prev.id : String(Date.now());
+      const createdAt = prev ? (prev.createdAt || (!isNaN(+prev.id) ? new Date(+prev.id).toISOString() : nowIso)) : nowIso;
+      const updatedAt = prev ? nowIso : "";
+      const item = { id, fio, phone: document.getElementById("nbPhone").value.trim(), carStatus: document.getElementById("nbCarStatus").value, carText: document.getElementById("nbCarText").value.trim(), date: document.getElementById("nbDate").value, result: document.getElementById("nbResult").value, desc: document.getElementById("nbDesc").value.trim(), status, createdAt, updatedAt };
       if (idx >= 0) notes[idx] = item; else notes.push(item);
       setNotes(notes); nbEditId = id; renderNotes();
       const t = document.getElementById("toastNb");
@@ -505,4 +516,3 @@
   </script>
 </body>
 </html>
-
