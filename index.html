@@ -15,10 +15,12 @@
     h2 { font-size: 19px; text-align: center; margin-bottom: 6px; }
     .sub { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 22px; }
     label { display: block; font-size: 13px; color: var(--mut); margin-bottom: 6px; }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; margin-bottom: 12px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="datetime-local"], select, textarea { width: 100%; background: var(--inp); border: 1px solid var(--brd); color: var(--txt); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; margin-bottom: 12px; }
     input:focus, select:focus, textarea:focus { border-color: var(--acc); }
     .btn { width: 100%; background: var(--acc); color: #0f1115; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; }
     .btn:hover { background: var(--acc-h); }
+    .btn-ok { background: var(--ok); color: #0f1115; }
+    .btn-ok:hover { background: #34d399; }
     .btn-sec { background: transparent; border: 1px solid var(--brd); color: var(--mut); }
     .btn-sec:hover { border-color: var(--mut); color: var(--txt); background: transparent; }
     .err { color: var(--err); font-size: 13px; text-align: center; margin-top: 10px; display: none; }
@@ -26,7 +28,7 @@
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--brd); margin-bottom: 20px; }
     .h-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .h-left img { height: 30px; }
-    .nav-tabs { display: flex; gap: 8px; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--brd); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--brd); }
     .tab-btn { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
@@ -72,10 +74,22 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
+    .nb-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 820px) { .nb-grid { grid-template-columns: 1fr; } }
+    .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
+    .nb-item { background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: 0.2s; }
+    .nb-item:hover, .nb-item.active { border-color: var(--acc); }
+    .nb-item.done { border-left: 3px solid var(--ok); }
+    .nb-name { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 4px; }
+    .nb-meta { font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nb-badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(200,164,110,0.16); color: var(--acc); }
+    .nb-badge.ok { background: rgba(16,185,129,0.18); color: var(--ok); }
+    .nb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .nb-two { grid-template-columns: 1fr; } }
+    .nb-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 6px; }
   </style>
 </head>
 <body>
-
   <div id="auth">
     <div class="card">
       <div class="logo-box"><img src="logo.png" alt="ESTEO" onerror="this.style.display='none'"></div>
@@ -97,6 +111,7 @@
         <div class="nav-tabs">
           <button class="tab-btn active" id="tabCalc" onclick="switchTab('calc')">Калькулятор сделок</button>
           <button class="tab-btn" id="tabCheck" onclick="switchTab('check')">Чек-лист дежурного</button>
+          <button class="tab-btn" id="tabNotes" onclick="switchTab('notes')">Записная книжка</button>
         </div>
       </div>
       <button class="out-btn" onclick="doLogout()">Выйти</button>
@@ -108,61 +123,31 @@
           <div class="ptitle">1. Автомобиль и программы выгоды</div>
           <label>Модель и комплектация</label>
           <select id="car" onchange="onCarChange()"></select>
-
-          <label class="chk" id="row-ti">
-            <span class="chk-l"><input type="checkbox" id="d_ti" onchange="calc()"> Выгода по Трейд-ин</span>
-            <span class="chk-v" id="v_ti">-0 ₽</span>
-          </label>
-          <label class="chk" id="row-dir">
-            <span class="chk-l"><input type="checkbox" id="d_dir" onchange="calc()"> Программа «Прямая скидка»</span>
-            <span class="chk-v" id="v_dir">-0 ₽</span>
-          </label>
-          <label class="chk" id="row-sub">
-            <span class="chk-l"><input type="checkbox" id="d_sub" onchange="calc()"> Субсидия от производителя</span>
-            <span class="chk-v" id="v_sub">-0 ₽</span>
-          </label>
-
+          <label class="chk" id="row-ti"><span class="chk-l"><input type="checkbox" id="d_ti" onchange="calc()"> Выгода по Трейд-ин</span><span class="chk-v" id="v_ti">-0 ₽</span></label>
+          <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="calc()"> Программа «Прямая скидка»</span><span class="chk-v" id="v_dir">-0 ₽</span></label>
+          <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="calc()"> Субсидия от производителя</span><span class="chk-v" id="v_sub">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
-
           <label>Дополнительное оборудование / услуги (₽)</label>
           <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
-
           <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
           <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
-
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
           <div class="prog-info" id="progInfo"></div>
-
-          <div class="r-hdr">
-            <span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span>
-            <span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span>
-          </div>
+          <div class="r-hdr"><span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span><span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span></div>
           <input type="number" id="pvRubInput" value="0" min="0" step="10000" placeholder="Сумма первого взноса в ₽" oninput="syncPvFromRub()">
           <input type="range" id="pv" min="0" max="85" value="30" oninput="syncPvFromPct()">
-
-          <div class="r-hdr">
-            <span>Срок кредита (<span id="termMaxTxt">до 120 мес.</span>)</span>
-            <span id="termLbl" style="color:var(--acc); font-weight:600;">36 мес.</span>
-          </div>
+          <div class="r-hdr"><span>Срок кредита (<span id="termMaxTxt">до 120 мес.</span>)</span><span id="termLbl" style="color:var(--acc); font-weight:600;">36 мес.</span></div>
           <input type="range" id="term" min="12" max="120" step="12" value="36" oninput="calc()">
-
-          <div class="r-hdr">
-            <span>Процентная ставка (от 0,01%)</span>
-            <input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="30" step="0.1" oninput="syncRateFromInp()">
-          </div>
+          <div class="r-hdr"><span>Процентная ставка (от 0,01%)</span><input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="30" step="0.1" oninput="syncRateFromInp()"></div>
           <input type="range" id="rate" min="0.01" max="25" step="0.1" value="0.01" oninput="syncRateFromRng()">
         </div>
-
         <div class="card">
           <div class="ptitle">Итоговый расчёт для клиента</div>
           <div class="row"><span>Базовая цена (РРЦ):</span><span id="rBase">0 ₽</span></div>
           <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
           <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">-0 ₽</span></div>
-          <div class="tot">
-            <div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div>
-            <div class="price" id="rTotal">0 ₽</div>
-          </div>
+          <div class="tot"><div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div><div class="price" id="rTotal">0 ₽</div></div>
           <div class="cbox">
             <div class="cmodel" id="rModel">ESTEO MX · Премиум / Premium</div>
             <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
@@ -193,11 +178,57 @@
       </div>
       <div class="toast" id="toastCl">Отчёт дежурного скопирован!</div>
     </div>
+
+    <div id="viewNotes" style="display:none;">
+      <div class="nb-grid">
+        <div class="card">
+          <div class="ptitle" style="margin-bottom:10px;">Клиенты и задачи</div>
+          <button type="button" class="btn btn-sec" style="padding:8px 12px;font-size:13px;" onclick="newNote()">+ Новый клиент</button>
+          <div class="nb-list" id="nbList"></div>
+        </div>
+        <div class="card">
+          <div class="ptitle">Карточка контакта</div>
+          <div class="nb-two">
+            <div><label>ФИО клиента</label><input type="text" id="nbFio" placeholder="Иванов Иван Иванович"></div>
+            <div><label>Номер телефона</label><input type="text" id="nbPhone" placeholder="+7 (999) 000-00-00"></div>
+          </div>
+          <div class="nb-two">
+            <div>
+              <label>Текущее авто</label>
+              <select id="nbCarStatus">
+                <option value="У клиента есть авто. Готов рассмотреть трейдин">У клиента есть авто. Готов рассмотреть трейдин</option>
+                <option value="У клиента есть авто, оставляет себе.">У клиента есть авто, оставляет себе.</option>
+                <option value="У клиента нет авто.">У клиента нет авто.</option>
+              </select>
+            </div>
+            <div><label>Автомобиль клиента (вручную)</label><input type="text" id="nbCarText" placeholder="Например: Chery Tiggo 7 Pro, 2022"></div>
+          </div>
+          <div class="nb-two">
+            <div><label>Дата и время следующего контакта</label><input type="datetime-local" id="nbDate"></div>
+            <div>
+              <label>Ожидаемый результат</label>
+              <select id="nbResult">
+                <option value="Интерес">Интерес</option>
+                <option value="Тест-драйв">Тест-драйв</option>
+                <option value="Сделка">Сделка</option>
+              </select>
+            </div>
+          </div>
+          <label>Тема следующего события (описание задачи)</label>
+          <textarea id="nbDesc" rows="3" placeholder="Что обсудили и что сделать при следующем контакте..."></textarea>
+          <div class="nb-btns">
+            <button type="button" class="btn" onclick="saveNote('active')">Записать</button>
+            <button type="button" class="btn btn-ok" onclick="saveNote('done')">ОК</button>
+            <button type="button" class="btn btn-sec" style="width:auto;padding:12px 16px;" onclick="deleteNote()">Удалить</button>
+          </div>
+          <div class="toast" id="toastNb">Сохранено!</div>
+        </div>
+      </div>
+    </div>
   </div>
   <script>
-    const USER = "admin", PASS = "esteo163";
+    const USER = "admin", PASS = "esteo163", NL = String.fromCharCode(10);
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
-
     const CARS = [
       { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
       { name: "ESTEO MX · Флагман / Flagship (2.0T 8AT)", price: 4290000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
@@ -208,22 +239,20 @@
       { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
       { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" }
     ];
-
     const CL_MODELS = ["ESTEO MX", "ESTEO EXLANTIX ET8", "ESTEO EXLANTIX ES", "ESTEO EXLANTIX ET", "ESTEO V27"];
     const CL_CHECKS = ["Омывающая", "Коврики и пороги", "Нет ошибок", "Нет пыли", "Багажник"];
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
-
-    let pvMode = "pct";
+    let pvMode = "pct", nbEditId = null;
 
     function switchTab(tab) {
-      document.getElementById("viewCalc").style.display = tab === "calc" ? "block" : "none";
-      document.getElementById("viewCheck").style.display = tab === "check" ? "block" : "none";
-      document.getElementById("tabCalc").classList.toggle("active", tab === "calc");
-      document.getElementById("tabCheck").classList.toggle("active", tab === "check");
+      ["Calc", "Check", "Notes"].forEach(k => {
+        const key = k.toLowerCase();
+        document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
+        document.getElementById("tab" + k).classList.toggle("active", tab === key);
+      });
     }
-
-            function saveChecklist() {
+    function saveChecklist() {
       const data = {
         checks: Array.from(document.querySelectorAll("#viewCheck input[type='checkbox']")).map(c => c.checked),
         inputs: Array.from(document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea")).map(el => el.value),
@@ -231,7 +260,6 @@
       };
       localStorage.setItem("esteo_cl_v1", JSON.stringify(data));
     }
-
     function loadChecklist() {
       const raw = localStorage.getItem("esteo_cl_v1");
       if (!raw) return;
@@ -245,57 +273,28 @@
         if (data.bodies) data.bodies.forEach((st, i) => {
           if (st && bodies[i]) {
             bodies[i].dataset.state = st;
-            const cls = st === "чистый" ? ".clean" : ".dirty";
-            const btn = bodies[i].querySelector(cls);
+            const btn = bodies[i].querySelector(st === "чистый" ? ".clean" : ".dirty");
             if (btn) btn.classList.add("active");
           }
         });
       } catch (e) {}
     }
-
     function initChecklist() {
-      const box = document.getElementById("clCarsContainer");
-      box.innerHTML = CL_MODELS.map((m, i) => `
+      document.getElementById("clCarsContainer").innerHTML = CL_MODELS.map((m, i) => `
         <div class="cl-card" data-model="${m}">
           <div class="cl-title">${m}</div>
-          ${CL_CHECKS.map(ch => `
-            <div class="cl-row">
-              <span>${ch}</span>
-              <div class="cl-boxes">
-                <input type="checkbox" class="cb-ok" title="В норме" onchange="saveChecklist()">
-                <input type="checkbox" class="cb-no" title="Замечание" onchange="saveChecklist()">
-              </div>
-            </div>
-          `).join("")}
-          <div class="cl-row">
-            <span>Кузов</span>
-            <div class="body-btns" id="body-${i}">
-              <button type="button" class="b-btn clean" onclick="setBody(${i},'чистый',this)">чистый</button>
-              <button type="button" class="b-btn dirty" onclick="setBody(${i},'грязный',this)">грязный</button>
-            </div>
-          </div>
-          <div class="cl-inputs">
-            <input type="number" class="cl-mileage" placeholder="Пробег" oninput="saveChecklist()">
-            <input type="number" class="cl-fuel" placeholder="Топливо %" oninput="saveChecklist()">
-          </div>
+          ${CL_CHECKS.map(ch => `<div class="cl-row"><span>${ch}</span><div class="cl-boxes"><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div></div>`).join("")}
+          <div class="cl-row"><span>Кузов</span><div class="body-btns" id="body-${i}"><button type="button" class="b-btn clean" onclick="setBody(${i},'чистый',this)">чистый</button><button type="button" class="b-btn dirty" onclick="setBody(${i},'грязный',this)">грязный</button></div></div>
+          <div class="cl-inputs"><input type="number" class="cl-mileage" placeholder="Пробег" oninput="saveChecklist()"><input type="number" class="cl-fuel" placeholder="Топливо %" oninput="saveChecklist()"></div>
           <textarea class="cl-note" placeholder="Царапина, не заводится, помыть..." oninput="saveChecklist()"></textarea>
-        </div>
-      `).join("");
-
+        </div>`).join("");
       const renderSalon = (arr, id) => {
-        document.getElementById(id).innerHTML = arr.map(item => `
-          <div class="s-item">
-            <span>${item}</span>
-            <input type="checkbox" class="cb-ok" onchange="saveChecklist()">
-            <input type="checkbox" class="cb-no" onchange="saveChecklist()">
-          </div>
-        `).join("");
+        document.getElementById(id).innerHTML = arr.map(item => `<div class="s-item"><span>${item}</span><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div>`).join("");
       };
       renderSalon(SALON_DC, "salonDc");
       renderSalon(SALON_DEMO, "salonDemo");
       loadChecklist();
     }
-
     function setBody(idx, state, btn) {
       const wrap = document.getElementById("body-" + idx);
       wrap.querySelectorAll(".b-btn").forEach(b => b.classList.remove("active"));
@@ -303,7 +302,6 @@
       wrap.dataset.state = state;
       saveChecklist();
     }
-
     function resetChecklist() {
       document.querySelectorAll("#viewCheck input[type='checkbox']").forEach(c => c.checked = false);
       document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea").forEach(el => el.value = "");
@@ -311,132 +309,69 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
-
     function copyChecklist() {
       const lines = ["ЧЕК-ЛИСТ ДЕЖУРНОГО ESTEO (" + new Date().toLocaleDateString("ru-RU") + ")", ""];
       document.querySelectorAll(".cl-card").forEach((card, i) => {
-        const name = card.dataset.model;
         const body = document.getElementById("body-" + i).dataset.state || "не указан";
         const mil = card.querySelector(".cl-mileage").value || "-";
         const fuel = card.querySelector(".cl-fuel").value || "-";
         const note = card.querySelector(".cl-note").value.trim();
         const issues = [];
-        card.querySelectorAll(".cl-row").forEach(r => {
-          const no = r.querySelector(".cb-no");
-          if (no && no.checked) issues.push(r.querySelector("span").innerText);
-        });
-        lines.push(`• ${name}: кузов — ${body}, пробег — ${mil}, топливо — ${fuel}%` +
-          (issues.length ? ` | Замечания: ${issues.join(", ")}` : "") +
-          (note ? ` | Прим.: ${note}` : ""));
+        card.querySelectorAll(".cl-row").forEach(r => { const no = r.querySelector(".cb-no"); if (no && no.checked) issues.push(r.querySelector("span").innerText); });
+        lines.push(`• ${card.dataset.model}: кузов — ${body}, пробег — ${mil}, топливо — ${fuel}%` + (issues.length ? ` | Замечания: ${issues.join(", ")}` : "") + (note ? ` | Прим.: ${note}` : ""));
       });
-      navigator.clipboard.writeText(lines.join(String.fromCharCode(10))).then(() => {
-        const t = document.getElementById("toastCl");
-        t.style.opacity = "1";
-        setTimeout(() => t.style.opacity = "0", 2000);
-      });
+      navigator.clipboard.writeText(lines.join(NL)).then(() => { const t = document.getElementById("toastCl"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
-
     function initCars() {
       const sel = document.getElementById("car");
-      sel.innerHTML = "";
-      CARS.forEach((c, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.text = `${c.name} (${c.price.toLocaleString("ru-RU")} ₽)`;
-        sel.appendChild(opt);
-      });
+      sel.innerHTML = CARS.map((c, idx) => `<option value="${idx}">${c.name} (${c.price.toLocaleString("ru-RU")} ₽)</option>`).join("");
       onCarChange();
     }
-
     function onCarChange() {
       const c = CARS[+document.getElementById("car").value];
-      setOffer("ti", c.ti);
-      setOffer("dir", c.dir);
-      setOffer("sub", c.sub);
-
+      setOffer("ti", c.ti); setOffer("dir", c.dir); setOffer("sub", c.sub);
       const pvRange = document.getElementById("pv");
       pvRange.min = c.minPv;
       if (+pvRange.value < c.minPv) { pvRange.value = c.minPv; pvMode = "pct"; }
-
       const termRange = document.getElementById("term");
       termRange.max = c.maxTerm;
       if (+termRange.value > c.maxTerm) termRange.value = c.maxTerm;
-
       document.getElementById("pvMinTxt").innerText = `от ${c.minPv}%`;
       document.getElementById("termMaxTxt").innerText = `до ${c.maxTerm} мес.`;
       document.getElementById("progInfo").innerHTML = `Условия программы: ПСК <b>${c.psk}</b> · Ставка <b>от 0,01%</b> · ПВ <b>от ${c.minPv}%</b> · Срок <b>до ${c.maxTerm} мес.</b>`;
       calc();
     }
-
     function setOffer(key, val) {
-      const row = document.getElementById("row-" + key);
-      const chk = document.getElementById("d_" + key);
-      const lbl = document.getElementById("v_" + key);
-      if (val > 0) { row.style.display = "flex"; lbl.innerText = "-" + fmt(val); }
-      else { row.style.display = "none"; chk.checked = false; }
+      const row = document.getElementById("row-" + key), chk = document.getElementById("d_" + key), lbl = document.getElementById("v_" + key);
+      if (val > 0) { row.style.display = "flex"; lbl.innerText = "-" + fmt(val); } else { row.style.display = "none"; chk.checked = false; }
     }
-
     function syncPvFromPct() { pvMode = "pct"; calc(); }
     function syncPvFromRub() { pvMode = "rub"; calc(); }
     function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
-    function syncRateFromInp() {
-      const v = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
-      document.getElementById("rate").value = Math.min(25, v);
-      calc();
-    }
-
-    if (localStorage.getItem("esteo_ok") === "1") showApp();
-
+    function syncRateFromInp() { document.getElementById("rate").value = Math.min(25, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
     function doLogin() {
-      if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) {
-        localStorage.setItem("esteo_ok", "1"); showApp();
-      } else { document.getElementById("err").style.display = "block"; }
+      if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
+      else { document.getElementById("err").style.display = "block"; }
     }
     function doLogout() { localStorage.removeItem("esteo_ok"); location.reload(); }
     function showApp() {
       document.getElementById("auth").style.display = "none";
       document.getElementById("app").style.display = "block";
-      initCars();
-      initChecklist();
+      initCars(); initChecklist(); renderNotes();
     }
-
     function calc() {
       const c = CARS[+document.getElementById("car").value];
-      const base = c.price;
-      const dop = +document.getElementById("dop").value || 0;
-      const credProd = +document.getElementById("credProd").value || 0;
-      const dealerDisc = +document.getElementById("dealerDisc").value || 0;
-
-      let disc = dealerDisc;
-      if (document.getElementById("d_ti").checked) disc += c.ti;
-      if (document.getElementById("d_dir").checked) disc += c.dir;
-      if (document.getElementById("d_sub").checked) disc += c.sub;
-
-      const total = Math.max(0, base + dop - disc);
-      const pvRange = document.getElementById("pv");
-      const pvInput = document.getElementById("pvRubInput");
+      const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
+      let disc = dealerDisc + (document.getElementById("d_ti").checked ? c.ti : 0) + (document.getElementById("d_dir").checked ? c.dir : 0) + (document.getElementById("d_sub").checked ? c.sub : 0);
+      const total = Math.max(0, base + dop - disc), pvRange = document.getElementById("pv"), pvInput = document.getElementById("pvRubInput");
       let pvRub = 0, pvPct = 0;
-
-      if (pvMode === "pct") {
-        pvPct = +pvRange.value;
-        pvRub = Math.round(total * (pvPct / 100));
-        pvInput.value = pvRub;
-      } else {
-        pvRub = Math.min(total, Math.max(0, +pvInput.value || 0));
-        pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0;
-        pvRange.value = Math.min(85, Math.max(c.minPv, pvPct));
-      }
-
-      const term = +document.getElementById("term").value;
-      const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
-
+      if (pvMode === "pct") { pvPct = +pvRange.value; pvRub = Math.round(total * (pvPct / 100)); pvInput.value = pvRub; }
+      else { pvRub = Math.min(total, Math.max(0, +pvInput.value || 0)); pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0; pvRange.value = Math.min(85, Math.max(c.minPv, pvPct)); }
+      const term = +document.getElementById("term").value, rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
-
-      const loan = Math.max(0, total - pvRub + credProd);
-      const r = rate / 100 / 12;
+      const loan = Math.max(0, total - pvRub + credProd), r = rate / 100 / 12;
       const pay = loan === 0 ? 0 : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
-
       document.getElementById("rBase").innerText = fmt(base);
       document.getElementById("rDop").innerText = fmt(dop);
       document.getElementById("rDisc").innerText = "-" + fmt(disc);
@@ -448,26 +383,61 @@
       document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
       document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
     }
-
     function copyRes() {
       const c = CARS[+document.getElementById("car").value];
-      const txt = [
-        "Расчёт ESTEO: " + c.name,
-        "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText,
-        "Суммарная выгода: " + document.getElementById("rDisc").innerText,
-        "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText,
-        "Первоначальный взнос: " + document.getElementById("rPv").innerText,
-        "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText,
-        "Сумма кредита: " + document.getElementById("rLoan").innerText,
-        "Условия: " + document.getElementById("rTermRate").innerText,
-        "Ежемесячный платёж: " + document.getElementById("rPay").innerText
-      ].join("\\n");
-      navigator.clipboard.writeText(txt).then(() => {
-        const t = document.getElementById("toast");
-        t.style.opacity = "1";
-        setTimeout(() => t.style.opacity = "0", 2000);
-      });
+      const txt = ["Расчёт ESTEO: " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
+      navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
+    function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
+    function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
+    function fmtNbDate(val) {
+      if (!val) return "без даты";
+      const d = new Date(val);
+      return isNaN(d) ? val : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    function renderNotes() {
+      const list = document.getElementById("nbList"), notes = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+      if (!notes.length) { list.innerHTML = '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">Пока нет записей</div>'; return; }
+      list.innerHTML = notes.map(n => `<div class="nb-item${n.status === "done" ? " done" : ""}${n.id === nbEditId ? " active" : ""}" onclick="openNote('${n.id}')"><div class="nb-name">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${n.status === "done" ? " ok" : ""}">${n.status === "done" ? "Обработана" : "В работе"}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span></div></div>`).join("");
+    }
+    function newNote() {
+      nbEditId = null;
+      ["nbFio", "nbPhone", "nbCarText", "nbDate", "nbDesc"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("nbCarStatus").selectedIndex = 0;
+      document.getElementById("nbResult").selectedIndex = 0;
+      renderNotes();
+    }
+    function openNote(id) {
+      const n = getNotes().find(x => x.id === id);
+      if (!n) return;
+      nbEditId = n.id;
+      document.getElementById("nbFio").value = n.fio || "";
+      document.getElementById("nbPhone").value = n.phone || "";
+      document.getElementById("nbCarStatus").value = n.carStatus || "У клиента нет авто.";
+      document.getElementById("nbCarText").value = n.carText || "";
+      document.getElementById("nbDate").value = n.date || "";
+      document.getElementById("nbResult").value = n.result || "Интерес";
+      document.getElementById("nbDesc").value = n.desc || "";
+      renderNotes();
+    }
+    function saveNote(status) {
+      const fio = document.getElementById("nbFio").value.trim();
+      if (!fio) { alert("Укажите ФИО клиента"); return; }
+      const notes = getNotes(), id = nbEditId || String(Date.now());
+      const item = { id, fio, phone: document.getElementById("nbPhone").value.trim(), carStatus: document.getElementById("nbCarStatus").value, carText: document.getElementById("nbCarText").value.trim(), date: document.getElementById("nbDate").value, result: document.getElementById("nbResult").value, desc: document.getElementById("nbDesc").value.trim(), status };
+      const idx = notes.findIndex(x => x.id === id);
+      if (idx >= 0) notes[idx] = item; else notes.push(item);
+      setNotes(notes); nbEditId = id; renderNotes();
+      const t = document.getElementById("toastNb");
+      t.innerText = status === "done" ? "Обработка завершена (ОК)" : "Задача записана";
+      t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000);
+    }
+    function deleteNote() {
+      if (!nbEditId) { newNote(); return; }
+      setNotes(getNotes().filter(x => x.id !== nbEditId));
+      newNote();
+    }
+    if (localStorage.getItem("esteo_ok") === "1") showApp();
   </script>
 </body>
 </html>
