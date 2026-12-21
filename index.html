@@ -338,8 +338,8 @@
     <div id="viewPrices" style="display:none;">
       <div class="card">
         <div class="ptitle">Прайсы авто</div>
-        <label>Выберите прайс-лист</label>
-        <select id="priceSel" onchange="renderPriceSheet()"></select>
+        <label>Выберите автомобиль — прайс откроется сразу в новой вкладке</label>
+        <select id="priceSel" onchange="openSelectedPrice()"></select>
         <div id="priceContent"></div>
       </div>
     </div>
@@ -373,71 +373,6 @@
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
     let pvMode = "pct", nbEditId = null, dtYear = 2026, dtMonth = 11;
-    /* === БЛОК 7 из 18 === */
-    function switchTab(tab) {
-      ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
-        const key = k.toLowerCase();
-        document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
-        document.getElementById("tab" + k).classList.toggle("active", tab === key);
-      });
-    }
-    function saveChecklist() {
-      const data = {
-        checks: Array.from(document.querySelectorAll("#viewCheck input[type='checkbox']")).map(c => c.checked),
-        inputs: Array.from(document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea")).map(el => el.value),
-        bodies: Array.from(document.querySelectorAll("#viewCheck .body-btns")).map(w => w.dataset.state || "")
-      };
-      localStorage.setItem("esteo_cl_v1", JSON.stringify(data));
-    }
-    function loadChecklist() {
-      const raw = localStorage.getItem("esteo_cl_v1");
-      if (!raw) return;
-      try {
-        const data = JSON.parse(raw);
-        const chks = document.querySelectorAll("#viewCheck input[type='checkbox']");
-        if (data.checks) data.checks.forEach((v, i) => { if (chks[i]) chks[i].checked = v; });
-        const inps = document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea");
-        if (data.inputs) data.inputs.forEach((v, i) => { if (inps[i]) inps[i].value = v; });
-        const bodies = document.querySelectorAll("#viewCheck .body-btns");
-        if (data.bodies) data.bodies.forEach((st, i) => {
-          if (st && bodies[i]) {
-            bodies[i].dataset.state = st;
-            const btn = bodies[i].querySelector(st === "чистый" ? ".clean" : ".dirty");
-            if (btn) btn.classList.add("active");
-          }
-        });
-      } catch (e) {}
-    }
-    function initChecklist() {
-      document.getElementById("clCarsContainer").innerHTML = CL_MODELS.map((m, i) => `
-        <div class="cl-card" data-model="${m}">
-          <div class="cl-title">${m}</div>
-          ${CL_CHECKS.map(ch => `<div class="cl-row"><span>${ch}</span><div class="cl-boxes"><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div></div>`).join("")}
-          <div class="cl-row"><span>Кузов</span><div class="body-btns" id="body-${i}"><button type="button" class="b-btn clean" onclick="setBody(${i},'чистый',this)">чистый</button><button type="button" class="b-btn dirty" onclick="setBody(${i},'грязный',this)">грязный</button></div></div>
-          <div class="cl-inputs"><input type="number" class="cl-mileage" placeholder="Пробег" oninput="saveChecklist()"><input type="number" class="cl-fuel" placeholder="Топливо %" oninput="saveChecklist()"></div>
-          <textarea class="cl-note" placeholder="Царапина, не заводится, помыть..." oninput="saveChecklist()"></textarea>
-        </div>`).join("");
-      const renderSalon = (arr, id) => {
-        document.getElementById(id).innerHTML = arr.map(item => `<div class="s-item"><span>${item}</span><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div>`).join("");
-      };
-      renderSalon(SALON_DC, "salonDc");
-      renderSalon(SALON_DEMO, "salonDemo");
-      loadChecklist();
-    }
-    function setBody(idx, state, btn) {
-      const wrap = document.getElementById("body-" + idx);
-      wrap.querySelectorAll(".b-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      wrap.dataset.state = state;
-      saveChecklist();
-    }
-    function resetChecklist() {
-      document.querySelectorAll("#viewCheck input[type='checkbox']").forEach(c => c.checked = false);
-      document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea").forEach(el => el.value = "");
-      document.querySelectorAll("#viewCheck .b-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
-      localStorage.removeItem("esteo_cl_v1");
-    }
     /* === БЛОК 7 из 18 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
@@ -1124,20 +1059,63 @@
       { k: "pros", l: "Преимущества", u: "", dir: "txt" }
     ];
     const PRICE_FILES = [
-      { title: "ESTEO EXLANTIX ET8", file: "GTLEoH__prajs-list-exlantix-et8-web.pdf" },
-      { title: "Tenet Plus L4", file: "3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" },
-      { title: "Geely Atlas (01.12.26)", file: "Atlas_pricelist 011226.pdf" },
-      { title: "Geely Cityray (01.12.26)", file: "Cityray_pricelist 011226.pdf" },
-      { title: "Geely Coolray (01.12.26)", file: "Coolray Pricelist 011226.pdf" },
-      { title: "Geely EX2 (17.12.26)", file: "Geely EX2 pricelist 17-12-2026.pdf" },
-      { title: "Geely EX5 (01.12.26)", file: "Geely EX5 pricelist 011226.pdf" },
-      { title: "Geely EX5 Hybrid (17.12.26)", file: "Geely EX5 Hybrid 17122026.pdf" },
-      { title: "HAVAL F7 (MY26/PY26)", file: "HAVAL F7_price list_MY26PY26_1512.pdf" },
-      { title: "HAVAL H7 (MY26/PY26)", file: "HAVAL H7_Price list_MY26PY26_Kosmo_1811.pdf" },
-      { title: "HAVAL H5 (PY26)", file: "2026-06-23_HAVAL H5_Price list PY26.pdf" },
-      { title: "HAVAL Dargo (MY26/PY26)", file: "HAVAL_DARGO_MY26PY26 2007.pdf" },
-      { title: "GWM POER (PY26)", file: "2026-06-19_POER_Price-list PY26.pdf" }
+      { title: "ESTEO MX", file: "prices/price-mx.pdf" },
+      { title: "ESTEO EXLANTIX ET", file: "prices/price-et.pdf" },
+      { title: "ESTEO EXLANTIX ET8", file: "prices/GTLEoH__prajs-list-exlantix-et8-web.pdf" },
+      { title: "ESTEO EXLANTIX ES", file: "prices/JJtIQn__prajs-list-esteo-exlantix-es-web.pdf" },
+      { title: "ESTEO V27", file: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
+      { title: "Jetour Dashing (2026)", file: "prices/dashing-pricelist-2026.pdf" },
+      { title: "Jetour T1", file: "prices/t1-pricelist.pdf" },
+      { title: "Jetour T1 Гибрид", file: "prices/t1-hybrid-price.pdf" },
+      { title: "Jetour T2 (2026)", file: "prices/t2-pricelist-2026.pdf" },
+      { title: "Jetour X70 Plus (2026)", file: "prices/x70-plus-pricelist-2026.pdf" },
+      { title: "Jetour X90 Plus (2026)", file: "prices/x90-plus-pricelist-2026.pdf" },
+      { title: "Geely Atlas (01.12.26)", file: "prices/Atlas_pricelist 011226.pdf" },
+      { title: "Geely Cityray (01.12.26)", file: "prices/Cityray_pricelist 011226.pdf" },
+      { title: "Geely Coolray (01.12.26)", file: "prices/Coolray Pricelist 011226.pdf" },
+      { title: "Geely EX2 (17.12.26)", file: "prices/Geely EX2 pricelist 17-12-2026.pdf" },
+      { title: "Geely EX5 (01.12.26)", file: "prices/Geely EX5 pricelist 011226.pdf" },
+      { title: "Geely EX5 Hybrid (17.12.26)", file: "prices/Geely EX5 Hybrid 17122026.pdf" },
+      { title: "Geely Monjaro (01.12.26)", file: "prices/Monjaro pricelist 011226.pdf" },
+      { title: "Geely Okavango (01.12.26)", file: "prices/Okavango pricelist 011226.pdf" },
+      { title: "Geely Preface (01.12.26)", file: "prices/Preface pricelist 011226.pdf" },
+      { title: "HAVAL Dargo (MY26/PY26)", file: "prices/HAVAL_DARGO_MY26PY26 2007.pdf" },
+      { title: "HAVAL F7 (MY26/PY26)", file: "prices/HAVAL F7_price list_MY26PY26_1512.pdf" },
+      { title: "HAVAL F7x (MY26/PY26)", file: "prices/Updated_Price-list_HAVAL F7x_MY26PY26_1108.pdf" },
+      { title: "HAVAL H3 (MY26)", file: "prices/HAVAL_H3_MY26_16122026.pdf" },
+      { title: "HAVAL H5 (PY26)", file: "prices/2026-06-23_HAVAL H5_Price list PY26.pdf" },
+      { title: "HAVAL H7 (MY26/PY26)", file: "prices/HAVAL H7_Price list_MY26PY26_Kosmo_1811.pdf" },
+      { title: "HAVAL H9 (MY26/PY26)", file: "prices/HAVAL_H9_price list 1811 MY26PY26.pdf" },
+      { title: "HAVAL Jolion (MY26/PY26)", file: "prices/HAVAL_JOLION_PY26MY26_15122026.pdf" },
+      { title: "HAVAL M6 (MY26/PY26)", file: "prices/Updated HAVAL M6_Price_List_PY26MY26_17082026.pdf" },
+      { title: "GWM POER (PY26)", file: "prices/2026-06-19_POER_Price-list PY26.pdf" },
+      { title: "TENET A8 (10.12)", file: "prices/tenet_list_A8-10-12.pdf" },
+      { title: "TENET T4L (11.11)", file: "prices/TENET_T4L_price_list_11.11 v4.pdf" },
+      { title: "TENET T7 (10.12)", file: "prices/TENET_T7_price_list_10_12.pdf" },
+      { title: "TENET T8 (25.09)", file: "prices/t8-tenet_list_25.09.pdf" },
+      { title: "TENET T9 (11.12)", file: "prices/TENET_T9_price_list-1112.pdf" },
+      { title: "Tenet Plus L4", file: "prices/3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" },
+      { title: "Tenet Plus L6 (23.11.26)", file: "prices/6f6Nb8__prajs-tenetplus-l6-price-23-11-2026.pdf" },
+      { title: "Evolute i-JOY", file: "prices/new-i-joy-pricelist.pdf" },
+      { title: "Evolute i-SKY", file: "prices/new-i-sky-pricelist.pdf" },
+      { title: "Evolute i-SPACE", file: "prices/new-i-space-pricelist.pdf" },
+      { title: "Evolute i-SPACE 4x4", file: "prices/i-space-4x4-pricelist.pdf" },
+      { title: "Voyah Dream PHEV", file: "prices/dream-phev-long-range-pricelist.pdf" },
+      { title: "Voyah Free Sport+", file: "prices/free-sport-plus-specification.pdf" },
+      { title: "Voyah Passion EVR", file: "prices/passion-evr-specification.pdf" },
+      { title: "Voyah Taishan", file: "prices/taishan-specification.pdf" },
+      { title: "Voyah Taishan (вариант 2)", file: "prices/taishan-specification (1).pdf" },
+      { title: "WEY 07 (01.07.26)", file: "prices/WEY 07. Price List_01.07.2026.pdf" },
+      { title: "WEY 80 (06.10.26)", file: "prices/WEY 80. Price List_06.10.2026.pdf" },
+      { title: "WEY V9X (01.12.26)", file: "prices/WEY V9X. Price List_01.12.2026.pdf" },
+      { title: "TANK 300 (07.09.26)", file: "prices/TANK_300_(25,26)_Price List_07.09.2026.pdf" },
+      { title: "TANK 400 (07.09.26)", file: "prices/TANK_400_(25,26)_Price List_07.09.2026.pdf" },
+      { title: "TANK 500 (27.10.26)", file: "prices/TANK_500_(25,26)_Price List_27.10.2026.pdf" },
+      { title: "TANK 700 (01.12.26)", file: "prices/TANK_700_(25,26)_Price List_01.12.2026.pdf" }
     ];
+    function priceHref(file) {
+      return file.split("/").map(encodeURIComponent).join("/");
+    }
     function initCompare() {
       const o = document.getElementById("cmpOur"), r = document.getElementById("cmpRival");
       if (!o || !r) return;
@@ -1147,21 +1125,25 @@
     }
     function initPrices() {
       const sel = document.getElementById("priceSel");
-      if (!sel) return;
-      sel.innerHTML = PRICE_FILES.map((p, i) => `<option value="${i}">${escHtml(p.title)}</option>`).join("");
-      renderPriceSheet();
-    }
-    function renderPriceSheet() {
       const box = document.getElementById("priceContent");
+      if (!sel) return;
+      sel.innerHTML = `<option value="">— Выберите автомобиль —</option>` + PRICE_FILES.map((p, i) => `<option value="${i}">${escHtml(p.title)}</option>`).join("");
+      if (box) box.innerHTML = "";
+    }
+    function openSelectedPrice() {
       const sel = document.getElementById("priceSel");
-      if (!box || !sel || !PRICE_FILES.length) return;
-      const p = PRICE_FILES[+sel.value] || PRICE_FILES[0];
-      const href = p.file.split("/").map(encodeURIComponent).join("/");
-      const isImg = /\.(png|jpe?g|webp)$/i.test(p.file);
-      const viewer = isImg
-        ? `<img src="${href}" alt="${escHtml(p.title)}" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--brd);">`
-        : `<iframe src="${href}" style="width:100%;height:78vh;border:1px solid var(--brd);border-radius:12px;background:#fff;"></iframe>`;
-      box.innerHTML = `<div style="margin:6px 0 12px;"><a href="${href}" target="_blank" rel="noopener" style="color:var(--acc);font-size:13px;font-weight:600;">Открыть оригинал в новой вкладке ↗</a></div>${viewer}`;
+      const box = document.getElementById("priceContent");
+      if (!sel || sel.value === "") {
+        if (box) box.innerHTML = "";
+        return;
+      }
+      const p = PRICE_FILES[+sel.value];
+      if (!p) return;
+      const href = priceHref(p.file);
+      window.open(href, "_blank", "noopener");
+      if (box) {
+        box.innerHTML = `<div style="margin-top:8px;"><a class="btn" style="display:inline-block;width:auto;text-decoration:none;padding:10px 18px;" href="${href}" target="_blank" rel="noopener">Открыть «${escHtml(p.title)}» ↗</a></div>`;
+      }
     }
     function fmtCmpVal(v, row) {
       if (row.dir === "txt") return String(v || "—");
