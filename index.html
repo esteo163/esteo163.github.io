@@ -243,6 +243,8 @@
           <div class="ptitle" style="margin-bottom:10px;">Клиенты и задачи</div>
           <input type="text" id="nbSearch" placeholder="Поиск по ФИО или цифрам номера..." oninput="renderNotes()" style="padding:8px 11px;font-size:13px;margin-bottom:8px;">
           <button type="button" class="btn btn-sec" style="padding:8px 12px;font-size:13px;" onclick="newNote()">+ Новый клиент</button>
+          <button type="button" class="btn btn-sec" style="padding:8px 12px;font-size:13px;margin-top:6px;" onclick="syncNow()">Выгрузить в Google Таблицу</button>
+          <div id="syncDiag" style="font-size:11px;color:var(--acc);margin-top:6px;word-break:break-word;"></div>
           <div class="nb-list" id="nbList"></div>
         </div>
         <div>
@@ -336,7 +338,7 @@
     <div id="viewPrices" style="display:none;">
       <div class="card">
         <div class="ptitle">Прайсы авто</div>
-        <label>Выберите модель и комплектацию</label>
+        <label>Выберите прайс-лист</label>
         <select id="priceSel" onchange="renderPriceSheet()"></select>
         <div id="priceContent"></div>
       </div>
@@ -371,6 +373,71 @@
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
     let pvMode = "pct", nbEditId = null, dtYear = 2026, dtMonth = 11;
+    /* === БЛОК 7 из 18 === */
+    function switchTab(tab) {
+      ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
+        const key = k.toLowerCase();
+        document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
+        document.getElementById("tab" + k).classList.toggle("active", tab === key);
+      });
+    }
+    function saveChecklist() {
+      const data = {
+        checks: Array.from(document.querySelectorAll("#viewCheck input[type='checkbox']")).map(c => c.checked),
+        inputs: Array.from(document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea")).map(el => el.value),
+        bodies: Array.from(document.querySelectorAll("#viewCheck .body-btns")).map(w => w.dataset.state || "")
+      };
+      localStorage.setItem("esteo_cl_v1", JSON.stringify(data));
+    }
+    function loadChecklist() {
+      const raw = localStorage.getItem("esteo_cl_v1");
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        const chks = document.querySelectorAll("#viewCheck input[type='checkbox']");
+        if (data.checks) data.checks.forEach((v, i) => { if (chks[i]) chks[i].checked = v; });
+        const inps = document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea");
+        if (data.inputs) data.inputs.forEach((v, i) => { if (inps[i]) inps[i].value = v; });
+        const bodies = document.querySelectorAll("#viewCheck .body-btns");
+        if (data.bodies) data.bodies.forEach((st, i) => {
+          if (st && bodies[i]) {
+            bodies[i].dataset.state = st;
+            const btn = bodies[i].querySelector(st === "чистый" ? ".clean" : ".dirty");
+            if (btn) btn.classList.add("active");
+          }
+        });
+      } catch (e) {}
+    }
+    function initChecklist() {
+      document.getElementById("clCarsContainer").innerHTML = CL_MODELS.map((m, i) => `
+        <div class="cl-card" data-model="${m}">
+          <div class="cl-title">${m}</div>
+          ${CL_CHECKS.map(ch => `<div class="cl-row"><span>${ch}</span><div class="cl-boxes"><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div></div>`).join("")}
+          <div class="cl-row"><span>Кузов</span><div class="body-btns" id="body-${i}"><button type="button" class="b-btn clean" onclick="setBody(${i},'чистый',this)">чистый</button><button type="button" class="b-btn dirty" onclick="setBody(${i},'грязный',this)">грязный</button></div></div>
+          <div class="cl-inputs"><input type="number" class="cl-mileage" placeholder="Пробег" oninput="saveChecklist()"><input type="number" class="cl-fuel" placeholder="Топливо %" oninput="saveChecklist()"></div>
+          <textarea class="cl-note" placeholder="Царапина, не заводится, помыть..." oninput="saveChecklist()"></textarea>
+        </div>`).join("");
+      const renderSalon = (arr, id) => {
+        document.getElementById(id).innerHTML = arr.map(item => `<div class="s-item"><span>${item}</span><input type="checkbox" class="cb-ok" onchange="saveChecklist()"><input type="checkbox" class="cb-no" onchange="saveChecklist()"></div>`).join("");
+      };
+      renderSalon(SALON_DC, "salonDc");
+      renderSalon(SALON_DEMO, "salonDemo");
+      loadChecklist();
+    }
+    function setBody(idx, state, btn) {
+      const wrap = document.getElementById("body-" + idx);
+      wrap.querySelectorAll(".b-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      wrap.dataset.state = state;
+      saveChecklist();
+    }
+    function resetChecklist() {
+      document.querySelectorAll("#viewCheck input[type='checkbox']").forEach(c => c.checked = false);
+      document.querySelectorAll("#viewCheck input[type='number'], #viewCheck textarea").forEach(el => el.value = "");
+      document.querySelectorAll("#viewCheck .b-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
+      localStorage.removeItem("esteo_cl_v1");
+    }
     /* === БЛОК 7 из 18 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
@@ -659,7 +726,7 @@
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
     async function pullNotes() {
-                 if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
+      if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
       try {
         const res = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
         const data = await res.json();
@@ -678,7 +745,7 @@
         }
       } catch (e) {}
     }
-                async function pushNote(action, id, item) {
+    async function pushNote(action, id, item) {
       if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) return;
       try {
         await fetch(SYNC_URL, {
@@ -701,121 +768,43 @@
         }
       }
     }
-    function todayKey() {
-      const d = new Date(), p = n => String(n).padStart(2, "0");
-      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-    }
-    function defaultNbDate() {
-      const d = new Date();
-      d.setDate(d.getDate() + 1);
-      const p = n => String(n).padStart(2, "0");
-      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T09:00`;
-    }
-    function fmtNbDate(val) {
-      if (!val) return "без даты";
-      const d = new Date(val);
-      return isNaN(d) ? val : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-    }
-    function fmtStamp(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      return isNaN(d) ? "" : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
-    }
-    function isNoteOverdue(n) {
-      if (!n || !n.date) return false;
-      const t = new Date(n.date).getTime();
-      return !isNaN(t) && t < Date.now();
-    }
-    function getNoteBadge(n, inToday) {
-      const isOverdue = isNoteOverdue(n);
-      if (n.result === "Отказ") return { cls: " err", txt: "Завершено (Отказ)", item: " closed" };
-      if (n.result === "Покупка" || n.result === "Сделка") return { cls: " err", txt: "Завершено (Покупка)", item: " closed" };
-      if (inToday) return { cls: isOverdue ? " err" : " ok", txt: "Обработать", item: isOverdue ? " overdue" : "" };
-      if (isOverdue) return { cls: " err", txt: "Обработать", item: " overdue" };
-      if (n.status === "done") return { cls: " ok", txt: "Обработана", item: " done" };
-      return { cls: "", txt: "В работе", item: "" };
-    }
-    function buildNoteCard(n, inToday = false) {
-      const ph = (n.phone || "").replace(/</g, "&lt;");
-      const cr = fmtStamp(n.createdAt || (!isNaN(+n.id) ? new Date(+n.id).toISOString() : ""));
-      const up = fmtStamp(n.updatedAt);
-      const datesHtml = `<div style="text-align:right;font-size:10px;line-height:1.25;color:var(--mut);white-space:nowrap;">${cr ? `<div>Созд.: ${cr}</div>` : ""}${up ? `<div>Изм.: ${up}</div>` : ""}</div>`;
-      const b = getNoteBadge(n, inToday);
-      const itemCls = "nb-item" + b.item + (n.id === nbEditId ? " active" : "");
-      return `<div class="${itemCls}" onclick="openNote('${n.id}')"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;"><div class="nb-name" style="margin-bottom:0;">${(n.fio || "Без имени").replace(/</g, "&lt;")}</div>${datesHtml}</div><div class="nb-meta"><span>${fmtNbDate(n.date)}</span><span class="nb-badge${b.cls}">${b.txt}</span></div><div class="nb-meta" style="margin-top:4px;"><span>${n.result || ""}</span>${ph ? `<span>${ph}</span>` : ""}</div></div>`;
-    }
-    function renderNotes() {
-      const list = document.getElementById("nbList");
-      const todayBox = document.getElementById("nbTodayList");
-      const q = (document.getElementById("nbSearch")?.value || "").trim().toLowerCase();
-      const qDigits = q.replace(/\D/g, "");
-      const all = getNotes().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
-      const notes = !q ? all : all.filter(n => {
-        const fioMatch = (n.fio || "").toLowerCase().includes(q);
-        const phDigits = (n.phone || "").replace(/\D/g, "");
-        const phoneMatch = qDigits.length > 0 && phDigits.includes(qDigits);
-        return fioMatch || phoneMatch;
-      });
-      list.innerHTML = notes.length
-        ? notes.map(n => buildNoteCard(n, false)).join("")
-        : `<div style="font-size:13px;color:var(--mut);padding:8px 2px;">${all.length ? "Совпадений не найдено" : "Пока нет записей"}</div>`;
-      if (todayBox) {
-        const tk = todayKey();
-        const dueNotes = all.filter(n => {
-          const dk = (n.date || "").slice(0, 10);
-          const closed = n.result === "Отказ" || n.result === "Покупка" || n.result === "Сделка";
-          return !closed && Boolean(dk && dk <= tk);
-        });
-        todayBox.innerHTML = dueNotes.length
-          ? dueNotes.map(n => buildNoteCard(n, true)).join("")
-          : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
+    async function syncNow() {
+      const d = document.getElementById("syncDiag");
+      const say = m => { if (d) d.innerText = m; };
+      if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) {
+        say("Ошибка SYNC_URL: вставьте рабочую ссылку /exec в БЛОК 6 из 18");
+        return;
       }
-    }
-    /* === БЛОК 10 из 18 === */
-    function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
-    function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
-    async function pullNotes() {
-      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
+      const local = getNotes();
+      say("Локально карточек: " + local.length + ". Проверяю таблицу...");
       try {
-        const res = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.items)) {
-          const local = getNotes();
-          if (data.items.length === 0 && local.length > 0) {
-            local.forEach(it => pushNote("save", it.id, it));
-            return;
-          }
-          setNotes(data.items);
+        const r = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
+        const j = await r.json();
+        if (!j || !j.ok) {
+          say("Ответ таблицы: " + JSON.stringify(j));
+          return;
+        }
+        if (local.length === 0) {
+          setNotes(j.items || []);
           renderNotes();
-          if (nbEditId) {
-            const cur = data.items.find(x => x.id === nbEditId);
-            if (cur) renderHistory(cur);
-          }
+          say("Загружено из таблицы: " + (j.items || []).length);
+          return;
         }
-      } catch (e) {}
-    }
-    async function pushNote(action, id, item) {
-      if (!SYNC_URL || !SYNC_URL.includes("https://google.com")) return;
-      try {
-        const res = await fetch(SYNC_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ key: SYNC_KEY, action, id, item })
-        });
-        const data = await res.json();
-        const t = document.getElementById("toastNb");
-        if (t && data && data.ok) {
-          t.innerText = "Сохранено в Google Таблицу!";
-          t.style.opacity = "1";
-          setTimeout(() => t.style.opacity = "0", 2200);
+        for (const it of local) {
+          await fetch(SYNC_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ key: SYNC_KEY, action: "save", id: String(it.id), item: it })
+          });
         }
-      } catch (e) {
-        const t = document.getElementById("toastNb");
-        if (t) {
-          t.innerText = "Ошибка отправки в таблицу";
-          t.style.opacity = "1";
-        }
+        setTimeout(async () => {
+          const r2 = await fetch(`${SYNC_URL}?key=${encodeURIComponent(SYNC_KEY)}&t=${Date.now()}`, { redirect: "follow" });
+          const j2 = await r2.json();
+          say("Отправлено: " + local.length + " · Сейчас в таблице строк: " + ((j2 && j2.items) ? j2.items.length : "?"));
+        }, 1800);
+      } catch (err) {
+        say("Сбой запроса: " + err.message);
       }
     }
     function todayKey() {
@@ -1134,7 +1123,21 @@
       { k: "drv", l: "Привод", u: "", dir: "txt" },
       { k: "pros", l: "Преимущества", u: "", dir: "txt" }
     ];
-    let PRICE_CATALOG = [];
+    const PRICE_FILES = [
+      { title: "ESTEO EXLANTIX ET8", file: "GTLEoH__prajs-list-exlantix-et8-web.pdf" },
+      { title: "Tenet Plus L4", file: "3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" },
+      { title: "Geely Atlas (01.12.26)", file: "Atlas_pricelist 011226.pdf" },
+      { title: "Geely Cityray (01.12.26)", file: "Cityray_pricelist 011226.pdf" },
+      { title: "Geely Coolray (01.12.26)", file: "Coolray Pricelist 011226.pdf" },
+      { title: "Geely EX2 (17.12.26)", file: "Geely EX2 pricelist 17-12-2026.pdf" },
+      { title: "Geely EX5 (01.12.26)", file: "Geely EX5 pricelist 011226.pdf" },
+      { title: "Geely EX5 Hybrid (17.12.26)", file: "Geely EX5 Hybrid 17122026.pdf" },
+      { title: "HAVAL F7 (MY26/PY26)", file: "HAVAL F7_price list_MY26PY26_1512.pdf" },
+      { title: "HAVAL H7 (MY26/PY26)", file: "HAVAL H7_Price list_MY26PY26_Kosmo_1811.pdf" },
+      { title: "HAVAL H5 (PY26)", file: "2026-06-23_HAVAL H5_Price list PY26.pdf" },
+      { title: "HAVAL Dargo (MY26/PY26)", file: "HAVAL_DARGO_MY26PY26 2007.pdf" },
+      { title: "GWM POER (PY26)", file: "2026-06-19_POER_Price-list PY26.pdf" }
+    ];
     function initCompare() {
       const o = document.getElementById("cmpOur"), r = document.getElementById("cmpRival");
       if (!o || !r) return;
@@ -1145,21 +1148,20 @@
     function initPrices() {
       const sel = document.getElementById("priceSel");
       if (!sel) return;
-      const seen = new Set();
-      PRICE_CATALOG = [];
-      CMP_OUR.concat(CMP_RIVALS).forEach(c => {
-        if (!seen.has(c.name)) { seen.add(c.name); PRICE_CATALOG.push(c); }
-      });
-      sel.innerHTML = PRICE_CATALOG.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+      sel.innerHTML = PRICE_FILES.map((p, i) => `<option value="${i}">${escHtml(p.title)}</option>`).join("");
       renderPriceSheet();
     }
     function renderPriceSheet() {
       const box = document.getElementById("priceContent");
       const sel = document.getElementById("priceSel");
-      if (!box || !sel || !PRICE_CATALOG.length) return;
-      const c = PRICE_CATALOG[+sel.value] || PRICE_CATALOG[0];
-      const rowsHtml = CMP_ROWS.map(row => `<tr><td>${row.l}</td><td>${fmtCmpVal(c[row.k], row)}</td></tr>`).join("");
-      box.innerHTML = `<div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th style="width:36%;">Параметр</th><th>${escHtml(c.name)}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+      if (!box || !sel || !PRICE_FILES.length) return;
+      const p = PRICE_FILES[+sel.value] || PRICE_FILES[0];
+      const href = p.file.split("/").map(encodeURIComponent).join("/");
+      const isImg = /\.(png|jpe?g|webp)$/i.test(p.file);
+      const viewer = isImg
+        ? `<img src="${href}" alt="${escHtml(p.title)}" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--brd);">`
+        : `<iframe src="${href}" style="width:100%;height:78vh;border:1px solid var(--brd);border-radius:12px;background:#fff;"></iframe>`;
+      box.innerHTML = `<div style="margin:6px 0 12px;"><a href="${href}" target="_blank" rel="noopener" style="color:var(--acc);font-size:13px;font-weight:600;">Открыть оригинал в новой вкладке ↗</a></div>${viewer}`;
     }
     function fmtCmpVal(v, row) {
       if (row.dir === "txt") return String(v || "—");
