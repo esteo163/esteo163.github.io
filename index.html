@@ -1,4 +1,4 @@
-<!-- === БЛОК 1 из 18 === -->
+<!-- === БЛОК 1 из 24 === -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -39,25 +39,43 @@
     .tab-btn { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-    /* === БЛОК 2 из 18 === */
+    /* === БЛОК 2 из 24 === */
     .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
-    .chk { display: flex; justify-content: space-between; align-items: center; background: var(--inp); padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; }
+    .brand-sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .br-btn { background: var(--inp); border: 1px solid var(--brd); color: var(--mut); padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .br-btn.active { background: var(--acc); border-color: var(--acc); color: #0f1115; }
+    body[data-theme="light"] .br-btn.active { color: #ffffff; }
+    .chk { display: flex; justify-content: space-between; align-items: center; background: var(--inp); padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; gap: 8px; }
     .chk-l { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .chk input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; }
-    .chk-v { color: var(--ok); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--acc); margin: 0; flex-shrink: 0; }
+    .chk-v { color: var(--ok); font-weight: 600; font-size: 14px; white-space: nowrap; text-align: right; }
+    .chk-sub { display: block; font-size: 11px; font-weight: 400; color: var(--mut); }
     .r-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 6px; }
     .inline-inp { width: 95px !important; padding: 6px 9px !important; margin-bottom: 0 !important; text-align: right; font-weight: 600; color: var(--acc) !important; }
     input[type="range"] { width: 100%; accent-color: var(--acc); margin-bottom: 16px; cursor: pointer; }
     .prog-info { background: var(--inp); border-left: 3px solid var(--acc); padding: 10px 12px; border-radius: 8px; font-size: 12px; color: var(--mut); margin-bottom: 16px; line-height: 1.45; }
-    .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--mut); }
+    .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--mut); gap: 8px; }
     .row.g { color: var(--ok); font-weight: 500; }
     .tot { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; }
     .price { font-size: 28px; font-weight: 700; margin: 4px 0 14px; }
-    .cbox { background: rgba(200,164,110,0.1); border: 1px solid rgba(200,164,110,0.3); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .cbox { background: rgba(200,164,110,0.1); border: 1px solid rgba(200,164,110,0.3); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .cmodel { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .cpay { font-size: 21px; font-weight: 700; color: var(--acc); margin-top: 4px; }
+    .margin-box { background: var(--inp); border: 1px solid var(--brd); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+    .margin-hdr { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--acc); margin-bottom: 8px; }
+    .margin-net { font-size: 17px; font-weight: 700; color: var(--ok); }
+    .margin-net.neg { color: var(--err); }
+    .banks-box { margin-bottom: 16px; }
+    .banks-hdr { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--acc); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .bank-card { background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; cursor: pointer; transition: 0.2s; }
+    .bank-card:hover, .bank-card.active { border-color: var(--acc); }
+    .bank-card.best { border-left: 3px solid var(--ok); }
+    .bank-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--txt); }
+    .bank-rate { color: var(--ok); font-weight: 700; }
+    .bank-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--mut); margin-top: 4px; }
+    .bank-note { font-size: 11px; color: var(--acc); margin-top: 4px; line-height: 1.35; }
     .toast { text-align: center; font-size: 13px; color: var(--ok); margin-top: 8px; opacity: 0; transition: 0.3s; }
     .cl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
     @media (max-width: 980px) { .cl-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -82,7 +100,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
-    /* === БЛОК 3 из 18 === */
+    /* === БЛОК 3 из 24 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
@@ -143,7 +161,7 @@
     body[data-theme="light"] .btn-sec { color: var(--mut); }
   </style>
 </head>
-<!-- === БЛОК 4 из 18 === -->
+<!-- === БЛОК 4 из 24 === -->
 <body>
   <div id="starsLayer"></div>
   <div id="auth">
@@ -178,12 +196,20 @@
     <div id="viewCalc">
       <div class="grid">
         <div class="card">
-          <div class="ptitle">1. Автомобиль и программы выгоды</div>
+          <div class="ptitle">1. Бренд, модель и программы выгоды</div>
+          <div class="brand-sw">
+            <button type="button" class="br-btn active" data-br="ESTEO" onclick="setCalcBrand('ESTEO')">ESTEO</button>
+            <button type="button" class="br-btn" data-br="Jetour" onclick="setCalcBrand('Jetour')">Jetour</button>
+            <button type="button" class="br-btn" data-br="Votour" onclick="setCalcBrand('Votour')">Votour</button>
+          </div>
           <label>Модель и комплектация</label>
           <select id="car" onchange="onCarChange()"></select>
-          <label class="chk" id="row-ti"><span class="chk-l"><input type="checkbox" id="d_ti" onchange="calc()"> Выгода по Трейд-ин</span><span class="chk-v" id="v_ti">-0 ₽</span></label>
-          <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="calc()"> Программа «Прямая скидка»</span><span class="chk-v" id="v_dir">-0 ₽</span></label>
-          <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="calc()"> Субсидия от производителя</span><span class="chk-v" id="v_sub">-0 ₽</span></label>
+          <label class="chk" id="row-ti"><span class="chk-l"><input type="checkbox" id="d_ti" onchange="onOfferPick('ti')"> <span>Выгода по Трейд-ин<span class="chk-sub" id="s_ti"></span></span></span><span class="chk-v" id="v_ti">-0 ₽</span></label>
+          <label class="chk" id="row-lti"><span class="chk-l"><input type="checkbox" id="d_lti" onchange="onOfferPick('lti')"> <span>Лояльный Трейд-ин<span class="chk-sub" id="s_lti"></span></span></span><span class="chk-v" id="v_lti">-0 ₽</span></label>
+          <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="onOfferPick('dir')"> <span>Прямая скидка<span class="chk-sub" id="s_dir"></span></span></span><span class="chk-v" id="v_dir">-0 ₽</span></label>
+          <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="onOfferPick('sub')"> <span>Субсидия от производителя<span class="chk-sub" id="s_sub"></span></span></span><span class="chk-v" id="v_sub">-0 ₽</span></label>
+          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит<span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
+          <label class="chk" id="row-kasko"><span class="chk-l"><input type="checkbox" id="d_kasko" onchange="onOfferPick('kasko')"> <span>Компенсация КАСКО / особые категории<span class="chk-sub" id="s_kasko"></span></span></span><span class="chk-v" id="v_kasko">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
           <label>Дополнительное оборудование / услуги (₽)</label>
@@ -197,8 +223,8 @@
           <input type="range" id="pv" min="0" max="85" value="30" oninput="syncPvFromPct()">
           <div class="r-hdr"><span>Срок кредита (<span id="termMaxTxt">до 120 мес.</span>)</span><span id="termLbl" style="color:var(--acc); font-weight:600;">36 мес.</span></div>
           <input type="range" id="term" min="12" max="120" step="12" value="36" oninput="calc()">
-          <div class="r-hdr"><span>Процентная ставка (от 0,01%)</span><input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="30" step="0.1" oninput="syncRateFromInp()"></div>
-          <input type="range" id="rate" min="0.01" max="25" step="0.1" value="0.01" oninput="syncRateFromRng()">
+          <div class="r-hdr"><span>Процентная ставка (от 0,01%)</span><input type="number" id="rateInput" class="inline-inp" value="0.01" min="0.01" max="35" step="0.01" oninput="syncRateFromInp()"></div>
+          <input type="range" id="rate" min="0.01" max="30" step="0.1" value="0.01" oninput="syncRateFromRng()">
         </div>
         <div class="card">
           <div class="ptitle">Итоговый расчёт для клиента</div>
@@ -206,8 +232,15 @@
           <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
           <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">-0 ₽</span></div>
           <div class="tot"><div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div><div class="price" id="rTotal">0 ₽</div></div>
+          <div class="margin-box" id="marginBox" style="display:none;">
+            <div class="margin-hdr">Экономика сделки для ДЦ (внутр.)</div>
+            <div class="row"><span>Закупка ДЦ / базовая маржа:</span><span id="mBase">0 ₽</span></div>
+            <div class="row g"><span>Компенсация дистрибьютора:</span><span id="mComp">+0 ₽</span></div>
+            <div class="row"><span>Участие ДЦ в скидках (вкл. доп.):</span><span id="mShare">-0 ₽</span></div>
+            <div class="row" style="margin-bottom:0;align-items:center;"><span>Остаточная маржа ДЦ:</span><span class="margin-net" id="mNet">0 ₽</span></div>
+          </div>
           <div class="cbox">
-            <div class="cmodel" id="rModel">ESTEO MX · Премиум / Premium</div>
+            <div class="cmodel" id="rModel">ESTEO MX · Премиум (2.0T 8AT)</div>
             <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
             <div class="row"><span>Кредитные продукты (КАСКО/СЖ/ГАП):</span><span id="rCredProd">0 ₽</span></div>
             <div class="row"><span>Сумма кредита:</span><span id="rLoan">0 ₽</span></div>
@@ -215,12 +248,16 @@
             <div style="font-size:13px;color:var(--mut);margin-top:8px">Ежемесячный платёж:</div>
             <div class="cpay" id="rPay">0 ₽ / мес.</div>
           </div>
+          <div class="banks-box" id="banksBox" style="display:none;">
+            <div class="banks-hdr"><span>Директы банков (от самой низкой ставки)</span><span style="font-size:11px;color:var(--mut);font-weight:400;">клик — выбрать</span></div>
+            <div id="banksList"></div>
+          </div>
           <button class="btn" onclick="copyRes()">Скопировать расчёт для клиента</button>
           <div class="toast" id="toast">Скопировано в буфер обмена!</div>
         </div>
       </div>
     </div>
-<!-- === БЛОК 5 из 18 === -->
+<!-- === БЛОК 5 из 24 === -->
     <div id="viewCheck" style="display:none;">
       <div class="cl-grid" id="clCarsContainer"></div>
       <div class="salon-box">
@@ -311,7 +348,7 @@
         </div>
       </div>
     </div>
-<!-- === БЛОК 6 из 18 === -->
+<!-- === БЛОК 6 из 24 === -->
     <div id="viewCmp" style="display:none;">
       <div class="card">
         <div class="ptitle">Сравнение автомобиля с конкурентом</div>
@@ -353,33 +390,503 @@
   </div>
 
   <script>
-    /* === БЛОК 6 из 18 (скрипт) === */
+    /* === БЛОК 6 из 24 (скрипт) === */
     const USER = "admin", PASS = "esteo163", MANAGER = "Ковалев Сергей Игоревич", NL = String.fromCharCode(10);
     const SYNC_URL = "https://script.google.com/macros/s/AKfycbwtd0ifRfKRjNl21XQCAMicok0p4z2_up_wwaczx34dj6mcbgbAMbKFWRPkTUESbDFi/exec";
     const SYNC_KEY = "esteo163_sync";
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
-    const CARS = [
-      { name: "ESTEO MX · Премиум / Premium (2.0T 8AT)", price: 3990000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
-      { name: "ESTEO MX · Флагман / Flagship (2.0T 8AT)", price: 4290000, ti: 150000, dir: 250000, sub: 0, minPv: 0, maxTerm: 120, psk: "от 0,010% до 15,310% годовых" },
-      { name: "ESTEO EXLANTIX ET8 · Топ / Top", price: 7690000, ti: 200000, dir: 200000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, ti: 500000, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-      { name: "ESTEO EXLANTIX ES · Спорт / Sport", price: 6850000, ti: 0, dir: 0, sub: 0, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-      { name: "ESTEO EXLANTIX ET (2026) · ТОП / TOP", price: 6990000, ti: 200000, dir: 450000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-      { name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition", price: 7190000, ti: 200000, dir: 250000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" },
-      { name: "ESTEO V27 · Премиум / Premium", price: 5920000, ti: 230000, dir: 350000, sub: 500000, minPv: 40, maxTerm: 60, psk: "от 0,010% до 14,610% годовых" }
-    ];
     const CL_MODELS = ["ESTEO MX", "ESTEO EXLANTIX ET8", "ESTEO EXLANTIX ES", "ESTEO EXLANTIX ET", "ESTEO V27"];
     const CL_CHECKS = ["Омывающая", "Коврики и пороги", "Нет ошибок", "Нет пыли", "Багажник"];
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
-    let pvMode = "pct", nbEditId = null, dtYear = 2026, dtMonth = 11;
-    /* === БЛОК 7 из 18 === */
+    let calcBrand = "ESTEO", pvMode = "pct", selectedBank = "", nbEditId = null, dtYear = 2026, dtMonth = 11;
+    /* === БЛОК 7 из 24 === */
+    const CARS = [
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, lti: 150000, ltiComp: 150000, dir: 250000, dirComp: 250000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, lti: 100000, ltiComp: 100000, dir: 250000, dirComp: 250000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, lti: 500000, ltiComp: 400000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, lti: 500000, ltiComp: 400000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+
+      /* === БЛОК 8 из 24 === */
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 200000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров (Т-Банк, ВТБ, Совком, Альфа, Сбер, ОТП)" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2026)", price: 3999900, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2026)", price: 4199900, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 · Лимитированная серия 2.0T 8AT (2026)", price: 4399900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 250000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2025)", price: 3770000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2025)", price: 3950000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T2 · Люкс 2.0T 7DCT AWD (2026)", price: 4159000, dealerPrice: 0, ti: 80000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T2 · Престиж 2.0T 7DCT AWD (2026)", price: 4449000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T2 · Престиж плюс 2.0T 8AT AWD (2026)", price: 4449000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour T2 · Премиум 2.0T 8AT AWD (2026)", price: 4649000, dealerPrice: 0, ti: 290000, tiComp: 0, lti: 0, ltiComp: 0, dir: 320000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour X90+ · Премиум 7 мест 2.0T 8AT AWD (2026)", price: 4199000, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour X70+ · Комфорт 1.6T 7DCT 2WD (2026)", price: 3099000, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour X70+ · Престиж 1.6T 7DCT 2WD (2026)", price: 3399000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour Dashing · Комфорт 1.5T 6DCT 2WD (2026)", price: 2709900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour Dashing · Люкс 1.5T 6DCT 2WD (2026)", price: 2939900, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 250000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+      { brand: "Jetour", rateKey: "", name: "Jetour Dashing · Престиж 1.5T 6DCT 2WD (2026)", price: 2949900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартная ставка банков-партнёров" },
+
+      /* === БЛОК 9 из 24 === */
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Классик 1.5T 6DCT 2WD (2026)", price: 2209900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 60000, credComp: 35000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Комфорт 1.5T 6DCT 2WD (2026)", price: 2649900, dealerPrice: 0, ti: 240000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, kasko: 50000, kaskoComp: 50000, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Престиж 1.5T 6DCT 2WD (2026)", price: 2869900, dealerPrice: 0, ti: 190000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 80000, kasko: 50000, kaskoComp: 50000, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.5T 6DCT 2WD (2026)", price: 2999000, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 100000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.6T 8AT AWD (2026)", price: 3299900, dealerPrice: 0, ti: 250000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" }
+    ];
+
+    /* === БЛОК 10 из 24 === */
+    const BANK_PROGRAMS = {
+      ESTEO_MX: [
+        { bank: "Сбербанк · Директ Плюс Лайт ВЛ", note: "Без доп. оборудования в кредит (КАСКО не входит)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,0.70,1.00,4.00,4.40,4.50]],
+          [70, [0.01,0.01,0.01,2.00,3.20,4.40,5.20,7.10,7.50,8.20]],
+          [60, [0.01,0.01,2.10,4.30,5.40,6.70,7.30,9.10,9.90,10.40]],
+          [50, [0.01,0.40,4.30,6.70,8.20,8.50,9.90,10.50,11.10,11.80]],
+          [40, [0.01,2.90,6.10,8.20,9.50,10.40,11.00,11.80,12.10,12.70]],
+          [30, [0.01,4.50,7.70,9.40,10.90,11.30,11.70,12.50,12.80,13.20]],
+          [20, [0.01,5.40,8.80,10.30,11.70,12.10,12.50,13.00,13.30,13.70]],
+          [10, [0.80,5.80,8.90,11.00,12.30,12.60,13.30,13.50,13.60,14.10]],
+          [0,  [2.20,6.90,10.20,12.30,13.10,13.60,14.10,14.40,14.70,15.20]]
+        ]},
+        { bank: "Сбербанк · ESTEO Кредит", note: "Допы дилера в кредит до 10% (КАСКО не входит)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,1.50,1.80,4.80,5.20,5.30]],
+          [70, [0.01,0.01,0.01,2.80,4.00,5.20,6.00,7.90,8.30,9.00]],
+          [60, [0.01,0.01,2.90,5.10,6.20,7.30,7.80,9.60,10.30,10.70]],
+          [50, [0.01,1.20,4.90,7.20,8.60,8.80,10.20,10.70,11.30,12.00]],
+          [40, [0.01,3.50,6.50,8.50,9.70,10.60,11.10,11.90,12.20,12.80]],
+          [30, [0.01,4.90,7.90,9.60,11.00,11.40,11.80,12.60,12.90,13.30]],
+          [20, [0.01,5.70,8.90,10.40,11.80,12.20,12.60,13.10,13.40,13.80]],
+          [10, [1.20,6.00,9.00,11.10,12.40,12.70,13.40,13.60,13.70,14.20]],
+          [0,  [2.50,7.00,10.30,12.40,13.20,13.70,14.20,14.50,14.80,15.30]]
+        ]},
+        { bank: "Совкомбанк · ESTEO Кредит", note: "Халва 10×20 000 ₽/мес. (без неё +6 п.п.), КАСКО обяз.", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,0.01,1.00]],
+          [70, [0.01,0.01,0.01,2.70,4.00,5.90,5.00]],
+          [60, [0.01,0.01,3.70,5.30,6.50,7.70,8.00]],
+          [50, [0.01,3.00,6.70,7.80,9.00,9.20,10.20]],
+          [40, [0.01,5.00,8.70,9.50,10.10,10.80,11.10]],
+          [30, [0.70,7.50,9.70,10.80,11.30,11.80,12.00]],
+          [20, [4.30,9.20,10.90,12.30,12.20,12.80,13.00]],
+          [10, [5.70,10.20,11.90,12.80,13.00,13.20,null]]
+        ]},
+        { bank: "Т-Банк · ESTEO Кредит Промо", note: "КАСКО обяз. (без пролонгации +3 п.п.), допы до 10% вкл. КАСКО", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,2.10,3.30,3.60,3.80]],
+          [70, [0.01,0.01,0.01,1.20,3.60,5.80,6.20,6.00]],
+          [60, [0.01,0.01,2.70,5.10,6.00,7.30,8.40,9.10]],
+          [50, [0.01,2.40,5.40,7.90,9.30,10.10,10.80,11.10]],
+          [40, [0.01,5.40,8.30,10.40,11.50,12.40,12.80,13.20]],
+          [30, [1.00,7.50,10.20,11.90,12.90,13.40,13.90,14.20]],
+          [20, [3.10,9.20,11.40,13.00,13.90,14.60,14.90,15.20]],
+          [10, [5.40,10.90,13.10,14.40,15.10,15.70,16.00,16.30]],
+          [0,  [7.80,12.40,14.10,15.60,16.30,16.70,17.00,17.20]]
+        ]},
+        { bank: "Альфа-Банк · ESTEO Кредит", note: "ПВ от 10%, КАСКО обяз., допы до 10% (не вкл. КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,1.40,3.70,5.40,7.40]],
+          [70, [0.01,0.01,1.70,4.20,5.90,7.60,8.70,10.30]],
+          [60, [0.01,0.60,5.30,7.20,8.50,9.90,10.80,12.00]],
+          [50, [0.01,4.00,7.70,9.30,10.40,11.50,12.20,13.30]],
+          [40, [0.50,6.40,9.40,10.70,11.60,12.50,13.20,14.10]],
+          [30, [3.50,8.30,10.90,11.90,12.80,13.50,14.20,14.90]],
+          [20, [6.00,10.00,12.10,13.10,13.70,14.50,14.90,15.60]],
+          [10, [7.80,11.20,13.00,13.80,14.40,15.00,15.50,16.00]]
+        ]},
+        { bank: "МБ РУС Банк · ESTEO Кредит", note: "ПВ от 10%, КАСКО обяз., допы до 10% (не вкл. КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.70]],
+          [70, [0.01,0.01,0.01,0.01,1.80,3.50,4.70,6.00]],
+          [60, [0.01,0.01,1.10,3.10,4.80,6.10,7.00,8.00]],
+          [50, [0.01,0.20,4.50,7.40,8.60,9.80,10.30,10.40]],
+          [40, [0.01,3.50,7.10,9.10,10.20,10.80,11.30,11.50]],
+          [30, [0.01,6.50,9.30,11.00,11.80,12.40,12.80,12.90]],
+          [20, [2.60,8.70,11.10,12.40,12.90,13.40,13.70,13.90]],
+          [10, [4.80,10.30,12.10,13.40,13.80,14.20,14.40,14.50]]
+        ]},
+        { bank: "ВТБ · ESTEO Кредит", note: "ПВ от 10%, срок до 84 мес., допы до 10% (15% с КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.50,2.70,4.30]],
+          [70, [0.01,0.01,0.01,3.70,6.00,7.40,8.50]],
+          [60, [0.01,0.01,4.40,7.10,8.80,9.90,10.70]],
+          [50, [0.01,2.70,7.10,9.20,10.50,11.30,12.00]],
+          [40, [0.01,5.30,8.80,10.60,11.70,12.50,13.00]],
+          [30, [0.01,7.20,10.10,11.80,12.80,13.50,14.00]],
+          [20, [1.20,8.60,11.30,12.80,13.80,14.30,14.80]],
+          [10, [3.20,9.60,12.00,13.50,14.50,15.00,15.30]]
+        ]},
+        { bank: "ОТП Банк · ESTEO Директ MX", note: "КАСКО обяз., допы до 10% (не вкл. КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,0.01,3.50,3.70]],
+          [70, [0.01,0.01,0.01,4.10,4.00,4.40,5.40,5.20]],
+          [60, [0.01,0.01,3.50,4.30,6.10,6.50,7.60,8.30]],
+          [50, [0.01,0.50,4.60,7.10,8.50,9.30,10.00,10.30]],
+          [40, [0.01,4.20,7.50,9.60,10.70,10.90,11.00,11.40]],
+          [30, [0.01,6.40,9.30,11.00,11.80,12.60,13.10,13.40]],
+          [20, [0.01,7.80,10.50,12.00,12.90,13.50,14.00,14.40]],
+          [10, [1.50,8.80,11.20,12.70,13.60,14.20,14.50,15.20]],
+          [0,  [6.00,11.60,13.30,14.80,15.50,15.90,16.20,16.40]]
+        ]}
+      ],
+      ESTEO_PREM: [
+        { bank: "Сбербанк · ESTEO Кредит", note: "ПВ от 20%, срок до 60 мес., допы не более 5%", terms:, rows: [
+          [80, [0.01,0.01,4.60,6.80,8.60]],
+          [70, [0.01,4.90,8.50,10.40,11.60]],
+          [60, [1.50,8.30,10.90,12.30,13.30]],
+          [50, [5.00,10.30,12.40,13.50,14.30]],
+          [40, [7.50,11.70,13.40,14.30,15.00]],
+          [30, [9.30,12.80,14.10,14.90,15.50]],
+          [20, [10.70,13.60,14.70,15.40,15.90]]
+        ]},
+        { bank: "Совкомбанк · ESTEO Кредит (премиум)", note: "ПВ от 20%, Халва 10×20 000 ₽/мес., допы не более 5%", terms:, rows: [
+          [80, [0.01,1.10,4.50,7.00,8.20]],
+          [70, [0.01,5.30,8.30,9.60,10.80]],
+          [60, [4.00,8.90,10.60,12.30,12.70]],
+          [50, [7.90,11.30,13.00,13.90,14.20]],
+          [40, [11.00,13.20,14.10,14.70,14.90]],
+          [30, [12.30,14.30,14.80,15.40,15.60]],
+          [20, [13.70,15.10,15.50,16.10,16.70]]
+        ]},
+        { bank: "МБ РУС Банк · ESTEO Кредит", note: "ПВ от 40%, срок до 60 мес., допы не более 5%", terms:, rows: [
+          [80, [0.01,0.01,0.01,1.00,3.30]],
+          [70, [0.01,1.30,5.90,8.60,9.80]],
+          [60, [2.60,7.90,10.20,12.40,13.10]],
+          [50, [6.80,11.20,13.20,14.60,15.10]],
+          [40, [9.40,13.20,14.90,15.80,16.30]]
+        ]},
+        { bank: "ВТБ · ESTEO Кредит", note: "ПВ от 20%, срок до 60 мес., допы не более 5%", terms:, rows: [
+          [80, [0.01,0.01,4.80,7.50,9.20]],
+          [70, [0.01,5.80,9.30,11.00,12.10]],
+          [60, [2.00,9.00,11.60,12.80,13.50]],
+          [50, [5.50,11.00,13.00,14.00,15.00]],
+          [40, [8.00,12.50,14.00,15.00,15.70]],
+          [30, [9.50,13.50,14.30,15.30,16.00]],
+          [20, [11.00,13.80,14.70,15.70,16.30]]
+        ]},
+        { bank: "ОТП Банк · ESTEO Директ", note: "ПВ от 20%, срок до 60 мес., допы не более 5%", terms:, rows: [
+          [80, [0.01,5.80,8.30,9.70,10.20]],
+          [70, [2.00,8.70,10.60,11.60,11.40]],
+          [60, [5.10,10.50,12.00,12.80,12.60]],
+          [50, [7.30,11.90,13.00,13.70,13.30]],
+          [40, [8.90,12.80,13.80,14.30,14.30]],
+          [30, [10.10,13.60,14.40,14.80,15.00]],
+          [20, [11.00,14.10,14.80,15.20,15.30]]
+        ]}
+      ],
+      /* === БЛОК 11 из 24 === */
+      VOTOUR_V5: [
+        { bank: "Сбербанк · Директ V5", note: "ПО FAST, допы до 10% (не вкл. КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,1.80,3.60,5.00,5.20,5.60]],
+          [70, [0.01,0.01,0.01,2.70,5.40,6.20,7.50,8.50,9.20,9.80]],
+          [60, [0.01,0.01,3.20,5.80,7.90,9.30,10.30,11.10,11.70,12.10]],
+          [50, [0.01,1.20,5.70,8.40,10.10,11.20,12.10,12.70,13.20,13.50]],
+          [40, [0.01,4.10,7.80,10.10,11.50,12.50,13.20,13.80,14.20,15.10]],
+          [30, [0.01,5.70,9.30,11.30,12.60,13.50,14.10,14.60,14.90,15.20]],
+          [20, [0.01,7.40,10.50,12.30,13.40,14.20,14.70,15.10,15.50,15.70]],
+          [10, [1.40,8.60,11.40,13.00,14.00,14.70,15.20,15.60,15.90,16.10]],
+          [0,  [3.20,9.60,12.20,13.60,14.50,15.20,15.60,16.00,16.30,16.50]]
+        ]},
+        { bank: "Альфа-Банк · Direct V5", note: "ПВ от 10%, срок до 96 мес., ПО FAST", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.10,2.40,4.20,6.60]],
+          [70, [0.01,0.01,0.10,2.80,4.80,6.60,7.90,9.70]],
+          [60, [0.01,0.01,3.70,6.10,7.60,9.10,10.20,11.60]],
+          [50, [0.01,1.60,6.30,8.30,9.60,10.80,11.70,12.90]],
+          [40, [0.01,4.10,8.10,9.80,11.00,12.00,12.80,13.80]],
+          [30, [0.10,6.20,9.60,11.20,12.20,13.10,13.80,14.70]],
+          [20, [2.10,7.90,10.90,12.30,13.20,14.00,14.60,15.40]],
+          [10, [4.00,9.10,11.90,13.10,13.90,14.70,15.20,15.90]]
+        ]},
+        { bank: "Совкомбанк · Votour Кредит Комфорт", note: "Срок до 84 мес. (от 73 мес. ПВ ≥ 20%), Халва 10×20 000 ₽", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,1.20,2.60,3.20]],
+          [70, [0.01,0.01,0.01,2.40,4.20,5.70,6.70]],
+          [60, [0.01,0.01,2.60,4.90,6.90,8.50,8.70]],
+          [50, [0.01,2.20,5.80,8.40,9.20,10.90,11.10]],
+          [40, [0.01,4.50,7.80,9.30,10.30,11.70,12.00]],
+          [30, [0.01,5.50,9.20,10.00,11.40,12.70,12.90]],
+          [20, [2.80,7.50,10.20,12.50,13.30,13.90,13.90]],
+          [10, [4.50,8.70,11.20,13.10,14.00,14.40,null]],
+          [0,  [4.80,10.20,11.90,13.70,14.50,14.80,null]]
+        ]},
+        { bank: "Т-Банк · V5 Особый", note: "Срок до 96 мес., при ПДН ≥ 50% надбавка +6%", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,1.50,2.40,3.10]],
+          [70, [0.01,0.01,0.01,0.30,2.20,4.00,5.10,5.10]],
+          [60, [0.01,0.01,0.90,4.50,5.50,6.90,7.90,8.60]],
+          [50, [0.01,0.30,4.60,6.90,8.50,9.70,10.50,11.10]],
+          [40, [0.01,3.00,6.40,8.90,10.20,11.20,11.90,12.40]],
+          [30, [0.01,5.10,8.30,10.30,11.50,12.40,13.00,13.50]],
+          [20, [0.01,7.10,9.90,11.80,12.90,13.60,14.20,14.60]],
+          [10, [2.20,8.70,11.30,13.00,13.90,14.60,15.20,15.60]],
+          [0,  [4.10,9.70,12.00,13.50,14.40,15.00,15.50,15.80]]
+        ]},
+        { bank: "ВТБ · Votour Кредит (Экстра)", note: "Срок до 84 мес., допы до 10% (без АВЛ М)", terms:, rows: [
+          [70, [0.01,0.01,0.01,3.20,5.50,6.90,8.00]],
+          [60, [0.01,0.01,4.00,6.80,8.50,9.50,10.40]],
+          [50, [0.01,2.50,6.80,9.00,10.40,11.20,11.80]],
+          [40, [0.01,5.00,8.50,10.50,11.50,12.30,12.70]],
+          [30, [0.01,7.00,10.00,11.50,12.50,12.90,13.40]],
+          [20, [1.00,8.40,11.00,12.30,13.00,13.50,13.70]],
+          [10, [2.80,9.50,11.80,12.80,13.50,13.70,14.30]],
+          [0,  [4.50,10.40,12.40,13.30,13.70,14.00,14.30]]
+        ]},
+        { bank: "ОТП Банк · Директ V5", note: "Срок до 96 мес., сумма кредита до 7 млн ₽", terms:, rows: [
+          [70, [0.01,0.01,0.01,0.01,0.01,1.10,3.00,4.50]],
+          [60, [0.01,0.01,0.01,0.50,3.30,5.00,6.50,7.60]],
+          [50, [0.01,0.01,0.50,4.10,6.40,7.70,8.90,9.80]],
+          [40, [0.01,0.01,3.40,6.50,8.50,9.60,10.60,11.40]],
+          [30, [0.01,1.00,5.60,8.20,10.00,10.90,11.80,12.50]],
+          [20, [0.01,2.80,7.30,9.70,11.20,11.90,12.60,13.30]],
+          [10, [0.01,4.60,8.60,10.80,12.10,12.80,13.50,14.00]],
+          [0,  [0.01,6.10,9.70,11.70,12.90,13.30,14.00,14.50]]
+        ]}
+      ],
+      VOTOUR_V6: [
+        { bank: "Сбербанк · Директ V6", note: "ПО FAST, допы до 10% (не вкл. КАСКО)", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,1.80,3.60,5.00,5.20,5.60]],
+          [70, [0.01,0.01,0.01,2.70,5.40,6.20,7.50,8.50,9.20,9.80]],
+          [60, [0.01,0.01,3.20,5.80,7.90,9.30,10.30,11.10,11.70,12.10]],
+          [50, [0.01,1.20,5.70,8.40,10.10,11.20,12.10,12.70,13.20,13.50]],
+          [40, [0.01,4.10,7.80,10.10,11.50,12.50,13.20,13.80,14.20,15.10]],
+          [30, [0.01,5.70,9.30,11.30,12.60,13.50,14.10,14.60,14.90,15.20]],
+          [20, [0.01,7.40,10.50,12.30,13.40,14.20,14.70,15.10,15.50,15.70]],
+          [10, [1.40,8.60,11.40,13.00,14.00,14.70,15.20,15.60,15.90,16.10]],
+          [0,  [3.20,9.60,12.20,13.60,14.50,15.20,15.60,16.00,16.30,16.50]]
+        ]},
+        { bank: "Альфа-Банк · Direct V6", note: "ПВ от 10%, срок до 96 мес., ПО FAST", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,2.10,3.90,6.30]],
+          [70, [0.01,0.01,0.01,2.50,4.50,6.40,7.70,9.50]],
+          [60, [0.01,0.01,3.40,5.80,7.40,8.90,10.00,11.50]],
+          [50, [0.01,1.20,6.00,8.00,9.40,10.70,11.60,12.80]],
+          [40, [0.01,3.80,7.90,9.60,10.80,11.90,12.70,13.70]],
+          [30, [0.01,5.90,9.40,11.00,12.00,13.00,13.70,14.60]],
+          [20, [1.70,7.60,10.80,12.10,13.10,13.90,14.50,15.40]],
+          [10, [3.60,8.90,11.70,12.90,13.80,14.60,15.10,15.90]]
+        ]},
+        { bank: "Совкомбанк · Votour Кредит Комфорт", note: "Срок до 84 мес. (от 73 мес. ПВ ≥ 20%), Халва 10×20 000 ₽", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,1.20,2.60,3.20]],
+          [70, [0.01,0.01,0.01,2.40,4.20,5.70,6.70]],
+          [60, [0.01,0.01,2.60,4.90,6.90,8.50,8.70]],
+          [50, [0.01,2.20,5.80,8.40,9.20,10.90,11.10]],
+          [40, [0.01,4.50,7.80,9.30,10.30,11.70,12.00]],
+          [30, [0.01,5.50,9.20,10.00,11.40,12.70,12.90]],
+          [20, [2.80,7.50,10.20,12.50,13.30,13.90,13.90]],
+          [10, [4.50,8.70,11.20,13.10,14.00,14.40,null]],
+          [0,  [4.80,10.20,11.90,13.70,14.50,14.80,null]]
+        ]},
+        { bank: "Т-Банк · V6 Особый", note: "Срок до 96 мес., при ПДН ≥ 50% надбавка +6%", terms:, rows: [
+          [80, [0.01,0.01,0.01,0.01,0.01,1.60,2.40,3.10]],
+          [70, [0.01,0.01,0.01,0.30,2.30,4.10,5.10,5.10]],
+          [60, [0.01,0.01,1.00,4.50,5.60,6.90,7.90,8.60]],
+          [50, [0.01,0.30,4.60,6.90,8.50,9.70,10.50,11.10]],
+          [40, [0.01,3.00,6.40,8.90,10.20,11.20,11.90,12.40]],
+          [30, [0.01,5.10,8.30,10.30,11.50,12.40,13.00,13.50]],
+          [20, [0.01,7.10,9.90,11.80,12.80,13.60,14.20,14.60]],
+          [10, [2.20,8.70,11.30,13.00,13.90,14.60,15.20,15.60]],
+          [0,  [4.00,9.70,12.00,13.50,14.40,15.00,15.50,15.80]]
+        ]},
+        { bank: "ВТБ · Votour Кредит (Экстра)", note: "Срок до 84 мес., допы до 10% (без АВЛ М)", terms:, rows: [
+          [70, [0.01,0.01,0.01,3.20,5.50,6.90,8.00]],
+          [60, [0.01,0.01,4.00,6.80,8.50,9.50,10.40]],
+          [50, [0.01,2.50,6.80,9.00,10.40,11.20,11.80]],
+          [40, [0.01,5.00,8.50,10.50,11.50,12.30,12.70]],
+          [30, [0.01,7.00,10.00,11.50,12.50,12.90,13.40]],
+          [20, [1.00,8.40,11.00,12.30,13.00,13.50,13.70]],
+          [10, [2.80,9.50,11.80,12.80,13.50,13.70,14.30]],
+          [0,  [4.50,10.40,12.40,13.30,13.70,14.00,14.30]]
+        ]},
+        { bank: "ОТП Банк · Директ V6", note: "Срок до 96 мес., сумма кредита до 7 млн ₽", terms:, rows: [
+          [70, [0.01,0.01,0.01,0.01,0.01,1.20,3.10,4.60]],
+          [60, [0.01,0.01,0.01,0.90,3.70,5.40,6.90,8.00]],
+          [50, [0.01,0.01,1.00,4.40,6.70,8.10,9.20,10.20]],
+          [40, [0.01,0.01,3.70,6.80,8.70,9.90,10.90,11.60]],
+          [30, [0.01,1.00,5.90,8.60,10.20,11.20,12.10,12.70]],
+          [20, [0.01,3.20,7.50,9.90,11.40,12.20,13.00,13.50]],
+          [10, [0.01,4.90,8.90,11.00,12.30,13.00,13.70,14.20]],
+          [0,  [0.01,6.40,9.90,11.70,13.00,13.70,14.30,14.70]]
+        ]}
+      ]
+    };
+    function findBankRate(prog, pvPct, term) {
+      const tIdx = prog.terms.indexOf(term);
+      if (tIdx < 0) return null;
+      const minRowPv = prog.rows[prog.rows.length - 1][0];
+      if (pvPct < minRowPv) return null;
+      for (const [minPv, rates] of prog.rows) {
+        if (pvPct >= minPv) return rates[tIdx];
+      }
+      return null;
+    }
+    function calcMonthly(loan, rate, term) {
+      if (loan <= 0) return 0;
+      const r = rate / 100 / 12;
+      return loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
+    }
+    function getBankOffers(rateKey, pvPct, term, loan) {
+      const list = BANK_PROGRAMS[rateKey] || [];
+      const out = [];
+      list.forEach(p => {
+        const rate = findBankRate(p, pvPct, term);
+        if (rate !== null && rate !== undefined) {
+          out.push({ bank: p.bank, rate, pay: calcMonthly(loan, rate, term), note: p.note });
+        }
+      });
+      return out.sort((a, b) => a.rate - b.rate || a.pay - b.pay);
+    }
+    function pickBankRate(rate, bankName) {
+      selectedBank = bankName;
+      document.getElementById("rateInput").value = rate;
+      document.getElementById("rate").value = Math.min(30, Math.max(0.01, rate));
+      calc();
+    }
+    /* === БЛОК 12 из 24 === */
+    const OFFER_KEYS = ["ti", "lti", "dir", "sub", "cred", "kasko"];
+    function setCalcBrand(br) {
+      calcBrand = br;
+      selectedBank = "";
+      document.querySelectorAll(".br-btn").forEach(b => b.classList.toggle("active", b.dataset.br === br));
+      initCars();
+    }
+    function initCars() {
+      const sel = document.getElementById("car");
+      const items = CARS.map((c, idx) => ({ c, idx })).filter(x => x.c.brand === calcBrand);
+      sel.innerHTML = items.map(x => `<option value="${x.idx}">${x.c.name} (${x.c.price.toLocaleString("ru-RU")} ₽)</option>`).join("");
+      onCarChange();
+    }
+    function onOfferPick(key) {
+      if (key === "ti" && document.getElementById("d_ti").checked) document.getElementById("d_lti").checked = false;
+      if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
+      calc();
+    }
+    function setOffer(key, val, comp) {
+      const row = document.getElementById("row-" + key);
+      const chk = document.getElementById("d_" + key);
+      const lbl = document.getElementById("v_" + key);
+      const sub = document.getElementById("s_" + key);
+      if (val > 0) {
+        row.style.display = "flex";
+        lbl.innerText = "-" + fmt(val);
+        if (sub) {
+          const share = Math.max(0, val - (comp || 0));
+          sub.innerText = comp > 0 ? `компенс. ${fmt(comp)} · доля ДЦ ${fmt(share)}` : "";
+        }
+      } else {
+        row.style.display = "none";
+        chk.checked = false;
+        if (sub) sub.innerText = "";
+      }
+    }
+    function onCarChange() {
+      const c = CARS[+document.getElementById("car").value];
+      selectedBank = "";
+      OFFER_KEYS.forEach(k => setOffer(k, c[k] || 0, c[k + "Comp"] || 0));
+      const pvRange = document.getElementById("pv");
+      pvRange.min = c.minPv;
+      if (+pvRange.value < c.minPv) { pvRange.value = c.minPv; pvMode = "pct"; }
+      const termRange = document.getElementById("term");
+      termRange.max = c.maxTerm;
+      if (+termRange.value > c.maxTerm) termRange.value = c.maxTerm;
+      document.getElementById("pvMinTxt").innerText = `от ${c.minPv}%`;
+      document.getElementById("termMaxTxt").innerText = `до ${c.maxTerm} мес.`;
+      document.getElementById("progInfo").innerHTML = `Условия программы: <b>${c.psk}</b> · ПВ <b>от ${c.minPv}%</b> · Срок <b>до ${c.maxTerm} мес.</b>`;
+      calc();
+    }
+    function syncPvFromPct() { pvMode = "pct"; calc(); }
+    function syncPvFromRub() { pvMode = "rub"; calc(); }
+    function syncRateFromRng() { selectedBank = ""; document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
+    function syncRateFromInp() { selectedBank = ""; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
+    function calc() {
+      const c = CARS[+document.getElementById("car").value];
+      const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
+      let progDisc = 0, compSum = 0, dcShareSum = dealerDisc;
+      OFFER_KEYS.forEach(k => {
+        if (document.getElementById("d_" + k).checked) {
+          const val = c[k] || 0, comp = c[k + "Comp"] || 0;
+          progDisc += val;
+          compSum += comp;
+          dcShareSum += Math.max(0, val - comp);
+        }
+      });
+      const disc = dealerDisc + progDisc;
+      const total = Math.max(0, base + dop - disc);
+      const pvRange = document.getElementById("pv"), pvInput = document.getElementById("pvRubInput");
+      let pvRub = 0, pvPct = 0;
+      if (pvMode === "pct") { pvPct = +pvRange.value; pvRub = Math.round(total * (pvPct / 100)); pvInput.value = pvRub; }
+      else { pvRub = Math.min(total, Math.max(0, +pvInput.value || 0)); pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0; pvRange.value = Math.min(85, Math.max(c.minPv, pvPct)); }
+      const term = +document.getElementById("term").value;
+      const loan = Math.max(0, total - pvRub + credProd);
+      const offers = getBankOffers(c.rateKey, pvPct, term, loan);
+      if (offers.length) {
+        const cur = selectedBank ? offers.find(o => o.bank === selectedBank) : offers[0];
+        if (cur) {
+          selectedBank = cur.bank;
+          document.getElementById("rateInput").value = cur.rate;
+          document.getElementById("rate").value = Math.min(30, Math.max(0.01, cur.rate));
+        }
+      }
+      const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
+      const pay = calcMonthly(loan, rate, term);
+      document.getElementById("pvLbl").innerText = pvPct + "%";
+      document.getElementById("termLbl").innerText = term + " мес.";
+      document.getElementById("rBase").innerText = fmt(base);
+      document.getElementById("rDop").innerText = fmt(dop);
+      document.getElementById("rDisc").innerText = "-" + fmt(disc);
+      document.getElementById("rTotal").innerText = fmt(total);
+      document.getElementById("rModel").innerText = c.name + (selectedBank ? ` · ${selectedBank}` : "");
+      document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
+      document.getElementById("rCredProd").innerText = fmt(credProd);
+      document.getElementById("rLoan").innerText = fmt(loan);
+      document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
+      document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
+      const mBox = document.getElementById("marginBox");
+      if (c.dealerPrice > 0 || compSum > 0) {
+        mBox.style.display = "block";
+        const baseMargin = c.dealerPrice > 0 ? (base - c.dealerPrice) : 0;
+        const netMargin = baseMargin - dcShareSum;
+        document.getElementById("mBase").innerText = c.dealerPrice > 0 ? `${fmt(c.dealerPrice)} / ${fmt(baseMargin)}` : "нет закупа в прайсе";
+        document.getElementById("mComp").innerText = "+" + fmt(compSum);
+        document.getElementById("mShare").innerText = "-" + fmt(dcShareSum);
+        const mNet = document.getElementById("mNet");
+        mNet.innerText = c.dealerPrice > 0 ? `${fmt(netMargin)} (${base > 0 ? (netMargin / base * 100).toFixed(2) : 0}%)` : `участие ДЦ: -${fmt(dcShareSum)}`;
+        mNet.classList.toggle("neg", c.dealerPrice > 0 && netMargin < 0);
+      } else {
+        mBox.style.display = "none";
+      }
+      const bBox = document.getElementById("banksBox");
+      const bList = document.getElementById("banksList");
+      if (offers.length) {
+        bBox.style.display = "block";
+        bList.innerHTML = offers.map((o, i) => {
+          const safeBank = o.bank.replace(/'/g, "\\'");
+          const cls = "bank-card" + (i === 0 ? " best" : "") + (o.bank === selectedBank ? " active" : "");
+          return `<div class="${cls}" onclick="pickBankRate(${o.rate},'${safeBank}')"><div class="bank-top"><span>${i === 0 ? "★ 1. " : (i + 1) + ". "}${escHtml(o.bank)}</span><span class="bank-rate">${o.rate.toFixed(2).replace(".", ",")}%</span></div><div class="bank-sub"><span>Платёж: <b>${fmt(o.pay)} / мес.</b></span><span>${term} мес. · ПВ ${pvPct}%</span></div><div class="bank-note">${escHtml(o.note)}</div></div>`;
+        }).join("");
+      } else {
+        bBox.style.display = "none";
+        bList.innerHTML = "";
+      }
+    }
+    function copyRes() {
+      const c = CARS[+document.getElementById("car").value];
+      const txt = ["Расчёт " + c.brand + ": " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, (selectedBank ? "Программа: " + selectedBank + NL : "") + "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
+      navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
+    }
+    /* === БЛОК 13 из 24 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
         const key = k.toLowerCase();
         document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
         document.getElementById("tab" + k).classList.toggle("active", tab === key);
       });
+    }
+    function doLogin() {
+      if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
+      else { document.getElementById("err").style.display = "block"; }
+    }
+    function doLogout() { localStorage.removeItem("esteo_ok"); location.reload(); }
+    function showApp() {
+      document.getElementById("auth").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      initCars(); initChecklist(); newNote(); initCompare(); initPrices(); pullNotes();
     }
     function saveChecklist() {
       const data = {
@@ -438,7 +945,8 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
-    /* === БЛОК 8 из 18 === */
+
+    /* === БЛОК 14 из 24 === */
     function copyChecklist() {
       const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
       const W = 1200, pad = 28, gap = 18, cols = 3, cw = (W - pad * 2 - gap * (cols - 1)) / cols, ch = 315;
@@ -514,73 +1022,8 @@
         }, "image/png");
       } else { showToast("Файл JPG сохранён!"); }
     }
-    function initCars() {
-      const sel = document.getElementById("car");
-      sel.innerHTML = CARS.map((c, idx) => `<option value="${idx}">${c.name} (${c.price.toLocaleString("ru-RU")} ₽)</option>`).join("");
-      onCarChange();
-    }
-    function onCarChange() {
-      const c = CARS[+document.getElementById("car").value];
-      setOffer("ti", c.ti); setOffer("dir", c.dir); setOffer("sub", c.sub);
-      const pvRange = document.getElementById("pv");
-      pvRange.min = c.minPv;
-      if (+pvRange.value < c.minPv) { pvRange.value = c.minPv; pvMode = "pct"; }
-      const termRange = document.getElementById("term");
-      termRange.max = c.maxTerm;
-      if (+termRange.value > c.maxTerm) termRange.value = c.maxTerm;
-      document.getElementById("pvMinTxt").innerText = `от ${c.minPv}%`;
-      document.getElementById("termMaxTxt").innerText = `до ${c.maxTerm} мес.`;
-      document.getElementById("progInfo").innerHTML = `Условия программы: ПСК <b>${c.psk}</b> · Ставка <b>от 0,01%</b> · ПВ <b>от ${c.minPv}%</b> · Срок <b>до ${c.maxTerm} мес.</b>`;
-      calc();
-    }
-    function setOffer(key, val) {
-      const row = document.getElementById("row-" + key), chk = document.getElementById("d_" + key), lbl = document.getElementById("v_" + key);
-      if (val > 0) { row.style.display = "flex"; lbl.innerText = "-" + fmt(val); } else { row.style.display = "none"; chk.checked = false; }
-    }
-    function syncPvFromPct() { pvMode = "pct"; calc(); }
-    function syncPvFromRub() { pvMode = "rub"; calc(); }
-    function syncRateFromRng() { document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
-    function syncRateFromInp() { document.getElementById("rate").value = Math.min(25, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
-    /* === БЛОК 9 из 18 === */
-    function doLogin() {
-      if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) { localStorage.setItem("esteo_ok", "1"); showApp(); }
-      else { document.getElementById("err").style.display = "block"; }
-    }
-    function doLogout() { localStorage.removeItem("esteo_ok"); location.reload(); }
-    function showApp() {
-      document.getElementById("auth").style.display = "none";
-      document.getElementById("app").style.display = "block";
-      initCars(); initChecklist(); newNote(); initCompare(); initPrices(); pullNotes();
-    }
-    function calc() {
-      const c = CARS[+document.getElementById("car").value];
-      const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
-      let disc = dealerDisc + (document.getElementById("d_ti").checked ? c.ti : 0) + (document.getElementById("d_dir").checked ? c.dir : 0) + (document.getElementById("d_sub").checked ? c.sub : 0);
-      const total = Math.max(0, base + dop - disc), pvRange = document.getElementById("pv"), pvInput = document.getElementById("pvRubInput");
-      let pvRub = 0, pvPct = 0;
-      if (pvMode === "pct") { pvPct = +pvRange.value; pvRub = Math.round(total * (pvPct / 100)); pvInput.value = pvRub; }
-      else { pvRub = Math.min(total, Math.max(0, +pvInput.value || 0)); pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0; pvRange.value = Math.min(85, Math.max(c.minPv, pvPct)); }
-      const term = +document.getElementById("term").value, rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
-      document.getElementById("pvLbl").innerText = pvPct + "%";
-      document.getElementById("termLbl").innerText = term + " мес.";
-      const loan = Math.max(0, total - pvRub + credProd), r = rate / 100 / 12;
-      const pay = loan === 0 ? 0 : loan * (r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
-      document.getElementById("rBase").innerText = fmt(base);
-      document.getElementById("rDop").innerText = fmt(dop);
-      document.getElementById("rDisc").innerText = "-" + fmt(disc);
-      document.getElementById("rTotal").innerText = fmt(total);
-      document.getElementById("rModel").innerText = c.name;
-      document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
-      document.getElementById("rCredProd").innerText = fmt(credProd);
-      document.getElementById("rLoan").innerText = fmt(loan);
-      document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
-      document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
-    }
-    function copyRes() {
-      const c = CARS[+document.getElementById("car").value];
-      const txt = ["Расчёт ESTEO: " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
-      navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
-    }
+
+    /* === БЛОК 15 из 24 === */
     const DT_MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
     function pad2(n) { return String(n).padStart(2, "0"); }
     function setNbDateVal(val) {
@@ -657,7 +1100,8 @@
       if (wrap && !wrap.contains(e.target)) closeDtPicker();
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDtPicker(); });
-    /* === БЛОК 10 из 18 === */
+
+    /* === БЛОК 16 из 24 === */
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
     async function pullNotes() {
@@ -707,7 +1151,7 @@
       const d = document.getElementById("syncDiag");
       const say = m => { if (d) d.innerText = m; };
       if (!SYNC_URL || !SYNC_URL.endsWith("/exec")) {
-        say("Ошибка SYNC_URL: вставьте рабочую ссылку /exec в БЛОК 6 из 18");
+        say("Ошибка SYNC_URL: вставьте рабочую ссылку /exec в БЛОК 6 из 24");
         return;
       }
       const local = getNotes();
@@ -812,7 +1256,7 @@
           : '<div style="font-size:13px;color:var(--mut);padding:8px 2px;">На сегодня и просроченных задач нет</div>';
       }
     }
-    /* === БЛОК 11 из 18 === */
+    /* === БЛОК 17 из 24 === */
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -951,7 +1395,7 @@
       pushNote("delete", delId, null);
       newNote();
     }
-    /* === БЛОК 12 из 18 === */
+    /* === БЛОК 18 из 24 === */
     const CMP_OUR = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -965,9 +1409,13 @@
       { name: "Jetour T2 · Престиж (2.0T 7DCT AWD)", price: 4449000, deal: 3879000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1915, trunk: 580, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.7, range: 0, fuel: 9.3, tank: 70, drv: "Полный", pros: "Привод XWD с блокировкой, брод 700 мм, Sony 12 дин." },
       { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
-      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." }
+      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." },
+      { name: "Votour V5 · Комфорт (1.5T 6DCT 2WD)", price: 2649900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "До 490 000 ₽ выгоды, экран 12,8\", зарядка 50 Вт, зимний пакет" },
+      { name: "Votour V5 · Престиж (1.5T 6DCT 2WD)", price: 2869900, deal: 2479900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1628, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Обзор 360°, 8 дин. Sony, вентиляция кресел, контроль слепых зон" },
+      { name: "Votour V6 · Престиж 2WD (1.5T 6DCT)", price: 2999000, deal: 2699000, len: 4616, wid: 1910, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Панорама, обзор 360°, Sony 8 дин., вентиляция и электропривод кресел" },
+      { name: "Votour V6 · Престиж AWD (1.6T 8AT)", price: 3299900, deal: 2899900, len: 4616, wid: 1910, hgt: 1690, base: 2720, clr: 190, mass: 1735, trunk: 486, eng: "1.6T бензин (8AT)", cc: 1598, hp: 186, hp30: "—", tq: 275, bat: 0, acc: 9.3, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "Классический 8AT + 4WD, двойные стёкла, экран 15,6\", 2-зонный климат" }
     ];
-    /* === БЛОК 13 из 18 === */
+    /* === БЛОК 19 из 24 === */
     const CMP_RIVALS = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
@@ -981,7 +1429,10 @@
       { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
       { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
       { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." },
-      /* === БЛОК 14 из 18 === */
+      { name: "Votour V5 · Комфорт (1.5T 6DCT 2WD)", price: 2649900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "До 490 000 ₽ выгоды, экран 12,8\", зарядка 50 Вт, зимний пакет" },
+      { name: "Votour V6 · Престиж AWD (1.6T 8AT)", price: 3299900, deal: 2899900, len: 4616, wid: 1910, hgt: 1690, base: 2720, clr: 190, mass: 1735, trunk: 486, eng: "1.6T бензин (8AT)", cc: 1598, hp: 186, hp30: "—", tq: 275, bat: 0, acc: 9.3, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "Классический 8AT + 4WD, двойные стёкла, экран 15,6\", 2-зонный климат" },
+
+      /* === БЛОК 20 из 24 === */
       { name: "HAVAL H9 · Премиум (2.0T 8AT AWD)", price: 4799000, deal: 0, len: 4950, wid: 1976, hgt: 1930, base: 2850, clr: 224, mass: 2470, trunk: 791, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 80, drv: "Полный", pros: "Рамный 7-местный, понижайка, блокировка заднего диффа, бак 80 л" },
       { name: "HAVAL H7 · Премиум (2.0T 7DCT AWD)", price: 3999000, deal: 3799000, len: 4705, wid: 1908, hgt: 1780, base: 2810, clr: 200, mass: 1895, trunk: 483, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.0, tank: 60, drv: "Полный", pros: "Блокировка заднего диффа, Яндекс Авто, обзор 540°" },
       { name: "HAVAL H5 · Оптимум (2.0T 8AT AWD)", price: 4049000, deal: 0, len: 5190, wid: 1905, hgt: 1835, base: 3140, clr: 200, mass: 2240, trunk: 1240, eng: "2.0T бензин (8AT)", cc: 1967, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.8, tank: 80, drv: "Полный", pros: "Длина 5,19 м, багажник 1240–2116 л, рама, Part-time + понижайка" },
@@ -992,7 +1443,8 @@
       { name: "HAVAL Dargo · Оптимум (2.0T 7DCT AWD)", price: 3499000, deal: 0, len: 4620, wid: 1890, hgt: 1780, base: 2738, clr: 200, mass: 1775, trunk: 371, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 8.8, tank: 60, drv: "Полный", pros: "8 режимов движения, клиренс 200 мм, обзор 540°" },
       { name: "HAVAL Jolion · Премиум (1.5T 7DCT AWD)", price: 2849000, deal: 0, len: 4472, wid: 1874, hgt: 1581, base: 2700, clr: 190, mass: 1505, trunk: 337, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 150, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 7.6, tank: 55, drv: "Полный", pros: "Небольшая масса, 4WD, проекция и круговой обзор 360°" },
       { name: "HAVAL M6 · Оптимум (1.5T 7DCT 2WD)", price: 2349000, deal: 0, len: 4664, wid: 1830, hgt: 1729, base: 2680, clr: 170, mass: 1565, trunk: 808, eng: "1.5T бензин (7DCT)", cc: 1497, hp: 143, hp30: "—", tq: 202, bat: 0, acc: 12.7, range: 0, fuel: 8.3, tank: 55, drv: "Передний", pros: "Низкая цена, огромный багажник 808–1700 л, АИ-92" },
-      /* === БЛОК 15 из 18 === */
+
+      /* === БЛОК 21 из 24 === */
       { name: "Geely Preface · Люкс (2.0T 7DCT 2WD)", price: 3329990, deal: 3079990, len: 4825, wid: 1880, hgt: 1469, base: 2800, clr: 136, mass: 1610, trunk: 500, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 150, hp30: "—", tq: 325, bat: 0, acc: 9.5, range: 0, fuel: 7.1, tank: 49, drv: "Передний", pros: "Бизнес-седан, налог со 150 л.с., 325 Нм, расход 7,1 л" },
       { name: "Geely Monjaro · Люкс (2.0T 8AT AWD)", price: 4599990, deal: 4409990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1845, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный", pros: "8AT, 7,7 с до 100, 3 экрана по 12,3\", 3-зонный климат" },
       { name: "Geely Okavango · Люкс (2.0T 7DCT 2WD)", price: 3864990, deal: 3514990, len: 4860, wid: 1910, hgt: 1770, base: 2825, clr: 184, mass: 1780, trunk: 628, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 9.6, range: 0, fuel: 7.7, tank: 60, drv: "Передний", pros: "7 раздельных кресел (2+3+2), багажник до 2360 л" },
@@ -1002,7 +1454,8 @@
       { name: "Geely EX5 · Про (Электро 2WD)", price: 4299990, deal: 4099990, len: 4615, wid: 1901, hgt: 1670, base: 2750, clr: 173, mass: 1790, trunk: 461, eng: "Электро", cc: 0, hp: 218, hp30: "95 л.с.", tq: 320, bat: 60.2, acc: 6.9, range: 430, fuel: 0, tank: 0, drv: "Передний", pros: "Батарея LFP 60,2 кВт·ч, 6,9 с до 100, зарядка 30–80% за 20 мин" },
       { name: "Geely EX5 Гибрид · EM-i Макс (AWD)", price: 4449990, deal: 4149990, len: 4740, wid: 1905, hgt: 1685, base: 2755, clr: 172, mass: 1985, trunk: 456, eng: "Гибрид (PHEV)", cc: 1499, hp: 327, hp30: "187 л.с.", tq: 412, bat: 29.8, acc: 6.3, range: 1160, fuel: 4.7, tank: 60, drv: "Полный", pros: "Расход 4,7 л, 160 км на электротяге, V2L/V2V, Flyme 16 дин." },
       { name: "Geely EX2 · Про (Электро RWD)", price: 2999990, deal: 2699990, len: 4135, wid: 1805, hgt: 1580, base: 2650, clr: 160, mass: 1375, trunk: 375, eng: "Электро", cc: 0, hp: 116, hp30: "41 л.с.", tq: 150, bat: 39.4, acc: 10.2, range: 395, fuel: 0, tank: 0, drv: "Задний", pros: "Задний привод, передний багажник 70 л, V2L, налог с 41 л.с." },
-      /* === БЛОК 16 из 18 === */
+
+      /* === БЛОК 22 из 24 === */
       { name: "TENET A8 · Ультра (2.0T 8AT 2WD)", price: 3499000, deal: 3399000, len: 4757, wid: 1832, hgt: 1469, base: 2770, clr: 145, mass: 1615, trunk: 434, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.0, range: 0, fuel: 8.5, tank: 55, drv: "Передний", pros: "Седан 2.0T 8AT, 375 Нм, экран 15\", 12 динамиков" },
       { name: "TENET T9 · Прайм 5 мест (2.0T 8AT AWD)", price: 3949000, deal: 3749000, len: 4810, wid: 1925, hgt: 1741, base: 2800, clr: 220, mass: 1895, trunk: 402, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 9.3, range: 0, fuel: 9.4, tank: 65, drv: "Полный", pros: "245 л.с. на АИ-92, 8AT, клиренс 220 мм, багажник до 2065 л" },
       { name: "TENET T8 · Прайм (2.0T 7DCT AWD)", price: 3630000, deal: 3480000, len: 4725, wid: 1860, hgt: 1705, base: 2710, clr: 196, mass: 1864, trunk: 889, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.8, tank: 57, drv: "Полный", pros: "7 мест, 8,4 с до 100, АИ-92, полный пакет ADAS" },
@@ -1015,7 +1468,8 @@
       { name: "Evolute i-SPACE · 7 мест (Гибрид 2WD)", price: 3685000, deal: 2699000, len: 4760, wid: 1865, hgt: 1710, base: 2785, clr: 180, mass: 0, trunk: 0, eng: "Гибрид (PHEV)", cc: 0, hp: 218, hp30: "95 л.с.", tq: 330, bat: 25.1, acc: 7.8, range: 1250, fuel: 5.6, tank: 60, drv: "Передний", pros: "7 мест с господдержкой, налог с 95 л.с., запас хода до 1250 км" },
       { name: "Evolute i-SKY · Стандарт (Электро 2WD)", price: 3515000, deal: 2950000, len: 4685, wid: 1900, hgt: 1613, base: 2775, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 218, hp30: "—", tq: 310, bat: 62, acc: 8.0, range: 424, fuel: 0, tank: 0, drv: "Передний", pros: "Господдержка, LFP 62 кВт·ч, быстрая зарядка 28 мин, V2L 3,3 кВт" },
       { name: "Evolute i-JOY · Бизнес (Электро 2WD)", price: 3124000, deal: 2199000, len: 4306, wid: 1868, hgt: 1654, base: 2715, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 163, hp30: "—", tq: 290, bat: 51.87, acc: 8.0, range: 386, fuel: 0, tank: 0, drv: "Передний", pros: "Цена с господдержкой от 2,2 млн, зарядка 30–80% за 18 мин, V2L" },
-      /* === БЛОК 17 из 18 === */
+
+      /* === БЛОК 23 из 24 === */
       { name: "Voyah Dream · 7 мест (Гибрид AWD)", price: 0, deal: 0, len: 5315, wid: 1985, hgt: 1800, base: 3200, clr: 0, mass: 2665, trunk: 0, eng: "Гибрид (PHEV)", cc: 1497, hp: 422, hp30: "170 л.с.", tq: 620, bat: 43, acc: 5.9, range: 915, fuel: 6.9, tank: 51, drv: "Полный", pros: "7-местный минивэн 2+2+3, пневмоподвеска, 185 км на электротяге, 3 экрана" },
       { name: "Voyah Passion (Последовательный гибрид AWD)", price: 0, deal: 0, len: 5088, wid: 1970, hgt: 1505, base: 3000, clr: 0, mass: 2320, trunk: 410, eng: "Последовательный гибрид", cc: 0, hp: 394, hp30: "170 л.с.", tq: 590, bat: 43, acc: 5.9, range: 1000, fuel: 6.3, tank: 51, drv: "Полный", pros: "Представительский седан, пневма (65 мм), 200 км на электротяге, массаж" },
       { name: "Voyah Taishan · 5 мест (Гибрид AWD)", price: 0, deal: 0, len: 5230, wid: 2025, hgt: 1817, base: 3120, clr: 0, mass: 2897, trunk: 1148, eng: "Последовательный гибрид", cc: 1497, hp: 517, hp30: "197 л.с.", tq: 695, bat: 62.5, acc: 5.7, range: 1120, fuel: 6.9, tank: 65, drv: "Полный", pros: "800 В, зарядка 20–80% за 12 мин, 3-камерная пневма, поворотная ось, 29 дин." },
@@ -1034,7 +1488,8 @@
       { name: "TANK 300 · Драйв (2.0T 8AT, 2026)", price: 4499000, deal: 4099000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Рама, Part-Time + понижайка, Tank Turn, брод 700 мм, АИ-92" },
       { name: "TANK 300 · Сити Премиум (2.0T 8AT, 2026)", price: 5249000, deal: 4849000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Torque-On-Demand + 2 блокировки, кожа Nappa, вентиляция, АИ-92" }
     ];
-    /* === БЛОК 18 из 18 === */
+
+    /* === БЛОК 24 из 24 === */
     const CMP_ROWS = [
       { k: "price", l: "Цена (РРЦ / МЦП)", u: "₽", dir: "low" },
       { k: "deal", l: "Цена с учётом выгод", u: "₽", dir: "low" },
@@ -1064,6 +1519,8 @@
       { title: "ESTEO EXLANTIX ET8", file: "prices/GTLEoH__prajs-list-exlantix-et8-web.pdf" },
       { title: "ESTEO EXLANTIX ES", file: "prices/JJtIQn__prajs-list-esteo-exlantix-es-web.pdf" },
       { title: "ESTEO V27", file: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
+      { title: "Votour V5", file: "prices/price-v5.pdf" },
+      { title: "Votour V6", file: "prices/price-v6.pdf" },
       { title: "Jetour Dashing (2026)", file: "prices/dashing-pricelist-2026.pdf" },
       { title: "Jetour T1", file: "prices/t1-pricelist.pdf" },
       { title: "Jetour T1 Гибрид", file: "prices/t1-hybrid-price.pdf" },
