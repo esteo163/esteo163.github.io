@@ -1143,7 +1143,7 @@
       if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
       calc();
     }
-        function setOffer(key, val, comp) {
+            function setOffer(key, val, comp) {
       const row = document.getElementById("row-" + key);
       const chk = document.getElementById("d_" + key);
       const lbl = document.getElementById("v_" + key);
@@ -1153,9 +1153,7 @@
         lbl.innerText = "-" + fmt(val);
         if (sub) {
           const share = Math.max(0, val - (comp || 0));
-          const baseSub = comp > 0 ? `компенс. ${fmt(comp)} · доля ДЦ ${fmt(share)}` : "";
-          const credNote = key === "cred" ? "Только при обычном кредите (не под сниженную ставку)" : "";
-          sub.innerText = [credNote, baseSub].filter(Boolean).join(" · ");
+          sub.innerText = comp > 0 ? `компенс. ${fmt(comp)} · доля ДЦ ${fmt(share)}` : "";
         }
       } else {
         row.style.display = "none";
