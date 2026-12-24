@@ -204,12 +204,12 @@
           </div>
           <label>Модель и комплектация</label>
           <select id="car" onchange="onCarChange()"></select>
-          <label class="chk" id="row-ti"><span class="chk-l"><input type="checkbox" id="d_ti" onchange="onOfferPick('ti')"> <span>Выгода по Трейд-ин<span class="chk-sub" id="s_ti"></span></span></span><span class="chk-v" id="v_ti">-0 ₽</span></label>
+                    <label class="chk" id="row-ti"><span class="chk-l"><input type="checkbox" id="d_ti" onchange="onOfferPick('ti')"> <span>Выгода по Трейд-ин<span class="chk-sub" id="s_ti"></span></span></span><span class="chk-v" id="v_ti">-0 ₽</span></label>
           <label class="chk" id="row-lti"><span class="chk-l"><input type="checkbox" id="d_lti" onchange="onOfferPick('lti')"> <span>Лояльный Трейд-ин<span class="chk-sub" id="s_lti"></span></span></span><span class="chk-v" id="v_lti">-0 ₽</span></label>
-          <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="onOfferPick('dir')"> <span>Прямая скидка<span class="chk-sub" id="s_dir"></span></span></span><span class="chk-v" id="v_dir">-0 ₽</span></label>
+          <label class="chk" id="row-cash"><span class="chk-l"><input type="checkbox" id="d_cash" onchange="onOfferPick('cash')"> <span>Прямая скидка при оплате наличными / обычным кредитом <small style="color:var(--acc);">(с Трейд-ин или без · не суммируется с льготным кредитом)</small><span class="chk-sub" id="s_cash"></span></span></span><span class="chk-v" id="v_cash">-0 ₽</span></label>
+          <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="onOfferPick('dir')"> <span>Прямая скидка (совместима с льготным кредитом)<span class="chk-sub" id="s_dir"></span></span></span><span class="chk-v" id="v_dir">-0 ₽</span></label>
           <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="onOfferPick('sub')"> <span>Субсидия от производителя<span class="chk-sub" id="s_sub"></span></span></span><span class="chk-v" id="v_sub">-0 ₽</span></label>
-          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small style="color:var(--acc);">(только при обычном кредите, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
-Скидка при покупке в кредит<span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
+          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small style="color:var(--acc);">(только обычный кредит, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
           <label class="chk" id="row-kasko"><span class="chk-l"><input type="checkbox" id="d_kasko" onchange="onOfferPick('kasko')"> <span>Компенсация КАСКО / особые категории<span class="chk-sub" id="s_kasko"></span></span></span><span class="chk-v" id="v_kasko">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
@@ -236,10 +236,11 @@
           <div class="margin-box" id="marginBox" style="display:none;">
             <div class="margin-hdr">Экономика сделки для ДЦ (внутр.)</div>
             <div class="row"><span>Закупка ДЦ / базовая маржа:</span><span id="mBase">0 ₽</span></div>
-            <div class="row g"><span>Компенсация дистрибьютора:</span><span id="mComp">+0 ₽</span></div>
-            <div class="row"><span>Участие ДЦ в скидках (вкл. доп.):</span><span id="mShare">-0 ₽</span></div>
-            <div class="row" style="margin-bottom:0;align-items:center;"><span>Остаточная маржа ДЦ:</span><span class="margin-net" id="mNet">0 ₽</span></div>
+            <div class="row"><span>Маржа в моменте (по договору):</span><span id="mMoment">0 ₽</span></div>
+            <div class="row g"><span>Ожидаемый бонус дистрибьютора:</span><span id="mBonus">+0 ₽</span></div>
+            <div class="row" style="margin-bottom:0;align-items:center;"><span>Итоговая прибыль ДЦ (после бонусов):</span><span class="margin-net" id="mNet">0 ₽</span></div>
           </div>
+
           <div class="cbox">
             <div class="cmodel" id="rModel">ESTEO MX · Премиум (2.0T 8AT)</div>
             <div class="row"><span>Первый взнос:</span><span id="rPv">0 ₽</span></div>
@@ -402,19 +403,20 @@
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
     let calcBrand = "ESTEO", pvMode = "pct", selectedBank = "", nbEditId = null, dtYear = 2026, dtMonth = 11;
         /* === БЛОК 7 из 24 === */
+        /* === БЛОК 7 из 24 === */
     const CARS = [
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 250000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 250000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 450000, dirComp: 200000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 350000, dirComp: 220000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, lti: 500000, ltiComp: 400000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, lti: 500000, ltiComp: 400000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 150000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 150000, lti: 0, ltiComp: 0, cash: 450000, cashComp: 200000, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, tiFinComp: 100000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 350000, cashComp: 220000, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
 
             /* === БЛОК 8 из 24 === */
       { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 200000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
@@ -1124,11 +1126,14 @@
     }
 
 
-    /* === БЛОК 12 из 24 === */
-    const OFFER_KEYS = ["ti", "lti", "dir", "sub", "cred", "kasko"];
+       /* === БЛОК 12 из 24 === */
+    const OFFER_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "kasko"];
+    let noDirectMode = false;
+
     function setCalcBrand(br) {
       calcBrand = br;
       selectedBank = "";
+      noDirectMode = false;
       document.querySelectorAll(".br-btn").forEach(b => b.classList.toggle("active", b.dataset.br === br));
       initCars();
     }
@@ -1138,12 +1143,34 @@
       sel.innerHTML = items.map(x => `<option value="${x.idx}">${x.c.name} (${x.c.price.toLocaleString("ru-RU")} ₽)</option>`).join("");
       onCarChange();
     }
+    function resetToStandardRate() {
+      selectedBank = "";
+      noDirectMode = true;
+      document.getElementById("rateInput").value = 22;
+      document.getElementById("rate").value = 22;
+    }
     function onOfferPick(key) {
+      const c = CARS[+document.getElementById("car").value];
       if (key === "ti" && document.getElementById("d_ti").checked) document.getElementById("d_lti").checked = false;
       if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
+      if (key === "cash" && document.getElementById("d_cash").checked) {
+        document.getElementById("d_dir").checked = false;
+        document.getElementById("d_cred").checked = false;
+        if (c.brand === "ESTEO") document.getElementById("d_sub").checked = false;
+        resetToStandardRate();
+      }
+      if (key === "cred" && document.getElementById("d_cred").checked) {
+        document.getElementById("d_cash").checked = false;
+        document.getElementById("d_dir").checked = false;
+        resetToStandardRate();
+      }
+      if ((key === "dir" || key === "sub") && document.getElementById("d_" + key).checked) {
+        document.getElementById("d_cash").checked = false;
+        noDirectMode = false;
+      }
       calc();
     }
-            function setOffer(key, val, comp) {
+    function setOffer(key, val, comp) {
       const row = document.getElementById("row-" + key);
       const chk = document.getElementById("d_" + key);
       const lbl = document.getElementById("v_" + key);
@@ -1164,6 +1191,7 @@
     function onCarChange() {
       const c = CARS[+document.getElementById("car").value];
       selectedBank = "";
+      noDirectMode = false;
       OFFER_KEYS.forEach(k => setOffer(k, c[k] || 0, c[k + "Comp"] || 0));
       const pvRange = document.getElementById("pv");
       pvRange.min = c.minPv;
@@ -1178,37 +1206,51 @@
     }
     function syncPvFromPct() { pvMode = "pct"; calc(); }
     function syncPvFromRub() { pvMode = "rub"; calc(); }
-    function syncRateFromRng() { selectedBank = ""; document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
-    function syncRateFromInp() { selectedBank = ""; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
+    function syncRateFromRng() { selectedBank = ""; noDirectMode = true; document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
+    function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
-      let progDisc = 0, compSum = 0, dcShareSum = dealerDisc;
+      const pvRange = document.getElementById("pv"), pvInput = document.getElementById("pvRubInput");
+      const term = +document.getElementById("term").value;
+
+      let approxPct = pvMode === "pct" ? +pvRange.value : (base > 0 ? Math.round(((+pvInput.value || 0) / base) * 100) : 0);
+      const rawOffers = getBankOffers(c.rateKey, approxPct, term, base);
+      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !document.getElementById("d_cash").checked && !document.getElementById("d_cred").checked);
+
+      const curTiComp = (isDirectActive && c.tiFinComp !== undefined) ? c.tiFinComp : (c.tiComp || 0);
+      setOffer("ti", c.ti || 0, curTiComp);
+
+      let progDisc = 0, bonusSum = 0, subSum = 0;
       OFFER_KEYS.forEach(k => {
         if (document.getElementById("d_" + k).checked) {
-          const val = c[k] || 0, comp = c[k + "Comp"] || 0;
+          const val = c[k] || 0;
+          const comp = k === "ti" ? curTiComp : (c[k + "Comp"] || 0);
           progDisc += val;
-          compSum += comp;
-          dcShareSum += Math.max(0, val - comp);
+          if (k === "sub") subSum += comp;
+          else bonusSum += comp;
         }
       });
+
       const disc = dealerDisc + progDisc;
       const total = Math.max(0, base + dop - disc);
-      const pvRange = document.getElementById("pv"), pvInput = document.getElementById("pvRubInput");
       let pvRub = 0, pvPct = 0;
       if (pvMode === "pct") { pvPct = +pvRange.value; pvRub = Math.round(total * (pvPct / 100)); pvInput.value = pvRub; }
       else { pvRub = Math.min(total, Math.max(0, +pvInput.value || 0)); pvPct = total > 0 ? Math.round((pvRub / total) * 100) : 0; pvRange.value = Math.min(85, Math.max(c.minPv, pvPct)); }
-      const term = +document.getElementById("term").value;
+
       const loan = Math.max(0, total - pvRub + credProd);
       const offers = getBankOffers(c.rateKey, pvPct, term, loan);
-      if (offers.length) {
+      if (offers.length && !noDirectMode && !document.getElementById("d_cash").checked && !document.getElementById("d_cred").checked) {
         const cur = selectedBank ? offers.find(o => o.bank === selectedBank) : offers[0];
         if (cur) {
           selectedBank = cur.bank;
           document.getElementById("rateInput").value = cur.rate;
           document.getElementById("rate").value = Math.min(30, Math.max(0.01, cur.rate));
         }
+      } else {
+        selectedBank = "";
       }
+
       const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
       const pay = calcMonthly(loan, rate, term);
       document.getElementById("pvLbl").innerText = pvPct + "%";
@@ -1217,26 +1259,31 @@
       document.getElementById("rDop").innerText = fmt(dop);
       document.getElementById("rDisc").innerText = "-" + fmt(disc);
       document.getElementById("rTotal").innerText = fmt(total);
-      document.getElementById("rModel").innerText = c.name + (selectedBank ? ` · ${selectedBank}` : "");
+      document.getElementById("rModel").innerText = c.name + (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : ""));
       document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
       document.getElementById("rCredProd").innerText = fmt(credProd);
       document.getElementById("rLoan").innerText = fmt(loan);
       document.getElementById("rTermRate").innerText = `${term} мес. · ${rate}%`;
       document.getElementById("rPay").innerText = fmt(pay) + " / мес.";
+
       const mBox = document.getElementById("marginBox");
-      if (c.dealerPrice > 0 || compSum > 0) {
+      if (c.dealerPrice > 0 || bonusSum > 0 || subSum > 0) {
         mBox.style.display = "block";
         const baseMargin = c.dealerPrice > 0 ? (base - c.dealerPrice) : 0;
-        const netMargin = baseMargin - dcShareSum;
+        const momentMargin = baseMargin - (disc - subSum);
+        const netMargin = momentMargin + bonusSum;
         document.getElementById("mBase").innerText = c.dealerPrice > 0 ? `${fmt(c.dealerPrice)} / ${fmt(baseMargin)}` : "нет закупа в прайсе";
-        document.getElementById("mComp").innerText = "+" + fmt(compSum);
-        document.getElementById("mShare").innerText = "-" + fmt(dcShareSum);
+        const mMomEl = document.getElementById("mMoment");
+        mMomEl.innerText = c.dealerPrice > 0 ? fmt(momentMargin) : fmt(-(disc - subSum));
+        mMomEl.style.color = (c.dealerPrice > 0 && momentMargin < 0) ? "var(--err)" : "var(--txt)";
+        document.getElementById("mBonus").innerText = "+" + fmt(bonusSum);
         const mNet = document.getElementById("mNet");
-        mNet.innerText = c.dealerPrice > 0 ? `${fmt(netMargin)} (${base > 0 ? (netMargin / base * 100).toFixed(2) : 0}%)` : `участие ДЦ: -${fmt(dcShareSum)}`;
+        mNet.innerText = c.dealerPrice > 0 ? `${fmt(netMargin)} (${base > 0 ? (netMargin / base * 100).toFixed(2) : 0}%)` : `итог: ${fmt(netMargin)}`;
         mNet.classList.toggle("neg", c.dealerPrice > 0 && netMargin < 0);
       } else {
         mBox.style.display = "none";
       }
+
       const bBox = document.getElementById("banksBox");
       const bList = document.getElementById("banksList");
       if (offers.length) {
@@ -1256,6 +1303,7 @@
       const txt = ["Расчёт " + c.brand + ": " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, (selectedBank ? "Программа: " + selectedBank + NL : "") + "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
       navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
+
     /* === БЛОК 13 из 24 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
