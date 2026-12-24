@@ -208,7 +208,8 @@
           <label class="chk" id="row-lti"><span class="chk-l"><input type="checkbox" id="d_lti" onchange="onOfferPick('lti')"> <span>Лояльный Трейд-ин<span class="chk-sub" id="s_lti"></span></span></span><span class="chk-v" id="v_lti">-0 ₽</span></label>
           <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="onOfferPick('dir')"> <span>Прямая скидка<span class="chk-sub" id="s_dir"></span></span></span><span class="chk-v" id="v_dir">-0 ₽</span></label>
           <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="onOfferPick('sub')"> <span>Субсидия от производителя<span class="chk-sub" id="s_sub"></span></span></span><span class="chk-v" id="v_sub">-0 ₽</span></label>
-          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит<span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
+          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small style="color:var(--acc);">(только при обычном кредите, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
+Скидка при покупке в кредит<span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
           <label class="chk" id="row-kasko"><span class="chk-l"><input type="checkbox" id="d_kasko" onchange="onOfferPick('kasko')"> <span>Компенсация КАСКО / особые категории<span class="chk-sub" id="s_kasko"></span></span></span><span class="chk-v" id="v_kasko">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
@@ -1142,7 +1143,7 @@
       if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
       calc();
     }
-    function setOffer(key, val, comp) {
+        function setOffer(key, val, comp) {
       const row = document.getElementById("row-" + key);
       const chk = document.getElementById("d_" + key);
       const lbl = document.getElementById("v_" + key);
@@ -1152,7 +1153,9 @@
         lbl.innerText = "-" + fmt(val);
         if (sub) {
           const share = Math.max(0, val - (comp || 0));
-          sub.innerText = comp > 0 ? `компенс. ${fmt(comp)} · доля ДЦ ${fmt(share)}` : "";
+          const baseSub = comp > 0 ? `компенс. ${fmt(comp)} · доля ДЦ ${fmt(share)}` : "";
+          const credNote = key === "cred" ? "Только при обычном кредите (не под сниженную ставку)" : "";
+          sub.innerText = [credNote, baseSub].filter(Boolean).join(" · ");
         }
       } else {
         row.style.display = "none";
