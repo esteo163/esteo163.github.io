@@ -159,6 +159,32 @@
     .th-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     body[data-theme="light"] .th-btn.active, body[data-theme="light"] .tab-btn.active, body[data-theme="light"] .btn { color: #ffffff; }
     body[data-theme="light"] .btn-sec { color: var(--mut); }
+    /* === ВКЛАДКА «ИНСТРУКЦИЯ» === */
+    .instr-wrap { max-width: 1080px; margin: 0 auto; }
+    .instr-hero { background: linear-gradient(135deg, rgba(200,164,110,0.18), rgba(200,164,110,0.04)); border: 1px solid var(--brd); border-left: 4px solid var(--acc); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; }
+    .instr-hero h3 { font-size: 20px; color: var(--acc); margin-bottom: 6px; }
+    .instr-hero p { font-size: 13px; color: var(--mut); line-height: 1.5; }
+    body[data-theme="photo"] .instr-hero { backdrop-filter: blur(8px); }
+    .instr-stage { background: var(--card); border: 1px solid var(--brd); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+    body[data-theme="photo"] .instr-stage { backdrop-filter: blur(8px); }
+    .instr-stage-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--brd); }
+    .instr-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--acc); color: #0f1115; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    body[data-theme="light"] .instr-num { color: #ffffff; }
+    .instr-stage-title { font-size: 16px; font-weight: 700; color: var(--txt); }
+    .instr-stage-sub { font-size: 12px; color: var(--mut); margin-top: 2px; }
+    .instr-steps { counter-reset: step; }
+    .instr-step { position: relative; padding: 10px 0 10px 44px; font-size: 14px; line-height: 1.55; color: var(--txt); border-bottom: 1px dashed rgba(148,163,184,0.2); }
+    .instr-step:last-child { border-bottom: none; }
+    .instr-step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--inp); border: 1px solid var(--acc); color: var(--acc); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .instr-step b { color: var(--acc); }
+    .instr-sub { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .instr-sub li { position: relative; padding-left: 16px; font-size: 13px; color: var(--mut); margin-bottom: 3px; }
+    .instr-sub li::before { content: "—"; position: absolute; left: 0; color: var(--acc); }
+    .instr-tip { margin-top: 8px; background: rgba(16,185,129,0.1); border-left: 3px solid var(--ok); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: var(--txt); line-height: 1.5; }
+    .instr-warn { margin-top: 8px; background: rgba(239,68,68,0.1); border-left: 3px solid var(--err); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: var(--txt); line-height: 1.5; }
+    .instr-summary { background: var(--inp); border: 1px solid var(--brd); border-radius: 14px; padding: 18px 20px; }
+    .instr-summary h4 { font-size: 15px; color: var(--acc); margin-bottom: 10px; }
+    .instr-summary .instr-sub li { color: var(--txt); }
   </style>
 </head>
 <!-- === БЛОК 4 из 24 === -->
@@ -188,6 +214,7 @@
           <button class="tab-btn" id="tabNotes" onclick="switchTab('notes')">Записная книжка</button>
           <button class="tab-btn" id="tabCmp" onclick="switchTab('cmp')">Сравнение авто</button>
           <button class="tab-btn" id="tabPrices" onclick="switchTab('prices')">Прайсы авто</button>
+          <button class="tab-btn" id="tabInstr" onclick="switchTab('instr')">Инструкция</button>
         </div>
       </div>
       <button class="out-btn" onclick="doLogout()">Выйти</button>
@@ -380,6 +407,132 @@
         <label>Выберите автомобиль — прайс откроется сразу в новой вкладке</label>
         <select id="priceSel" onchange="openSelectedPrice()"></select>
         <div id="priceContent"></div>
+      </div>
+    </div>
+
+    <div id="viewInstr" style="display:none;">
+      <div class="instr-wrap">
+        <div class="instr-hero">
+          <h3>Пошаговая инструкция: продажа автомобиля</h3>
+          <p>Порядок действий менеджера отдела продаж ESTEO — от подбора автомобиля до оплаты, оформления и выдачи. Порядок подходит и для розничной, и для дистанционной сделки (оплата по QR-коду).</p>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">1</div>
+            <div><div class="instr-stage-title">Подбор автомобиля и сбор документов</div><div class="instr-stage-sub">Клиент в салоне</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">Клиент приходит — <b>подбираем автомобиль</b>: комплектация, объём мотора, цвет, салон, год выпуска.</div>
+            <div class="instr-step">Если машина устраивает — делаем <b>ксерокопию или фото паспорта</b>: основная страница + страница с пропиской.</div>
+            <div class="instr-step">Уточняем у клиента <b>номер телефона и почту</b>, указываем <b>менеджера</b> (себя) в документах.</div>
+            <div class="instr-step">Указываем <b>сумму предоплаты</b>.</div>
+            <div class="instr-step">Отправляем документы или <b>передаём в руки</b> — по ситуации.</div>
+          </div>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">2</div>
+            <div><div class="instr-stage-title">Предоплата и касса</div><div class="instr-stage-sub">Оплата и бронь автомобиля</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">После отправки документов <b>ждём 5–10 минут</b>.</div>
+            <div class="instr-step">Оформитель высылает <b>расчётный счёт</b> либо говорит «Всё готово» — тогда <b>идём с клиентом в кассу</b> с этими документами.</div>
+            <div class="instr-step">Дистанционная оплата: <b>предупреждаем оформителя</b>, чтобы сделал именно <b>QR-код</b>, а не счёт на кассу, и отправляем счёт клиенту.</div>
+            <div class="instr-step">Клиент оплатил — <b>деньги поступают сразу, машина отложена</b> (забронирована).</div>
+          </div>
+          <div class="instr-warn">Без подтверждённой оплаты автомобиль не бронируется.</div>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">3</div>
+            <div><div class="instr-stage-title">Рабочий лист в Автопрестиж / АвтоЦРМ</div><div class="instr-stage-sub">Заполняем CRM полностью</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">Заходим в <b>рабочий лист</b> в программе Автопрестиж АвтоЦРМ. Лист <b>приходит со звонка</b>.</div>
+            <div class="instr-step">Если листа нет (не отправился со звонка) — <b>создаём/подвязываем</b> его. Если есть — <b>подвязываем туда машину</b>.</div>
+            <div class="instr-step"><b>Копируем ссылку</b> из звонка, вставляем в браузер и <b>отрабатываем рабочий лист полностью</b>:
+              <ul class="instr-sub">
+                <li>регион и обращение;</li>
+                <li>сроки покупки;</li>
+                <li>привязка автомобиля;</li>
+                <li>потребность клиента: комплектация, объём мотора, цвет, салон, год;</li>
+                <li>страховка, кредит, трейд-ин.</li>
+              </ul>
+            </div>
+            <div class="instr-step"><b>Запланировать контакт с клиентом</b>: кнопка рядом с «Перенос», на <b>бежевом фоне в правом верхнем углу</b>.</div>
+            <div class="instr-step">Проваливаемся в задачу — <b>прописываем комментарии</b> и <b>назначаем дату задачи</b>.</div>
+            <div class="instr-step">При необходимости <b>перебрасываем задачи на будущий период</b>.</div>
+          </div>
+          <div class="instr-tip">Страховку, кредит и трейд-ин нельзя проставить, пока рабочий лист не отработан полностью.</div>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">4</div>
+            <div><div class="instr-stage-title">Согласование с клиентом и допоборудование</div><div class="instr-stage-sub">Машина уже с предоплатой</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">Дальше идёт <b>коммуникация и согласование с клиентом</b>: определяем, что будет стоять — что <b>в подарок</b>, что <b>оплачивается отдельно</b>.</div>
+            <div class="instr-step">Создаём <b>лист допоборудования</b>:
+              <ul class="instr-sub">
+                <li>ВИН;</li>
+                <li>марка, модель, цвет;</li>
+                <li>допы — что в подарок, что оплачивает клиент;</li>
+                <li>ФИО покупателя и телефон — если он оплачивает (если всё в подарок, указывать не нужно).</li>
+              </ul>
+            </div>
+            <div class="instr-step">Пример: доукомплектация резиной, общая сумма заказ-наряда <b>60 000 ₽</b> — ковры (салон, багажник), сетка, антикор; сумму согласовали с клиентом.</div>
+            <div class="instr-step">Если покупка <b>в кредит</b> — лист оформляется так же.</div>
+            <div class="instr-step">Внизу указываем: <b>«Прошу сегодня установить»</b>.</div>
+            <div class="instr-step">Делаем <b>скриншот</b> → отправляем в <b>Битрикс, группа «ДОП» и «Jetour T1»</b>.</div>
+            <div class="instr-step"><b>Бронируем машину</b> и прикрепляем <b>ВИН</b> (всё в рабочем листе; можно и до листа — через копирование номера).</div>
+          </div>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">5</div>
+            <div><div class="instr-stage-title">Калькулятор и согласование условий</div><div class="instr-stage-sub">Подсчёт сделки и маржи</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">В <b>калькуляторе</b> делаем предварительный подсчёт: салон, трейд-ин, кредит (прямая скидка), лизинг, возмещение.</div>
+            <div class="instr-step">Через <b>«плюс»</b> добавляем доход: если трейд-ин — по какой цене зашла машина, <b>гарантированная маржа</b>.</div>
+            <div class="instr-step">Гарантированную маржу указываем всегда — по умолчанию <b>100 000 ₽</b>. Кто-то закладывает 70 000 ₽ — если сомневаешься, <b>уточни у коллег</b>.</div>
+            <div class="instr-step">Всё посчитали → <b>скриншот</b> → отправляем в группу (<b>Max / Top Sales</b>).</div>
+            <div class="instr-step">Скриншот отправляем <b>Александру Ропу на согласование</b> условий.</div>
+            <div class="instr-step">Не сохраняем и не печатаем — <b>просто закрываем</b> калькулятор.</div>
+          </div>
+        </div>
+
+        <div class="instr-stage">
+          <div class="instr-stage-hdr">
+            <div class="instr-num">6</div>
+            <div><div class="instr-stage-title">Выдача: подготовка автомобиля</div><div class="instr-stage-sub">Машина готова, клиенты приехали</div></div>
+          </div>
+          <div class="instr-steps">
+            <div class="instr-step">Машина готова, клиенты приехали.</div>
+            <div class="instr-step">Если <b>трейд-ин</b> — направляем клиента <b>сначала на трейд-ин, на приём</b> автомобиля.</div>
+            <div class="instr-step"><b>Печать и контроль подготовки</b> автомобиля: мойка, доукомплектация, установка допов по листу.</div>
+            <div class="instr-step">Выдача автомобиля и подписание документов.</div>
+          </div>
+        </div>
+
+        <div class="instr-summary">
+          <h4>Быстрый чек-лист по сделке</h4>
+          <ul class="instr-sub">
+            <li>Подбор авто → копия паспорта (основная страница + прописка) → телефон и почта клиента → менеджер → сумма предоплаты.</li>
+            <li>Документы отправлены → ждём 5–10 минут → счёт готов → идём с клиентом в кассу.</li>
+            <li>Дистанционно: предупредить оформителя про QR, отправить счёт → деньги пришли → машина отложена.</li>
+            <li>Рабочий лист (Автопрестиж / АвтоЦРМ): ссылка со звонка → регион, обращение, сроки, авто, потребность, страховка, кредит, трейд-ин.</li>
+            <li>Планирование контакта: кнопка у «Перенос», бежевый фон в правом верхнем углу → комментарии и дата задачи.</li>
+            <li>Лист допов: ВИН, модель, цвет, допы (подарок/платно), ФИО и телефон → «Прошу сегодня установить» → скриншот в Битрикс (ДОП, Jetour T1) → бронь + ВИН.</li>
+            <li>Калькулятор: салон, трейд-ин, кредит, лизинг, возмещение → «плюс» (доход, гарантированная маржа 100 000 ₽) → скриншот в Max / Top Sales и Александру Ропу.</li>
+            <li>Выдача: трейд-ин (приём) → печать и контроль подготовки → выдача авто.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -1303,10 +1456,9 @@
       const txt = ["Расчёт " + c.brand + ": " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, (selectedBank ? "Программа: " + selectedBank + NL : "") + "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
       navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
-
     /* === БЛОК 13 из 24 === */
     function switchTab(tab) {
-      ["Calc", "Check", "Notes", "Cmp", "Prices"].forEach(k => {
+      ["Calc", "Check", "Notes", "Cmp", "Prices", "Instr"].forEach(k => {
         const key = k.toLowerCase();
         document.getElementById("view" + k).style.display = tab === key ? "block" : "none";
         document.getElementById("tab" + k).classList.toggle("active", tab === key);
@@ -1379,7 +1531,6 @@
       document.querySelectorAll("#viewCheck .body-btns").forEach(w => delete w.dataset.state);
       localStorage.removeItem("esteo_cl_v1");
     }
-
     /* === БЛОК 14 из 24 === */
     function copyChecklist() {
       const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
@@ -1534,7 +1685,6 @@
       if (wrap && !wrap.contains(e.target)) closeDtPicker();
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDtPicker(); });
-
     /* === БЛОК 16 из 24 === */
     function getNotes() { try { return JSON.parse(localStorage.getItem("esteo_notes_v1") || "[]"); } catch (e) { return []; } }
     function setNotes(arr) { localStorage.setItem("esteo_notes_v1", JSON.stringify(arr)); }
@@ -1829,260 +1979,3 @@
       pushNote("delete", delId, null);
       newNote();
     }
-    /* === БЛОК 18 из 24 === */
-    const CMP_OUR = [
-      { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
-      { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
-      { name: "ESTEO EXLANTIX ET8 · Топ", price: 7690000, deal: 6790000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный", pros: "6 мест с капитанскими креслами, экран 30\" + 17,3\" потолочный, 23 дин." },
-      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, deal: 5670000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный", pros: "Запас хода 1231 км, 4,6 с до 100, 6-поршневые суппорты, 23 дин." },
-      { name: "ESTEO EXLANTIX ET · ТОП (2026)", price: 6990000, deal: 5840000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный", pros: "Пневма IAS (до 227 мм), массаж 4 кресел, W-HUD 21\", доводчики" },
-      { name: "ESTEO V27 · Премиум", price: 5920000, deal: 4840000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный", pros: "Багажник 715–1818 л, налог со 152 л.с., V2L до 6 кВт, Pioneer 15 дин." },
-      { name: "Jetour X90+ · Премиум (2.0T 8AT AWD)", price: 4199000, deal: 3899000, len: 4858, wid: 1925, hgt: 1795, base: 2850, clr: 210, mass: 1905, trunk: 486, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "7 мест, 8AT, клиренс 210 мм, обзор 540°, Sony 8 дин." },
-      { name: "Jetour X70+ · Комфорт (1.6T 7DCT 2WD)", price: 3099000, deal: 2549000, len: 4724, wid: 1900, hgt: 1720, base: 2720, clr: 204, mass: 1662, trunk: 438, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 190, hp30: "—", tq: 275, bat: 0, acc: 11.7, range: 0, fuel: 7.9, tank: 57, drv: "Передний", pros: "Клиренс 204 мм, панорама, вентиляция и память кресла водителя" },
-      { name: "Jetour Dashing · Комфорт (1.5T 6DCT 2WD)", price: 2709900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Доступная цена, зарядка 50 Вт, вентиляция передних кресел" },
-      { name: "Jetour T2 · Престиж (2.0T 7DCT AWD)", price: 4449000, deal: 3879000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1915, trunk: 580, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.7, range: 0, fuel: 9.3, tank: 70, drv: "Полный", pros: "Привод XWD с блокировкой, брод 700 мм, Sony 12 дин." },
-      { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
-      { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
-      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." },
-      { name: "Votour V5 · Комфорт (1.5T 6DCT 2WD)", price: 2649900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "До 490 000 ₽ выгоды, экран 12,8\", зарядка 50 Вт, зимний пакет" },
-      { name: "Votour V5 · Престиж (1.5T 6DCT 2WD)", price: 2869900, deal: 2479900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1628, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Обзор 360°, 8 дин. Sony, вентиляция кресел, контроль слепых зон" },
-      { name: "Votour V6 · Престиж 2WD (1.5T 6DCT)", price: 2999000, deal: 2699000, len: 4616, wid: 1910, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Панорама, обзор 360°, Sony 8 дин., вентиляция и электропривод кресел" },
-      { name: "Votour V6 · Престиж AWD (1.6T 8AT)", price: 3299900, deal: 2899900, len: 4616, wid: 1910, hgt: 1690, base: 2720, clr: 190, mass: 1735, trunk: 486, eng: "1.6T бензин (8AT)", cc: 1598, hp: 186, hp30: "—", tq: 275, bat: 0, acc: 9.3, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "Классический 8AT + 4WD, двойные стёкла, экран 15,6\", 2-зонный климат" }
-    ];
-    /* === БЛОК 19 из 24 === */
-    const CMP_RIVALS = [
-      { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, deal: 3590000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Классический 8AT, обзор 540°, экран пассажира, 14 дин. BOYA" },
-      { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, deal: 3890000, len: 4775, wid: 1890, hgt: 1725, base: 2800, clr: 200, mass: 1885, trunk: 470, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.2, range: 0, fuel: 9.2, tank: 55, drv: "Полный", pros: "Кожа Nappa, массаж, оттоманка, автопарковка APA, 21 дин. BOYA" },
-      { name: "ESTEO EXLANTIX ET8 · Топ", price: 7690000, deal: 6790000, len: 5205, wid: 1998, hgt: 1800, base: 3120, clr: 200, mass: 2720, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 5.4, range: 1100, fuel: 7.02, tank: 67, drv: "Полный", pros: "6 мест с капитанскими креслами, экран 30\" + 17,3\" потолочный, 23 дин." },
-      { name: "ESTEO EXLANTIX ES · 2025", price: 6170000, deal: 5670000, len: 4945, wid: 1978, hgt: 1474, base: 3000, clr: 135, mass: 2354, trunk: 396, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.6, range: 1231, fuel: 6.4, tank: 67, drv: "Полный", pros: "Запас хода 1231 км, 4,6 с до 100, 6-поршневые суппорты, 23 дин." },
-      { name: "ESTEO EXLANTIX ET · ТОП (2026)", price: 6990000, deal: 5840000, len: 4980, wid: 1975, hgt: 1698, base: 3000, clr: 227, mass: 2542, trunk: 546, eng: "Гибрид (REEV)", cc: 1499, hp: 469, hp30: "190 л.с.", tq: 634, bat: 40, acc: 4.8, range: 1180, fuel: 6.4, tank: 67, drv: "Полный", pros: "Пневма IAS (до 227 мм), массаж 4 кресел, W-HUD 21\", доводчики" },
-      { name: "ESTEO V27 · Премиум", price: 5920000, deal: 4840000, len: 5045, wid: 1976, hgt: 1894, base: 2900, clr: 220, mass: 2408, trunk: 715, eng: "Последовательный гибрид", cc: 1498, hp: 456, hp30: "152 л.с.", tq: 505, bat: 34.31, acc: 5.9, range: 890, fuel: 7.2, tank: 60, drv: "Полный", pros: "Багажник 715–1818 л, налог со 152 л.с., V2L до 6 кВт, Pioneer 15 дин." },
-      { name: "Jetour X90+ · Премиум (2.0T 8AT AWD)", price: 4199000, deal: 3899000, len: 4858, wid: 1925, hgt: 1795, base: 2850, clr: 210, mass: 1905, trunk: 486, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "7 мест, 8AT, клиренс 210 мм, обзор 540°, Sony 8 дин." },
-      { name: "Jetour X70+ · Комфорт (1.6T 7DCT 2WD)", price: 3099000, deal: 2549000, len: 4724, wid: 1900, hgt: 1720, base: 2720, clr: 204, mass: 1662, trunk: 438, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 190, hp30: "—", tq: 275, bat: 0, acc: 11.7, range: 0, fuel: 7.9, tank: 57, drv: "Передний", pros: "Клиренс 204 мм, панорама, вентиляция и память кресла водителя" },
-      { name: "Jetour Dashing · Комфорт (1.5T 6DCT 2WD)", price: 2709900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "Доступная цена, зарядка 50 Вт, вентиляция передних кресел" },
-      { name: "Jetour T2 · Премиум (2.0T 8AT AWD)", price: 4649000, deal: 3989000, len: 4785, wid: 2006, hgt: 1880, base: 2800, clr: 220, mass: 1962, trunk: 580, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.9, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "Классический 8AT + XWD, брод 700 мм, массаж, розетка 220 В" },
-      { name: "Jetour T1 · Престиж (2.0T 8AT AWD)", price: 3999900, deal: 3599900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 220, mass: 1862, trunk: 574, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 8.6, range: 0, fuel: 9.7, tank: 70, drv: "Полный", pros: "8AT + XWD, брод 600 мм, экран 15,6\", клиренс 220 мм" },
-      { name: "Jetour T1 Гибрид (i-DM) · Премиум", price: 4699900, deal: 4499900, len: 4705, wid: 1967, hgt: 1843, base: 2800, clr: 200, mass: 2075, trunk: 574, eng: "Гибрид (PHEV)", cc: 1499, hp: 346.7, hp30: "237,9 л.с.", tq: 525, bat: 26.7, acc: 8.6, range: 1400, fuel: 5.2, tank: 70, drv: "Передний", pros: "Запас хода до 1400 км, до 145 км на электротяге, Sony 9 дин." },
-      { name: "Votour V5 · Комфорт (1.5T 6DCT 2WD)", price: 2649900, deal: 2159900, len: 4590, wid: 1900, hgt: 1685, base: 2720, clr: 190, mass: 1588, trunk: 486, eng: "1.5T бензин (6DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 11.7, range: 0, fuel: 8.0, tank: 57, drv: "Передний", pros: "До 490 000 ₽ выгоды, экран 12,8\", зарядка 50 Вт, зимний пакет" },
-      { name: "Votour V6 · Престиж AWD (1.6T 8AT)", price: 3299900, deal: 2899900, len: 4616, wid: 1910, hgt: 1690, base: 2720, clr: 190, mass: 1735, trunk: 486, eng: "1.6T бензин (8AT)", cc: 1598, hp: 186, hp30: "—", tq: 275, bat: 0, acc: 9.3, range: 0, fuel: 8.9, tank: 57, drv: "Полный", pros: "Классический 8AT + 4WD, двойные стёкла, экран 15,6\", 2-зонный климат" },
-
-      /* === БЛОК 20 из 24 === */
-      { name: "HAVAL H9 · Премиум (2.0T 8AT AWD)", price: 4799000, deal: 0, len: 4950, wid: 1976, hgt: 1930, base: 2850, clr: 224, mass: 2470, trunk: 791, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 80, drv: "Полный", pros: "Рамный 7-местный, понижайка, блокировка заднего диффа, бак 80 л" },
-      { name: "HAVAL H7 · Премиум (2.0T 7DCT AWD)", price: 3999000, deal: 3799000, len: 4705, wid: 1908, hgt: 1780, base: 2810, clr: 200, mass: 1895, trunk: 483, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.0, tank: 60, drv: "Полный", pros: "Блокировка заднего диффа, Яндекс Авто, обзор 540°" },
-      { name: "HAVAL H5 · Оптимум (2.0T 8AT AWD)", price: 4049000, deal: 0, len: 5190, wid: 1905, hgt: 1835, base: 3140, clr: 200, mass: 2240, trunk: 1240, eng: "2.0T бензин (8AT)", cc: 1967, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 9.8, tank: 80, drv: "Полный", pros: "Длина 5,19 м, багажник 1240–2116 л, рама, Part-time + понижайка" },
-      { name: "HAVAL H3 · Оптимум (1.5T 7DCT AWD)", price: 3099000, deal: 2899000, len: 4520, wid: 1875, hgt: 1745, base: 2710, clr: 196, mass: 1645, trunk: 493, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 177, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 8.2, tank: 55, drv: "Полный", pros: "Компактный 4WD, Яндекс Авто, полный зимний пакет" },
-      { name: "GWM POER · Оптимум (2.0T 8AT AWD)", price: 3699000, deal: 0, len: 5416, wid: 1947, hgt: 1884, base: 3230, clr: 232, mass: 2140, trunk: 0, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 10.6, tank: 78, drv: "Полный", pros: "Рамный пикап, г/п 975 кг, клиренс 232 мм, понижайка и блокировка" },
-      { name: "HAVAL F7x · Премиум (2.0T 7DCT AWD)", price: 3799000, deal: 0, len: 4780, wid: 1890, hgt: 1707, base: 2800, clr: 191, mass: 1795, trunk: 376, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 231, hp30: "—", tq: 380, bat: 0, acc: 7.8, range: 0, fuel: 8.5, tank: 60, drv: "Полный", pros: "Кросс-купе 231 л.с., 7,8 с до 100, антихром, Яндекс Авто" },
-      { name: "HAVAL F7 · Премиум (2.0T 7DCT AWD)", price: 3599000, deal: 0, len: 4780, wid: 1890, hgt: 1707, base: 2800, clr: 191, mass: 1795, trunk: 376, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 8.7, range: 0, fuel: 8.5, tank: 60, drv: "Полный", pros: "Яндекс Авто + VK Видео, обзор 540°, экран 14,6\"" },
-      { name: "HAVAL Dargo · Оптимум (2.0T 7DCT AWD)", price: 3499000, deal: 0, len: 4620, wid: 1890, hgt: 1780, base: 2738, clr: 200, mass: 1775, trunk: 371, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 200, hp30: "—", tq: 380, bat: 0, acc: 0, range: 0, fuel: 8.8, tank: 60, drv: "Полный", pros: "8 режимов движения, клиренс 200 мм, обзор 540°" },
-      { name: "HAVAL Jolion · Премиум (1.5T 7DCT AWD)", price: 2849000, deal: 0, len: 4472, wid: 1874, hgt: 1581, base: 2700, clr: 190, mass: 1505, trunk: 337, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 150, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 7.6, tank: 55, drv: "Полный", pros: "Небольшая масса, 4WD, проекция и круговой обзор 360°" },
-      { name: "HAVAL M6 · Оптимум (1.5T 7DCT 2WD)", price: 2349000, deal: 0, len: 4664, wid: 1830, hgt: 1729, base: 2680, clr: 170, mass: 1565, trunk: 808, eng: "1.5T бензин (7DCT)", cc: 1497, hp: 143, hp30: "—", tq: 202, bat: 0, acc: 12.7, range: 0, fuel: 8.3, tank: 55, drv: "Передний", pros: "Низкая цена, огромный багажник 808–1700 л, АИ-92" },
-
-      /* === БЛОК 21 из 24 === */
-      { name: "Geely Preface · Люкс (2.0T 7DCT 2WD)", price: 3329990, deal: 3079990, len: 4825, wid: 1880, hgt: 1469, base: 2800, clr: 136, mass: 1610, trunk: 500, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 150, hp30: "—", tq: 325, bat: 0, acc: 9.5, range: 0, fuel: 7.1, tank: 49, drv: "Передний", pros: "Бизнес-седан, налог со 150 л.с., 325 Нм, расход 7,1 л" },
-      { name: "Geely Monjaro · Люкс (2.0T 8AT AWD)", price: 4599990, deal: 4409990, len: 4770, wid: 1895, hgt: 1689, base: 2845, clr: 210, mass: 1845, trunk: 562, eng: "2.0T бензин (8AT)", cc: 1969, hp: 238, hp30: "—", tq: 350, bat: 0, acc: 7.7, range: 0, fuel: 8.5, tank: 62, drv: "Полный", pros: "8AT, 7,7 с до 100, 3 экрана по 12,3\", 3-зонный климат" },
-      { name: "Geely Okavango · Люкс (2.0T 7DCT 2WD)", price: 3864990, deal: 3514990, len: 4860, wid: 1910, hgt: 1770, base: 2825, clr: 184, mass: 1780, trunk: 628, eng: "2.0T бензин (7DCT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 9.6, range: 0, fuel: 7.7, tank: 60, drv: "Передний", pros: "7 раздельных кресел (2+3+2), багажник до 2360 л" },
-      { name: "Geely Atlas · Люкс (2.0T 8AT AWD)", price: 3909990, deal: 3819990, len: 4670, wid: 1900, hgt: 1705, base: 2777, clr: 215, mass: 1800, trunk: 650, eng: "2.0T бензин (8AT)", cc: 1969, hp: 200, hp30: "—", tq: 325, bat: 0, acc: 8.2, range: 0, fuel: 8.3, tank: 54, drv: "Полный", pros: "8AT, клиренс 215 мм, багажник 650 л, экран 13,2\"" },
-      { name: "Geely Cityray · Люкс (1.5T 7DCT 2WD)", price: 3204990, deal: 2804990, len: 4510, wid: 1865, hgt: 1650, base: 2701, clr: 185, mass: 1545, trunk: 571, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 147, hp30: "—", tq: 270, bat: 0, acc: 8.9, range: 0, fuel: 6.5, tank: 51, drv: "Передний", pros: "Расход 6,5 л, багажник 571 л, 8,9 с до 100" },
-      { name: "Geely Coolray · Спорт (1.5T 7DCT 2WD)", price: 2774990, deal: 2624990, len: 4380, wid: 1810, hgt: 1615, base: 2600, clr: 182, mass: 1445, trunk: 330, eng: "1.5T бензин (7DCT)", cc: 1499, hp: 147, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 6.5, tank: 45, drv: "Передний", pros: "Маневренный городской кроссовер, экран 14,6\", 4 патрубка" },
-      { name: "Geely EX5 · Про (Электро 2WD)", price: 4299990, deal: 4099990, len: 4615, wid: 1901, hgt: 1670, base: 2750, clr: 173, mass: 1790, trunk: 461, eng: "Электро", cc: 0, hp: 218, hp30: "95 л.с.", tq: 320, bat: 60.2, acc: 6.9, range: 430, fuel: 0, tank: 0, drv: "Передний", pros: "Батарея LFP 60,2 кВт·ч, 6,9 с до 100, зарядка 30–80% за 20 мин" },
-      { name: "Geely EX5 Гибрид · EM-i Макс (AWD)", price: 4449990, deal: 4149990, len: 4740, wid: 1905, hgt: 1685, base: 2755, clr: 172, mass: 1985, trunk: 456, eng: "Гибрид (PHEV)", cc: 1499, hp: 327, hp30: "187 л.с.", tq: 412, bat: 29.8, acc: 6.3, range: 1160, fuel: 4.7, tank: 60, drv: "Полный", pros: "Расход 4,7 л, 160 км на электротяге, V2L/V2V, Flyme 16 дин." },
-      { name: "Geely EX2 · Про (Электро RWD)", price: 2999990, deal: 2699990, len: 4135, wid: 1805, hgt: 1580, base: 2650, clr: 160, mass: 1375, trunk: 375, eng: "Электро", cc: 0, hp: 116, hp30: "41 л.с.", tq: 150, bat: 39.4, acc: 10.2, range: 395, fuel: 0, tank: 0, drv: "Задний", pros: "Задний привод, передний багажник 70 л, V2L, налог с 41 л.с." },
-
-      /* === БЛОК 22 из 24 === */
-      { name: "TENET A8 · Ультра (2.0T 8AT 2WD)", price: 3499000, deal: 3399000, len: 4757, wid: 1832, hgt: 1469, base: 2770, clr: 145, mass: 1615, trunk: 434, eng: "2.0T бензин (8AT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 9.0, range: 0, fuel: 8.5, tank: 55, drv: "Передний", pros: "Седан 2.0T 8AT, 375 Нм, экран 15\", 12 динамиков" },
-      { name: "TENET T9 · Прайм 5 мест (2.0T 8AT AWD)", price: 3949000, deal: 3749000, len: 4810, wid: 1925, hgt: 1741, base: 2800, clr: 220, mass: 1895, trunk: 402, eng: "2.0T бензин (8AT)", cc: 1998, hp: 245, hp30: "—", tq: 375, bat: 0, acc: 9.3, range: 0, fuel: 9.4, tank: 65, drv: "Полный", pros: "245 л.с. на АИ-92, 8AT, клиренс 220 мм, багажник до 2065 л" },
-      { name: "TENET T8 · Прайм (2.0T 7DCT AWD)", price: 3630000, deal: 3480000, len: 4725, wid: 1860, hgt: 1705, base: 2710, clr: 196, mass: 1864, trunk: 889, eng: "2.0T бензин (7DCT)", cc: 1998, hp: 197, hp30: "—", tq: 375, bat: 0, acc: 8.4, range: 0, fuel: 8.8, tank: 57, drv: "Полный", pros: "7 мест, 8,4 с до 100, АИ-92, полный пакет ADAS" },
-      { name: "TENET T7 · Прайм (1.6T 7DCT AWD)", price: 3210000, deal: 3010000, len: 4553, wid: 1862, hgt: 1696, base: 2670, clr: 197, mass: 1643, trunk: 475, eng: "1.6T бензин (7DCT)", cc: 1598, hp: 150, hp30: "—", tq: 275, bat: 0, acc: 9.8, range: 0, fuel: 7.9, tank: 57, drv: "Полный", pros: "4WD, АИ-92, 150 л.с., обзор 540°, зарядка 50 Вт" },
-      { name: "TENET T4L · Прайм (1.5T 7DCT AWD)", price: 2670000, deal: 2670000, len: 4506, wid: 1828, hgt: 1701, base: 2650, clr: 197, mass: 1620, trunk: 475, eng: "1.5T бензин (7DCT)", cc: 1498, hp: 147, hp30: "—", tq: 210, bat: 0, acc: 12.0, range: 0, fuel: 8.8, tank: 57, drv: "Полный", pros: "Доступный 4WD на АИ-92, обзор 360°, 2-зонный климат" },
-      { name: "Tenet Plus L6 · Ультра AWD (1.5T 7DCT)", price: 3290000, deal: 3190000, len: 4554, wid: 1852, hgt: 1681, base: 2700, clr: 187, mass: 1665, trunk: 506, eng: "1.5T GDI бензин (7DCT)", cc: 1499, hp: 150, hp30: "—", tq: 270, bat: 0, acc: 0, range: 0, fuel: 0, tank: 57, drv: "Полный", pros: "Чип Qualcomm 8155, Sony 8 дин., обзор 540°, полный ADAS" },
-      { name: "Tenet Plus L4 · Элегант (1.5T 6DCT 2WD)", price: 2690000, deal: 2540000, len: 4505, wid: 1820, hgt: 1635, base: 2700, clr: 166, mass: 1355, trunk: 458, eng: "1.5T бензин (6DCT)", cc: 1499, hp: 147, hp30: "—", tq: 225, bat: 0, acc: 0, range: 0, fuel: 7.0, tank: 0, drv: "Передний", pros: "Экран 13,2\" 2K, обзор 540°, зарядка 50 Вт, АИ-92" },
-      { name: "Evolute i-SPACE 4x4 (Гибрид AWD)", price: 3890000, deal: 2859000, len: 4760, wid: 1865, hgt: 1710, base: 2785, clr: 180, mass: 0, trunk: 0, eng: "Гибрид (PHEV)", cc: 0, hp: 367, hp30: "159 л.с.", tq: 470, bat: 25.1, acc: 7.1, range: 1000, fuel: 5.6, tank: 50, drv: "Полный", pros: "Господдержка, 4WD, налог со 159 л.с., зарядка DC за 20 мин, V2L 3,3 кВт" },
-      { name: "Evolute i-SPACE · 5 мест (Гибрид 2WD)", price: 3585000, deal: 2599000, len: 4760, wid: 1865, hgt: 1710, base: 2785, clr: 180, mass: 0, trunk: 0, eng: "Гибрид (PHEV)", cc: 0, hp: 218, hp30: "95 л.с.", tq: 330, bat: 25.1, acc: 7.8, range: 1250, fuel: 5.6, tank: 60, drv: "Передний", pros: "Господдержка, налог с 95 л.с., 165 км на электротяге, 13 динамиков" },
-      { name: "Evolute i-SPACE · 7 мест (Гибрид 2WD)", price: 3685000, deal: 2699000, len: 4760, wid: 1865, hgt: 1710, base: 2785, clr: 180, mass: 0, trunk: 0, eng: "Гибрид (PHEV)", cc: 0, hp: 218, hp30: "95 л.с.", tq: 330, bat: 25.1, acc: 7.8, range: 1250, fuel: 5.6, tank: 60, drv: "Передний", pros: "7 мест с господдержкой, налог с 95 л.с., запас хода до 1250 км" },
-      { name: "Evolute i-SKY · Стандарт (Электро 2WD)", price: 3515000, deal: 2950000, len: 4685, wid: 1900, hgt: 1613, base: 2775, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 218, hp30: "—", tq: 310, bat: 62, acc: 8.0, range: 424, fuel: 0, tank: 0, drv: "Передний", pros: "Господдержка, LFP 62 кВт·ч, быстрая зарядка 28 мин, V2L 3,3 кВт" },
-      { name: "Evolute i-JOY · Бизнес (Электро 2WD)", price: 3124000, deal: 2199000, len: 4306, wid: 1868, hgt: 1654, base: 2715, clr: 180, mass: 0, trunk: 0, eng: "Электро", cc: 0, hp: 163, hp30: "—", tq: 290, bat: 51.87, acc: 8.0, range: 386, fuel: 0, tank: 0, drv: "Передний", pros: "Цена с господдержкой от 2,2 млн, зарядка 30–80% за 18 мин, V2L" },
-
-      /* === БЛОК 23 из 24 === */
-      { name: "Voyah Dream · 7 мест (Гибрид AWD)", price: 0, deal: 0, len: 5315, wid: 1985, hgt: 1800, base: 3200, clr: 0, mass: 2665, trunk: 0, eng: "Гибрид (PHEV)", cc: 1497, hp: 422, hp30: "170 л.с.", tq: 620, bat: 43, acc: 5.9, range: 915, fuel: 6.9, tank: 51, drv: "Полный", pros: "7-местный минивэн 2+2+3, пневмоподвеска, 185 км на электротяге, 3 экрана" },
-      { name: "Voyah Passion (Последовательный гибрид AWD)", price: 0, deal: 0, len: 5088, wid: 1970, hgt: 1505, base: 3000, clr: 0, mass: 2320, trunk: 410, eng: "Последовательный гибрид", cc: 0, hp: 394, hp30: "170 л.с.", tq: 590, bat: 43, acc: 5.9, range: 1000, fuel: 6.3, tank: 51, drv: "Полный", pros: "Представительский седан, пневма (65 мм), 200 км на электротяге, массаж" },
-      { name: "Voyah Taishan · 5 мест (Гибрид AWD)", price: 0, deal: 0, len: 5230, wid: 2025, hgt: 1817, base: 3120, clr: 0, mass: 2897, trunk: 1148, eng: "Последовательный гибрид", cc: 1497, hp: 517, hp30: "197 л.с.", tq: 695, bat: 62.5, acc: 5.7, range: 1120, fuel: 6.9, tank: 65, drv: "Полный", pros: "800 В, зарядка 20–80% за 12 мин, 3-камерная пневма, поворотная ось, 29 дин." },
-      { name: "Voyah Taishan · 6 мест (Гибрид AWD)", price: 0, deal: 0, len: 5230, wid: 2025, hgt: 1817, base: 3120, clr: 0, mass: 2956, trunk: 305, eng: "Последовательный гибрид", cc: 1497, hp: 517, hp30: "197 л.с.", tq: 695, bat: 62.5, acc: 5.7, range: 1120, fuel: 6.9, tank: 65, drv: "Полный", pros: "6 мест 2+2+2, 800 В (12 мин), 3-камерная пневма, шумоподавление, 32 дин." },
-      { name: "Voyah Free · Спорт+ (Гибрид AWD)", price: 0, deal: 0, len: 4905, wid: 1950, hgt: 1645, base: 2960, clr: 0, mass: 2365, trunk: 560, eng: "Гибрид (REEV)", cc: 1499, hp: 510, hp30: "224 л.с.", tq: 690, bat: 43, acc: 4.8, range: 1020, fuel: 6.9, tank: 56, drv: "Полный", pros: "510 л.с., 4,8 с до 100, пневма (100 мм), подъёмная панель с 3 экранами" },
-      { name: "WEY V9X (2026, Гибрид AWD)", price: 9699000, deal: 9349000, len: 5299, wid: 2025, hgt: 1825, base: 3150, clr: 188, mass: 2814, trunk: 244, eng: "Параллельный гибрид (PHEV)", cc: 1998, hp: 598, hp30: "399 л.с.", tq: 862, bat: 53.6, acc: 4.9, range: 0, fuel: 5.7, tank: 70, drv: "Полный", pros: "6 мест, подруливание задней оси, пневма, V2L 6 кВт, 31 дин., доводчики" },
-      { name: "WEY 80 · Премиум 7 мест (2025, Гибрид)", price: 7199000, deal: 6749000, len: 5045, wid: 1960, hgt: 1900, base: 3085, clr: 155, mass: 2850, trunk: 0, eng: "Гибрид (PHEV)", cc: 1499, hp: 487, hp30: "152 л.с.", tq: 762, bat: 37.96, acc: 5.7, range: 800, fuel: 1.3, tank: 58, drv: "Полный", pros: "7-местный бизнес-минивэн, налог со 152 л.с., АИ-92, Zero Gravity" },
-      { name: "WEY 80 · Премиум Лаундж 6 мест (2026)", price: 8799000, deal: 8299000, len: 5405, wid: 1960, hgt: 1890, base: 3275, clr: 155, mass: 2960, trunk: 0, eng: "Гибрид (PHEV)", cc: 1499, hp: 487, hp30: "152 л.с.", tq: 762, bat: 44.28, acc: 5.9, range: 800, fuel: 1.2, tank: 58, drv: "Полный", pros: "Длина 5,4 м, потолок Звёздное небо, 20 дин., авиа-кресла с массажем" },
-      { name: "WEY 07 · Премиум 6 мест (2025, Гибрид)", price: 7199000, deal: 6899000, len: 5156, wid: 1980, hgt: 1805, base: 3050, clr: 180, mass: 2685, trunk: 0, eng: "Гибрид (PHEV)", cc: 1499, hp: 517, hp30: "150 л.с.", tq: 930, bat: 42.5, acc: 4.9, range: 1140, fuel: 0.7, tank: 79, drv: "Полный", pros: "930 Нм, 4,9 с до 100, налог со 150 л.с., HUD 25\", Nappa, АИ-92" },
-      { name: "TANK 700 · Премиум (3.0T V6, 2026)", price: 11499000, deal: 10999000, len: 5090, wid: 2061, hgt: 1952, base: 3000, clr: 255, mass: 2814, trunk: 490, eng: "3.0T V6 мягкий гибрид (9AT)", cc: 2993, hp: 354, hp30: "354 л.с.", tq: 560, bat: 0.35, acc: 8.8, range: 0, fuel: 12.5, tank: 100, drv: "Полный", pros: "Рама, пневма (клиренс 255 мм), брод 900 мм, бак 100 л, лазерные фары" },
-      { name: "TANK 700 · E1 (3.0T V6 PHEV)", price: 13099000, deal: 12599000, len: 5110, wid: 2122, hgt: 1986, base: 3000, clr: 245, mass: 3190, trunk: 392, eng: "3.0T V6 параллельный гибрид", cc: 2993, hp: 517, hp30: "422 л.с.", tq: 800, bat: 37.1, acc: 5.9, range: 0, fuel: 10.6, tank: 85, drv: "Полный", pros: "800 Нм, 5,9 с до 100, пневма, карбон-пакет, V2L 3,3 кВт" },
-      { name: "TANK 500 · Сити Премиум (2.0T HEV, 2026)", price: 7199000, deal: 6399000, len: 4886, wid: 1934, hgt: 1905, base: 2850, clr: 224, mass: 2680, trunk: 98, eng: "2.0T гибрид HEV (9AT)", cc: 1998, hp: 299, hp30: "299 л.с.", tq: 616, bat: 1.75, acc: 7.9, range: 0, fuel: 8.5, tank: 80, drv: "Полный", pros: "Рамный 7 мест, 3 блокировки, брод 800 мм, АИ-92, массаж" },
-      { name: "TANK 500 · Техно Премиум (2.0T PHEV, 2026)", price: 7699000, deal: 7199000, len: 5078, wid: 1934, hgt: 1905, base: 2850, clr: 224, mass: 2895, trunk: 445, eng: "2.0T подзаряжаемый гибрид", cc: 1998, hp: 394, hp30: "299 л.с.", tq: 750, bat: 37.1, acc: 6.9, range: 0, fuel: 8.4, tank: 70, drv: "Полный", pros: "750 Нм, 115 км на электротяге (NEDC), 3 блокировки, V2L 3,3 кВт" },
-      { name: "TANK 400 · Премиум (2.0T 9AT, 2026)", price: 6299000, deal: 5599000, len: 4985, wid: 1960, hgt: 1905, base: 2850, clr: 235, mass: 2435, trunk: 566, eng: "2.0T бензин (9AT)", cc: 1998, hp: 245, hp30: "245 л.с.", tq: 380, bat: 0, acc: 9.7, range: 0, fuel: 10.2, tank: 80, drv: "Полный", pros: "Рама, клиренс 235 мм, брод 800 мм, 3 блокировки, АИ-92" },
-      { name: "TANK 400 · Техно Премиум (2.0T PHEV, 2026)", price: 6999000, deal: 6549000, len: 4985, wid: 1960, hgt: 1900, base: 2850, clr: 224, mass: 2865, trunk: 566, eng: "2.0T подзаряжаемый гибрид", cc: 1998, hp: 394, hp30: "299 л.с.", tq: 750, bat: 37.1, acc: 6.8, range: 0, fuel: 8.4, tank: 70, drv: "Полный", pros: "750 Нм, 6,8 с до 100, 110 км на электротяге, V2L 3,3 кВт" },
-      { name: "TANK 300 · Драйв (2.0T 8AT, 2026)", price: 4499000, deal: 4099000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Рама, Part-Time + понижайка, Tank Turn, брод 700 мм, АИ-92" },
-      { name: "TANK 300 · Сити Премиум (2.0T 8AT, 2026)", price: 5249000, deal: 4849000, len: 4760, wid: 1930, hgt: 1903, base: 2750, clr: 224, mass: 2230, trunk: 400, eng: "2.0T бензин (8AT)", cc: 1967, hp: 218, hp30: "218 л.с.", tq: 380, bat: 0, acc: 10.6, range: 0, fuel: 10.7, tank: 80, drv: "Полный", pros: "Torque-On-Demand + 2 блокировки, кожа Nappa, вентиляция, АИ-92" }
-    ];
-
-    /* === БЛОК 24 из 24 === */
-    const CMP_ROWS = [
-      { k: "price", l: "Цена (РРЦ / МЦП)", u: "₽", dir: "low" },
-      { k: "deal", l: "Цена с учётом выгод", u: "₽", dir: "low" },
-      { k: "len", l: "Длина", u: "мм", dir: "high" },
-      { k: "wid", l: "Ширина", u: "мм", dir: "high" },
-      { k: "hgt", l: "Высота", u: "мм", dir: "high" },
-      { k: "base", l: "Колёсная база", u: "мм", dir: "high" },
-      { k: "clr", l: "Дорожный просвет", u: "мм", dir: "high" },
-      { k: "mass", l: "Снаряжённая масса", u: "кг", dir: "low" },
-      { k: "trunk", l: "Объём багажника (5 мест)", u: "л", dir: "high" },
-      { k: "eng", l: "Тип силовой установки", u: "", dir: "txt" },
-      { k: "cc", l: "Объём ДВС", u: "см³", dir: "high" },
-      { k: "hp", l: "Пиковая мощность", u: "л.с.", dir: "high" },
-      { k: "hp30", l: "30-мин. мощность (налог.)", u: "", dir: "txt" },
-      { k: "tq", l: "Крутящий момент", u: "Нм", dir: "high" },
-      { k: "bat", l: "Ёмкость батареи", u: "кВт·ч", dir: "high" },
-      { k: "acc", l: "Разгон 0–100 км/ч", u: "с", dir: "low" },
-      { k: "range", l: "Запас хода", u: "км", dir: "high" },
-      { k: "fuel", l: "Расход (смешанный)", u: "л/100км", dir: "low" },
-      { k: "tank", l: "Объём топливного бака", u: "л", dir: "high" },
-      { k: "drv", l: "Привод", u: "", dir: "txt" },
-      { k: "pros", l: "Преимущества", u: "", dir: "txt" }
-    ];
-    const PRICE_FILES = [
-      { title: "ESTEO MX", file: "prices/price-mx.pdf" },
-      { title: "ESTEO EXLANTIX ET", file: "prices/price-et.pdf" },
-      { title: "ESTEO EXLANTIX ET8", file: "prices/GTLEoH__prajs-list-exlantix-et8-web.pdf" },
-      { title: "ESTEO EXLANTIX ES", file: "prices/JJtIQn__prajs-list-esteo-exlantix-es-web.pdf" },
-      { title: "ESTEO V27", file: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
-      { title: "Votour V5", file: "prices/price-v5.pdf" },
-      { title: "Votour V6", file: "prices/price-v6.pdf" },
-      { title: "Jetour Dashing (2026)", file: "prices/dashing-pricelist-2026.pdf" },
-      { title: "Jetour T1", file: "prices/t1-pricelist.pdf" },
-      { title: "Jetour T1 Гибрид", file: "prices/t1-hybrid-price.pdf" },
-      { title: "Jetour T2 (2026)", file: "prices/t2-pricelist-2026.pdf" },
-      { title: "Jetour X70 Plus (2026)", file: "prices/x70-plus-pricelist-2026.pdf" },
-      { title: "Jetour X90 Plus (2026)", file: "prices/x90-plus-pricelist-2026.pdf" },
-      { title: "Geely Atlas (01.12.26)", file: "prices/Atlas_pricelist 011226.pdf" },
-      { title: "Geely Cityray (01.12.26)", file: "prices/Cityray_pricelist 011226.pdf" },
-      { title: "Geely Coolray (01.12.26)", file: "prices/Coolray Pricelist 011226.pdf" },
-      { title: "Geely EX2 (17.12.26)", file: "prices/Geely EX2 pricelist 17-12-2026.pdf" },
-      { title: "Geely EX5 (01.12.26)", file: "prices/Geely EX5 pricelist 011226.pdf" },
-      { title: "Geely EX5 Hybrid (17.12.26)", file: "prices/Geely EX5 Hybrid 17122026.pdf" },
-      { title: "Geely Monjaro (01.12.26)", file: "prices/Monjaro pricelist 011226.pdf" },
-      { title: "Geely Okavango (01.12.26)", file: "prices/Okavango pricelist 011226.pdf" },
-      { title: "Geely Preface (01.12.26)", file: "prices/Preface pricelist 011226.pdf" },
-      { title: "HAVAL Dargo (MY26/PY26)", file: "prices/HAVAL_DARGO_MY26PY26 2007.pdf" },
-      { title: "HAVAL F7 (MY26/PY26)", file: "prices/HAVAL F7_price list_MY26PY26_1512.pdf" },
-      { title: "HAVAL F7x (MY26/PY26)", file: "prices/Updated_Price-list_HAVAL F7x_MY26PY26_1108.pdf" },
-      { title: "HAVAL H3 (MY26)", file: "prices/HAVAL_H3_MY26_16122026.pdf" },
-      { title: "HAVAL H5 (PY26)", file: "prices/2026-06-23_HAVAL H5_Price list PY26.pdf" },
-      { title: "HAVAL H7 (MY26/PY26)", file: "prices/HAVAL H7_Price list_MY26PY26_Kosmo_1811.pdf" },
-      { title: "HAVAL H9 (MY26/PY26)", file: "prices/HAVAL_H9_price list 1811 MY26PY26.pdf" },
-      { title: "HAVAL Jolion (MY26/PY26)", file: "prices/HAVAL_JOLION_PY26MY26_15122026.pdf" },
-      { title: "HAVAL M6 (MY26/PY26)", file: "prices/Updated HAVAL M6_Price_List_PY26MY26_17082026.pdf" },
-      { title: "GWM POER (PY26)", file: "prices/2026-06-19_POER_Price-list PY26.pdf" },
-      { title: "TENET A8 (10.12)", file: "prices/tenet_list_A8-10-12.pdf" },
-      { title: "TENET T4L (11.11)", file: "prices/TENET_T4L_price_list_11.11 v4.pdf" },
-      { title: "TENET T7 (10.12)", file: "prices/TENET_T7_price_list_10_12.pdf" },
-      { title: "TENET T8 (25.09)", file: "prices/t8-tenet_list_25.09.pdf" },
-      { title: "TENET T9 (11.12)", file: "prices/TENET_T9_price_list-1112.pdf" },
-      { title: "Tenet Plus L4", file: "prices/3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" },
-      { title: "Tenet Plus L6 (23.11.26)", file: "prices/6f6Nb8__prajs-tenetplus-l6-price-23-11-2026.pdf" },
-      { title: "Evolute i-JOY", file: "prices/new-i-joy-pricelist.pdf" },
-      { title: "Evolute i-SKY", file: "prices/new-i-sky-pricelist.pdf" },
-      { title: "Evolute i-SPACE", file: "prices/new-i-space-pricelist.pdf" },
-      { title: "Evolute i-SPACE 4x4", file: "prices/i-space-4x4-pricelist.pdf" },
-      { title: "Voyah Dream PHEV", file: "prices/dream-phev-long-range-pricelist.pdf" },
-      { title: "Voyah Free Sport+", file: "prices/free-sport-plus-specification.pdf" },
-      { title: "Voyah Passion EVR", file: "prices/passion-evr-specification.pdf" },
-      { title: "Voyah Taishan", file: "prices/taishan-specification.pdf" },
-      { title: "Voyah Taishan (вариант 2)", file: "prices/taishan-specification (1).pdf" },
-      { title: "WEY 07 (01.07.26)", file: "prices/WEY 07. Price List_01.07.2026.pdf" },
-      { title: "WEY 80 (06.10.26)", file: "prices/WEY 80. Price List_06.10.2026.pdf" },
-      { title: "WEY V9X (01.12.26)", file: "prices/WEY V9X. Price List_01.12.2026.pdf" },
-      { title: "TANK 300 (07.09.26)", file: "prices/TANK_300_(25,26)_Price List_07.09.2026.pdf" },
-      { title: "TANK 400 (07.09.26)", file: "prices/TANK_400_(25,26)_Price List_07.09.2026.pdf" },
-      { title: "TANK 500 (27.10.26)", file: "prices/TANK_500_(25,26)_Price List_27.10.2026.pdf" },
-      { title: "TANK 700 (01.12.26)", file: "prices/TANK_700_(25,26)_Price List_01.12.2026.pdf" }
-    ];
-    function priceHref(file) {
-      return file.split("/").map(encodeURIComponent).join("/");
-    }
-    function initCompare() {
-      const o = document.getElementById("cmpOur"), r = document.getElementById("cmpRival");
-      if (!o || !r) return;
-      o.innerHTML = CMP_OUR.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
-      r.innerHTML = CMP_RIVALS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
-      renderCompare();
-    }
-    function initPrices() {
-      const sel = document.getElementById("priceSel");
-      const box = document.getElementById("priceContent");
-      if (!sel) return;
-      sel.innerHTML = `<option value="">— Выберите автомобиль —</option>` + PRICE_FILES.map((p, i) => `<option value="${i}">${escHtml(p.title)}</option>`).join("");
-      if (box) box.innerHTML = "";
-    }
-    function openSelectedPrice() {
-      const sel = document.getElementById("priceSel");
-      const box = document.getElementById("priceContent");
-      if (!sel || sel.value === "") {
-        if (box) box.innerHTML = "";
-        return;
-      }
-      const p = PRICE_FILES[+sel.value];
-      if (!p) return;
-      const href = priceHref(p.file);
-      window.open(href, "_blank", "noopener");
-      if (box) {
-        box.innerHTML = `<div style="margin-top:8px;"><a class="btn" style="display:inline-block;width:auto;text-decoration:none;padding:10px 18px;" href="${href}" target="_blank" rel="noopener">Открыть «${escHtml(p.title)}» ↗</a></div>`;
-      }
-    }
-    function fmtCmpVal(v, row) {
-      if (row.dir === "txt") return String(v || "—");
-      return Number(v) > 0 ? `${Number(v).toLocaleString("ru-RU")} ${row.u}` : "—";
-    }
-    function renderCompare() {
-      const our = CMP_OUR[+document.getElementById("cmpOur").value];
-      const riv = CMP_RIVALS[+document.getElementById("cmpRival").value];
-      document.getElementById("cmpOurHdr").innerText = our.name;
-      document.getElementById("cmpRivalHdr").innerText = riv.name;
-      document.getElementById("cmpBody").innerHTML = CMP_ROWS.map(row => {
-        const v1 = our[row.k], v2 = riv[row.k];
-        let diff = "—", cls = "cmp-diff";
-        if (row.dir !== "txt") {
-          const n1 = Number(v1) || 0, n2 = Number(v2) || 0;
-          if (n1 > 0 && n2 > 0) {
-            const d = +(n1 - n2).toFixed(2);
-            if (d === 0) diff = "Равно";
-            else {
-              diff = `${d > 0 ? "+" : ""}${d.toLocaleString("ru-RU")} ${row.u}`;
-              cls = "cmp-diff " + ((row.dir === "high" ? d > 0 : d < 0) ? "win" : "lose");
-            }
-          }
-        } else if (row.k === "pros") {
-          diff = "Ключевые плюсы";
-        } else {
-          diff = String(v1) === String(v2) ? "Совпадает" : "Отличается";
-        }
-        return `<tr><td>${row.l}</td><td>${fmtCmpVal(v1, row)}</td><td>${fmtCmpVal(v2, row)}</td><td class="${cls}">${diff}</td></tr>`;
-      }).join("");
-    }
-    function setTheme(th) {
-      document.body.dataset.theme = th;
-      localStorage.setItem("esteo_theme", th);
-      document.querySelectorAll(".th-btn").forEach(b => b.classList.toggle("active", b.dataset.th === th));
-    }
-    function initStars() {
-      const layer = document.getElementById("starsLayer");
-      if (!layer) return;
-      layer.innerHTML = Array.from({ length: 28 }, (_, i) => {
-        const size = i % 3 === 0 ? 18 : i % 2 === 0 ? 12 : 8;
-        const cls = i % 3 === 0 ? "sparkle" : "sparkle dot";
-        return `<span class="${cls}" style="left:${(i * 37) % 98}%;top:${(i * 23 + 7) % 95}%;width:${size}px;height:${size}px;animation-delay:${((i * 0.45) % 4).toFixed(2)}s;animation-duration:${(2.6 + (i % 5) * 0.6).toFixed(1)}s;"></span>`;
-      }).join("");
-    }
-    setTheme(localStorage.getItem("esteo_theme") || "dark");
-    initStars();
-    if (localStorage.getItem("esteo_ok") === "1") showApp();
-  </script>
-</body>
-</html>
