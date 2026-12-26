@@ -1,4 +1,4 @@
-<!-- === БЛОК 1 из 25 === -->
+<!-- === БЛОК 1 из 30 === -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -39,7 +39,7 @@
     .tab-btn { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-    /* === БЛОК 2 из 25 === */
+    /* === БЛОК 2 из 30 === */
     .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
@@ -100,7 +100,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
-    /* === БЛОК 3 из 25 === */
+    /* === БЛОК 3 из 30 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
@@ -161,7 +161,7 @@
     body[data-theme="light"] .btn-sec { color: var(--mut); }
   </style>
 </head>
-<!-- === БЛОК 4 из 25 === -->
+<!-- === БЛОК 4 из 30 === -->
 <body>
   <div id="starsLayer"></div>
   <div id="auth">
@@ -210,14 +210,16 @@
           <label class="chk" id="row-cash"><span class="chk-l"><input type="checkbox" id="d_cash" onchange="onOfferPick('cash')"> <span>Прямая скидка при оплате наличными / обычным кредитом <small style="color:var(--acc);">(с Трейд-ин или без · не суммируется с льготным кредитом)</small><span class="chk-sub" id="s_cash"></span></span></span><span class="chk-v" id="v_cash">-0 ₽</span></label>
           <label class="chk" id="row-dir"><span class="chk-l"><input type="checkbox" id="d_dir" onchange="onOfferPick('dir')"> <span>Прямая скидка (совместима с льготным кредитом)<span class="chk-sub" id="s_dir"></span></span></span><span class="chk-v" id="v_dir">-0 ₽</span></label>
           <label class="chk" id="row-sub"><span class="chk-l"><input type="checkbox" id="d_sub" onchange="onOfferPick('sub')"> <span>Субсидия от производителя<span class="chk-sub" id="s_sub"></span></span></span><span class="chk-v" id="v_sub">-0 ₽</span></label>
-          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small style="color:var(--acc);">(только обычный кредит, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
+          <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small id="credHint" style="color:var(--acc);">(только обычный кредит, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
           <label class="chk" id="row-kasko"><span class="chk-l"><input type="checkbox" id="d_kasko" onchange="onOfferPick('kasko')"> <span>Компенсация КАСКО / особые категории<span class="chk-sub" id="s_kasko"></span></span></span><span class="chk-v" id="v_kasko">-0 ₽</span></label>
+          <label class="chk" id="row-leasing"><span class="chk-l"><input type="checkbox" id="d_leasing" onchange="onOfferPick('leasing')"> <span>Лизинг (корп. / юрлица · C1 от 1 а/м) <small style="color:var(--acc);">(не суммируется со скидками для физлиц)</small><span class="chk-sub" id="s_leasing"></span></span></span><span class="chk-v" id="v_leasing">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
           <label>Дополнительное оборудование / услуги (₽)</label>
           <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
           <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
           <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
+	          <!-- === БЛОК 5 из 30 === -->
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
           <div class="prog-info" id="progInfo"></div>
           <div class="r-hdr"><span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span><span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span></div>
@@ -259,7 +261,7 @@
         </div>
       </div>
     </div>
-<!-- === БЛОК 5 из 25 === -->
+<!-- === БЛОК 6 из 30 === -->
     <div id="viewCheck" style="display:none;">
       <div class="cl-grid" id="clCarsContainer"></div>
       <div class="salon-box">
@@ -350,7 +352,7 @@
         </div>
       </div>
     </div>
-<!-- === БЛОК 6 из 25 === -->
+<!-- === БЛОК 7 из 30 === -->
     <div id="viewCmp" style="display:none;">
       <div class="card">
         <div class="ptitle">Сравнение автомобиля с конкурентом</div>
@@ -462,6 +464,7 @@
     </div>
   </div>
 
+  <!-- === БЛОК 8 из 30 === -->
   <div class="theme-bar" id="themeBar">
     <button type="button" class="th-btn active" data-th="dark" onclick="setTheme('dark')">Чёрная</button>
     <button type="button" class="th-btn" data-th="light" onclick="setTheme('light')">Белая</button>
@@ -470,7 +473,6 @@
   </div>
 
   <script>
-    /* === БЛОК 6 из 25 (скрипт) === */
     const USER = "admin", PASS = "esteo163", MANAGER = "Ковалев Сергей Игоревич", NL = String.fromCharCode(10);
     const SYNC_URL = "https://google.com";
     const SYNC_KEY = "esteo163_sync";
@@ -480,48 +482,49 @@
     const SALON_DC = ["Свет", "Авито", "Музыка", "Цены Авито", "Прайсхолдеры", "Столы", "Бумаги"];
     const SALON_DEMO = ["Кузов", "Коврики", "Багажник", "Пыль", "Колёса", "АКБ"];
     let calcBrand = "ESTEO", pvMode = "pct", selectedBank = "", nbEditId = null, dtYear = 2026, dtMonth = 11;
-    /* === БЛОК 7 из 25 === */
+
+    /* === БЛОК 9 из 30 === */
     const CARS = [
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 150000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 150000, lti: 0, ltiComp: 0, cash: 450000, cashComp: 200000, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, tiFinComp: 100000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 350000, cashComp: 220000, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 150000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 150000, lti: 0, ltiComp: 0, cash: 450000, cashComp: 200000, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, tiFinComp: 100000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 350000, cashComp: 220000, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 500000, leasingComp: 500000, leasingInInvoice: true, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
 
-      /* === БЛОК 8 из 25 === */
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 200000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2026)", price: 3999900, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2026)", price: 4199900, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Лимитированная серия 2.0T 8AT (2026)", price: 4399900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 250000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2025)", price: 3770000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2025)", price: 3950000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Люкс 2.0T 7DCT AWD (2026)", price: 4159000, dealerPrice: 0, ti: 80000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж 2.0T 7DCT AWD (2026)", price: 4449000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж плюс 2.0T 8AT AWD (2026)", price: 4449000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Премиум 2.0T 8AT AWD (2026)", price: 4649000, dealerPrice: 0, ti: 290000, tiComp: 0, lti: 0, ltiComp: 0, dir: 320000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X90", name: "Jetour X90+ · Премиум 7 мест 2.0T 8AT AWD (2026)", price: 4199000, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Комфорт 1.6T 7DCT 2WD (2026)", price: 3099000, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Престиж 1.6T 7DCT 2WD (2026)", price: 3399000, dealerPrice: 0, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Комфорт 1.5T 6DCT 2WD (2026)", price: 2709900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Люкс 1.5T 6DCT 2WD (2026)", price: 2939900, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 250000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Престиж 1.5T 6DCT 2WD (2026)", price: 2949900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 30000, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      /* === БЛОК 10 из 30 === */
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 4433868, ti: 100000, tiComp: 0, lti: 200000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 649900, leasingComp: 488868, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2026)", price: 3999900, dealerPrice: 3773491, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 649900, leasingComp: 528491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2026)", price: 4199900, dealerPrice: 3962170, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 190000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 649900, leasingComp: 517170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Лимитированная серия 2.0T 8AT (2026)", price: 4399900, dealerPrice: 4150849, ti: 150000, tiComp: 0, lti: 250000, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 649900, leasingComp: 505849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2025)", price: 3770000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2025)", price: 3950000, dealerPrice: 0, ti: 100000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Люкс 2.0T 7DCT AWD (2026)", price: 4159000, dealerPrice: 3923585, ti: 80000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 879000, leasingComp: 748585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж 2.0T 7DCT AWD (2026)", price: 4449000, dealerPrice: 4197170, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 819000, leasingComp: 707170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж плюс 2.0T 8AT AWD (2026)", price: 4449000, dealerPrice: 4385849, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 310000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 319000, leasingComp: 395849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Премиум 2.0T 8AT AWD (2026)", price: 4649000, dealerPrice: 4433019, ti: 290000, tiComp: 0, lti: 0, ltiComp: 0, dir: 320000, dirComp: 0, sub: 0, subComp: 0, cred: 50000, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 369000, leasingComp: 293019, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X90", name: "Jetour X90+ · Премиум 7 мест 2.0T 8AT AWD (2026)", price: 4199000, dealerPrice: 3961321, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, kasko: 0, kaskoComp: 0, leasing: 399000, leasingComp: 261321, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Комфорт 1.6T 7DCT 2WD (2026)", price: 3099000, dealerPrice: 2923585, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 809000, leasingComp: 718585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Престиж 1.6T 7DCT 2WD (2026)", price: 3399000, dealerPrice: 3206604, ti: 210000, tiComp: 0, lti: 0, ltiComp: 0, dir: 200000, dirComp: 0, sub: 0, subComp: 0, cred: 200000, credComp: 0, kasko: 50000, kaskoComp: 0, leasing: 1079000, leasingComp: 971604, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Комфорт 1.5T 6DCT 2WD (2026)", price: 2709900, dealerPrice: 2556509, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 0, kasko: 30000, kaskoComp: 0, leasing: 559900, leasingComp: 486509, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Люкс 1.5T 6DCT 2WD (2026)", price: 2939900, dealerPrice: 2773491, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 250000, credComp: 0, kasko: 30000, kaskoComp: 0, leasing: 759900, leasingComp: 673491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Престиж 1.5T 6DCT 2WD (2026)", price: 2949900, dealerPrice: 2782925, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 250000, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 0, kasko: 30000, kaskoComp: 0, leasing: 579900, leasingComp: 492925, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
 
-      /* === БЛОК 9 из 25 === */
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Классик 1.5T 6DCT 2WD (2026)", price: 2209900, dealerPrice: 0, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 60000, credComp: 35000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Комфорт 1.5T 6DCT 2WD (2026)", price: 2649900, dealerPrice: 0, ti: 240000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, kasko: 50000, kaskoComp: 50000, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Престиж 1.5T 6DCT 2WD (2026)", price: 2869900, dealerPrice: 0, ti: 190000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 80000, kasko: 50000, kaskoComp: 50000, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.5T 6DCT 2WD (2026)", price: 2999000, dealerPrice: 0, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 100000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.6T 8AT AWD (2026)", price: 3299900, dealerPrice: 0, ti: 250000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, kasko: 0, kaskoComp: 0, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" }
+      /* === БЛОК 11 из 30 === */
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Классик 1.5T 6DCT 2WD (2026)", price: 2209900, dealerPrice: 2124905, ti: 150000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 60000, credComp: 35000, kasko: 0, kaskoComp: 0, leasing: 269900, leasingComp: 254905, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Комфорт 1.5T 6DCT 2WD (2026)", price: 2649900, dealerPrice: 2499906, ti: 240000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, credWithDirect: true, kasko: 50000, kaskoComp: 50000, leasing: 594900, leasingComp: 514906, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Престиж 1.5T 6DCT 2WD (2026)", price: 2869900, dealerPrice: 2707453, ti: 190000, tiComp: 0, lti: 0, ltiComp: 0, dir: 100000, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 80000, credWithDirect: true, kasko: 50000, kaskoComp: 50000, leasing: 564900, leasingComp: 472453, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.5T 6DCT 2WD (2026)", price: 2999000, dealerPrice: 2802804, ti: 200000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 100000, kasko: 0, kaskoComp: 0, leasing: 639000, leasingComp: 512804, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.6T 8AT AWD (2026)", price: 3299900, dealerPrice: 3084019, ti: 250000, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, kasko: 0, kaskoComp: 0, leasing: 689900, leasingComp: 544019, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" }
     ];
 
-    /* === БЛОК 10 из 25 === */
+    /* === БЛОК 12 из 30 === */
     const BANK_PROGRAMS = {
       ESTEO_MX: [
         { bank: "Сбербанк · Директ Плюс Лайт ВЛ", note: "Без доп. оборудования в кредит (КАСКО не входит)", maxTerm: 120, rows: [
@@ -609,6 +612,8 @@
           [0,  [6.00,11.60,13.30,14.80,15.50,15.90,16.20,16.40]]
         ]}
       ],
+
+      /* === БЛОК 13 из 30 === */
       ESTEO_PREM: [
         { bank: "Сбербанк · ESTEO Кредит", note: "ПВ от 20%, срок до 60 мес., допы не более 5%", maxTerm: 60, rows: [
           [80, [0.01,0.01,4.60,6.80,8.60]],
@@ -654,7 +659,9 @@
           [20, [11.00,14.10,14.80,15.20,15.30]]
         ]}
       ],
-      /* === БЛОК 11 из 25 === */
+
+
+      /* === БЛОК 14 из 30 === */
       VOTOUR_V5: [
         { bank: "Сбербанк · Директ V5", note: "ПО FAST, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.01,1.80,3.60,5.00,5.20,5.60]],
@@ -720,7 +727,9 @@
           [0,  [0.01,6.10,9.70,11.70,12.90,13.30,14.00,14.50]]
         ]}
       ],
-      /* === БЛОК 12 из 25 === */
+
+
+      /* === БЛОК 15 из 30 === */
       VOTOUR_V6: [
         { bank: "Сбербанк · Директ V6", note: "ПО FAST, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.01,1.80,3.60,5.00,5.20,5.60]],
@@ -786,7 +795,9 @@
           [0,  [0.01,6.40,9.90,11.70,13.00,13.70,14.30,14.70]]
         ]}
       ],
-      /* === БЛОК 13 из 25 === */
+
+
+      /* === БЛОК 16 из 30 === */
       JETOUR_X70: [
         { bank: "Сбербанк · Директ Плюс X70 Plus", note: "Действующие клиенты Сбера, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.01,0.01,1.70,3.00,6.20,6.50]],
@@ -863,8 +874,7 @@
           [0,  [0.01,4.10,8.10,10.30,11.60,12.20,12.90,13.50]]
         ]}
       ],
-
-      /* === БЛОК 14 из 25 === */
+      /* === БЛОК 17 из 30 === */
       JETOUR_X90: [
         { bank: "Сбербанк · Директ Плюс X90 Plus", note: "Действующие клиенты Сбера, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.50,2.80,4.50,5.50,5.50,7.20]],
@@ -941,8 +951,7 @@
           [0,  [0.01,4.10,8.10,10.30,11.60,12.20,12.90,13.50]]
         ]}
       ],
-
-      /* === БЛОК 15 из 25 === */
+      /* === БЛОК 18 из 30 === */
       JETOUR_DASHING: [
         { bank: "Сбербанк · Директ Плюс Dashing", note: "Действующие клиенты Сбера, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.01,0.01,1.40,2.70,4.50,5.60]],
@@ -1019,8 +1028,7 @@
           [0,  [0.01,4.10,8.10,10.30,11.60,12.20,12.90,13.50]]
         ]}
       ],
-
-      /* === БЛОК 16 из 25 === */
+      /* === БЛОК 19 из 30 === */
       JETOUR_T1: [
         { bank: "Сбербанк · Директ Плюс Т1", note: "Действующие клиенты Сбера, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.90,3.00,4.50,5.00,5.60,6.50]],
@@ -1098,8 +1106,7 @@
         ]}
       ],
 
-
-      /* === БЛОК 17 из 25 === */
+      /* === БЛОК 20 из 30 === */
       JETOUR_T2: [
         { bank: "Сбербанк · Direct Т2", note: "Действующие клиенты Сбера, допы до 10% (не вкл. КАСКО)", maxTerm: 120, rows: [
           [80, [0.01,0.01,0.01,0.01,0.20,2.30,3.90,5.20,5.30,6.10]],
@@ -1177,6 +1184,7 @@
         ]}
       ]
     };
+    /* === БЛОК 21 из 30 === */
     function findBankRate(prog, pvPct, term) {
       if (term > prog.maxTerm || term < 12 || term % 12 !== 0) return null;
       const tIdx = term / 12 - 1;
@@ -1204,18 +1212,19 @@
       return out.sort((a, b) => a.rate - b.rate || a.pay - b.pay);
     }
     function pickBankRate(rate, bankName) {
+      const c = CARS[+document.getElementById("car").value];
       selectedBank = bankName;
       noDirectMode = false;
       document.getElementById("d_cash").checked = false;
-      document.getElementById("d_cred").checked = false;
+      document.getElementById("d_leasing").checked = false;
+      if (!c.credWithDirect) document.getElementById("d_cred").checked = false;
       document.getElementById("rateInput").value = rate;
       document.getElementById("rate").value = Math.min(30, Math.max(0.01, rate));
       calc();
     }
-
-
-    /* === БЛОК 18 из 25 (часть 1) === */
-    const OFFER_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "kasko"];
+    /* === БЛОК 22 из 30 === */
+    const OFFER_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "kasko", "leasing"];
+    const RETAIL_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "kasko"];
     let noDirectMode = false;
 
     function setCalcBrand(br) {
@@ -1239,6 +1248,12 @@
     }
     function onOfferPick(key) {
       const c = CARS[+document.getElementById("car").value];
+      if (key === "leasing" && document.getElementById("d_leasing").checked) {
+        RETAIL_KEYS.forEach(k => { document.getElementById("d_" + k).checked = false; });
+        resetToStandardRate();
+      } else if (key !== "leasing" && document.getElementById("d_" + key).checked) {
+        document.getElementById("d_leasing").checked = false;
+      }
       if (key === "ti" && document.getElementById("d_ti").checked) document.getElementById("d_lti").checked = false;
       if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
       if (key === "cash" && document.getElementById("d_cash").checked) {
@@ -1249,8 +1264,10 @@
       }
       if (key === "cred" && document.getElementById("d_cred").checked) {
         document.getElementById("d_cash").checked = false;
-        document.getElementById("d_dir").checked = false;
-        resetToStandardRate();
+        if (!c.credWithDirect) {
+          document.getElementById("d_dir").checked = false;
+          resetToStandardRate();
+        }
       }
       if ((key === "dir" || key === "sub") && document.getElementById("d_" + key).checked) {
         document.getElementById("d_cash").checked = false;
@@ -1281,6 +1298,8 @@
       selectedBank = "";
       noDirectMode = false;
       OFFER_KEYS.forEach(k => setOffer(k, c[k] || 0, c[k + "Comp"] || 0));
+      const credHint = document.getElementById("credHint");
+      if (credHint) credHint.innerText = c.credWithDirect ? "(обычный или льготный кредит)" : "(только обычный кредит, не под сниженную ставку)";
       const pvRange = document.getElementById("pv");
       pvRange.min = c.minPv;
       if (+pvRange.value < c.minPv) { pvRange.value = c.minPv; pvMode = "pct"; }
@@ -1296,7 +1315,7 @@
     function syncPvFromRub() { pvMode = "rub"; calc(); }
     function syncRateFromRng() { selectedBank = ""; noDirectMode = true; document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
     function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
-    /* === БЛОК 18 из 25 (часть 2) === */
+    /* === БЛОК 23 из 30 === */
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
@@ -1305,7 +1324,9 @@
 
       let approxPct = pvMode === "pct" ? +pvRange.value : (base > 0 ? Math.round(((+pvInput.value || 0) / base) * 100) : 0);
       const rawOffers = getBankOffers(c.rateKey, approxPct, term, base);
-      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !document.getElementById("d_cash").checked && !document.getElementById("d_cred").checked);
+      const isLeasing = document.getElementById("d_leasing").checked;
+      const blockDirectByCred = document.getElementById("d_cred").checked && !c.credWithDirect;
+      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !isLeasing && !document.getElementById("d_cash").checked && !blockDirectByCred);
 
       const curTiComp = (isDirectActive && c.tiFinComp !== undefined) ? c.tiFinComp : (c.tiComp || 0);
       setOffer("ti", c.ti || 0, curTiComp);
@@ -1316,7 +1337,7 @@
           const val = c[k] || 0;
           const comp = k === "ti" ? curTiComp : (c[k + "Comp"] || 0);
           progDisc += val;
-          if (k === "sub") subSum += comp;
+          if (k === "sub" || (k === "leasing" && c.leasingInInvoice)) subSum += comp;
           else bonusSum += comp;
         }
       });
@@ -1329,7 +1350,7 @@
 
       const loan = Math.max(0, total - pvRub + credProd);
       const offers = getBankOffers(c.rateKey, pvPct, term, loan);
-      if (offers.length && !noDirectMode && !document.getElementById("d_cash").checked && !document.getElementById("d_cred").checked) {
+      if (offers.length && !noDirectMode && !isLeasing && !document.getElementById("d_cash").checked && !blockDirectByCred) {
         const cur = selectedBank ? offers.find(o => o.bank === selectedBank) : offers[0];
         if (cur) {
           selectedBank = cur.bank;
@@ -1342,13 +1363,14 @@
 
       const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
       const pay = calcMonthly(loan, rate, term);
+      const modeTag = isLeasing ? " · Лизинг (юрлица)" : (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : ""));
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
       document.getElementById("rBase").innerText = fmt(base);
       document.getElementById("rDop").innerText = fmt(dop);
       document.getElementById("rDisc").innerText = "-" + fmt(disc);
       document.getElementById("rTotal").innerText = fmt(total);
-      document.getElementById("rModel").innerText = c.name + (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : ""));
+      document.getElementById("rModel").innerText = c.name + modeTag;
       document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
       document.getElementById("rCredProd").innerText = fmt(credProd);
       document.getElementById("rLoan").innerText = fmt(loan);
@@ -1375,7 +1397,7 @@
 
       const bBox = document.getElementById("banksBox");
       const bList = document.getElementById("banksList");
-      if (offers.length) {
+      if (offers.length && !isLeasing) {
         bBox.style.display = "block";
         bList.innerHTML = offers.map((o, i) => {
           const safeBank = o.bank.replace(/'/g, "\\'");
@@ -1392,7 +1414,7 @@
       const txt = ["Расчёт " + c.brand + ": " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, (selectedBank ? "Программа: " + selectedBank + NL : "") + "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
       navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
-    /* === БЛОК 19 из 25 === */
+    /* === БЛОК 24 из 30 === */
     function switchTab(tab) {
       ["Calc", "Check", "Notes", "Cmp", "Prices", "Guide"].forEach(k => {
         const key = k.toLowerCase();
@@ -1417,7 +1439,7 @@
     function toggleSal(p, i, type) { if (type === "y" && document.getElementById(`${p}_${i}_y`).checked) document.getElementById(`${p}_${i}_n`).checked = false; if (type === "n" && document.getElementById(`${p}_${i}_n`).checked) document.getElementById(`${p}_${i}_y`).checked = false; }
     function setBody(i, val) { const c = document.getElementById(`b_${i}_c`), d = document.getElementById(`b_${i}_d`); if (val === "Чистый") { c.classList.toggle("active"); d.classList.remove("active"); } else { d.classList.toggle("active"); c.classList.remove("active"); } }
     function resetChecklist() { document.querySelectorAll("#viewCheck input[type=checkbox]").forEach(el => el.checked = false); document.querySelectorAll("#viewCheck input[type=text], #viewCheck textarea").forEach(el => el.value = ""); document.querySelectorAll(".b-btn").forEach(el => el.classList.remove("active")); }
-    /* === БЛОК 20 из 25 === */
+    /* === БЛОК 25 из 30 === */
     function copyChecklist() {
       const d = new Date();
       const dt = d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
@@ -1470,7 +1492,8 @@
         const t = document.getElementById("toastCl"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2500);
       }, "image/jpeg", 0.95);
     }
-    /* === БЛОК 21 из 25 === */
+
+    /* === БЛОК 26 из 30 === */
     const NB_KEY = "esteo_notes_v1";
     const escHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const pad2 = n => String(n).padStart(2, "0");
@@ -1574,7 +1597,8 @@
       document.getElementById("nbPayCash").checked = v === "Без кредита";
       document.getElementById("nbPayBoth").checked = v === "Рассмотрит оба варианта";
     }
-    /* === БЛОК 22 из 25 === */
+
+    /* === БЛОК 27 из 30 === */
     function renderHistory(note) {
       const box = document.getElementById("nbHistory");
       const hist = note && Array.isArray(note.history) ? note.history : [];
@@ -1694,7 +1718,8 @@
         }
       } catch (e) { if (showDiag) setDiag("Ошибка загрузки из таблицы: " + e.message); }
     }
-    /* === БЛОК 23 из 25 === */
+
+    /* === БЛОК 28 из 30 === */
     function deleteNote() {
       if (!nbEditId) { newNote(); return; }
       const list = getNotes().filter(x => x.id !== nbEditId);
@@ -1723,7 +1748,7 @@
       document.getElementById("nbTodayList").innerHTML = todayItems.length ? todayItems.map(cardHtml).join("") : `<div style="font-size:13px;color:var(--mut);padding:8px 0;">На сегодня задач нет</div>`;
     }
 
-    /* === БЛОК 24 из 25 === */
+    /* === БЛОК 29 из 30 === */
     const OUR_CMP = [
       { name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, len: 4780, wid: 1890, hgt: 1730, wb: 2800, cl: 200, hp: 197, trq: 375, acc: 9.0, fuel: 8.5, trunk: 780, drive: "Полный (AWD)", box: "8AT (гидротрансф.)", seats: "5 мест", warr: "7 лет / 200 000 км" },
       { name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, len: 4780, wid: 1890, hgt: 1730, wb: 2800, cl: 200, hp: 197, trq: 375, acc: 9.0, fuel: 8.5, trunk: 780, drive: "Полный (AWD)", box: "8AT (гидротрансф.)", seats: "5 мест", warr: "7 лет / 200 000 км" },
@@ -1784,7 +1809,7 @@
       }).join("");
     }
 
-    /* === БЛОК 25 из 25 === */
+    /* === БЛОК 30 из 30 === */
     const PRICES_DATA = [
       { title: "ESTEO V27", url: "https://esteo.ru" },
       { title: "ESTEO MX", url: "https://esteo.ru" },
@@ -1838,4 +1863,3 @@
   </script>
 </body>
 </html>
-
