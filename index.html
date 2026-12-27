@@ -1246,7 +1246,7 @@
       document.getElementById("rateInput").value = 22;
       document.getElementById("rate").value = 22;
     }
-    function onOfferPick(key) {
+        function onOfferPick(key) {
       const c = CARS[+document.getElementById("car").value];
       if (key === "leasing" && document.getElementById("d_leasing").checked) {
         RETAIL_KEYS.forEach(k => { document.getElementById("d_" + k).checked = false; });
@@ -1259,7 +1259,6 @@
       if (key === "cash" && document.getElementById("d_cash").checked) {
         document.getElementById("d_dir").checked = false;
         document.getElementById("d_cred").checked = false;
-        if (c.brand === "ESTEO") document.getElementById("d_sub").checked = false;
         resetToStandardRate();
       }
       if (key === "cred" && document.getElementById("d_cred").checked) {
