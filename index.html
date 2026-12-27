@@ -100,7 +100,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
-    /* === БЛОК 3 из 30 === */
+        /* === БЛОК 3 из 30 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
@@ -149,6 +149,10 @@
     .cmp-diff { font-weight: 600; font-size: 13px; color: var(--mut); }
     .cmp-diff.win { color: var(--ok); }
     .cmp-diff.lose { color: var(--err); }
+    .guide-wrap { display: grid; grid-template-columns: 1fr 270px; gap: 20px; align-items: start; }
+    @media (max-width: 1180px) { .guide-wrap { grid-template-columns: 1fr; } }
+    .c1-item { display: flex; align-items: flex-start; gap: 10px; background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; line-height: 1.35; }
+    .c1-dot { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px; border: 1px solid rgba(255,255,255,0.22); }
     #starsLayer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sparkle { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #fff8dc 0%, #e0be82 45%, transparent 72%); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; }
     .sparkle.dot { clip-path: circle(22% at 50% 50%); }
@@ -1855,7 +1859,6 @@
       }).join("");
     }
 
-    /* === БЛОК 30 из 30 === */
         /* === БЛОК 30 из 30 === */
     const PRICES_DATA = [
       { title: "ESTEO · V27", url: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
@@ -1960,4 +1963,5 @@
   </script>
 </body>
 </html>
+
 
