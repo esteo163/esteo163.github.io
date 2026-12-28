@@ -1933,7 +1933,7 @@
         return `<tr><td style="color:var(--mut);">${r.lbl}</td><td><b>${r.v1}</b></td><td>${r.v2}</td><td class="${cls}">${diffTxt}</td></tr>`;
       }).join("");
     }
-    /* === БЛОК 32 из 32 === */
+        /* === БЛОК 32 из 32 === */
     const PRICES_DATA = [
       { title: "ESTEO · V27", url: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
       { title: "ESTEO · MX", url: "prices/price-mx.pdf" },
@@ -1982,6 +1982,7 @@
       { title: "Tenet · T8", url: "prices/t8-tenet_list_25.09.pdf" },
       { title: "Tenet · T9", url: "prices/TENET_T9_price_list-1112.pdf" },
       { title: "Tenet · A8", url: "prices/tenet_list_A8-10-12.pdf" },
+      { title: "Tenet Plus · L4", url: "prices/3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" },
       { title: "Tenet Plus · L6", url: "prices/6f6Nb8__prajs-tenetplus-l6-price-23-11-2026.pdf" },
       { title: "Voyah · Free Sport+", url: "prices/free-sport-plus-specification.pdf" },
       { title: "Voyah · Passion EVR", url: "prices/passion-evr-specification.pdf" },
@@ -1990,8 +1991,7 @@
       { title: "Evolute · i-JOY", url: "prices/new-i-joy-pricelist.pdf" },
       { title: "Evolute · i-SKY", url: "prices/new-i-sky-pricelist.pdf" },
       { title: "Evolute · i-SPACE", url: "prices/new-i-space-pricelist.pdf" },
-      { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" },
-      { title: "Доп. прайс (3FSZUo)", url: "prices/3FSZUo__l4-price-dbmt427vbdlg00bp7n1g.pdf" }
+      { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" }
     ];
     function initPrices() {
       document.getElementById("priceSel").innerHTML = `<option value="">-- Выберите модель --</option>` + PRICES_DATA.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
