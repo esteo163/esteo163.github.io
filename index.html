@@ -227,7 +227,7 @@
           <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
           <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
 
-          <!-- === БЛОК 5 из 32 === -->
+                    <!-- === БЛОК 5 из 32 === -->
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
           <div class="prog-info" id="progInfo"></div>
           <div class="r-hdr"><span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span><span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span></div>
@@ -248,7 +248,7 @@
             <div class="margin-hdr">Экономика сделки для ДЦ (внутр.)</div>
             <div class="row"><span>Закупка ДЦ / базовая маржа:</span><span id="mBase">0 ₽</span></div>
             <div class="row"><span>Маржа в моменте (по договору):</span><span id="mMoment">0 ₽</span></div>
-            <div class="row g"><span>Ожидаемый бонус дистрибьютора (УКД):</span><span id="mBonus">+0 ₽</span></div>
+            <div class="row g"><span>Ожидаемый бонус дистрибьютора (УКД):<span class="chk-sub">В графу 1С «Возмещение импортера»</span></span><span id="mBonus">+0 ₽</span></div>
             <div class="row g" id="mMotivRow" style="display:none;"><span id="mMotivLbl">Мотивац. премия:</span><span id="mMotiv">+0 ₽</span></div>
             <div class="row" style="margin-bottom:0;align-items:center;"><span>Итоговая прибыль ДЦ (с учётом премий):</span><span class="margin-net" id="mNet">0 ₽</span></div>
           </div>
@@ -270,6 +270,7 @@
         </div>
       </div>
     </div>
+
 
 <!-- === БЛОК 6 из 32 === -->
     <div id="viewCheck" style="display:none;">
