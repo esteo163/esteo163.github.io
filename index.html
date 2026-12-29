@@ -219,6 +219,7 @@
           <label class="chk" id="row-cred"><span class="chk-l"><input type="checkbox" id="d_cred" onchange="onOfferPick('cred')"> <span>Скидка при покупке в кредит <small id="credHint" style="color:var(--acc);">(только обычный кредит, не под сниженную ставку)</small><span class="chk-sub" id="s_cred"></span></span></span><span class="chk-v" id="v_cred">-0 ₽</span></label>
           <label class="chk" id="row-spec"><span class="chk-l"><input type="checkbox" id="d_spec" onchange="onOfferPick('spec')"> <span>Особые категории граждан <small style="color:var(--acc);">(военные, врачи, учителя, дети до 10 лет, первый авто)</small><span class="chk-sub" id="s_spec"></span></span></span><span class="chk-v" id="v_spec">-0 ₽</span></label>
           <label class="chk" id="row-kasko"><span class="chk-l"><input type="checkbox" id="d_kasko" onchange="onOfferPick('kasko')"> <span>Компенсация КАСКО в подарок<span class="chk-sub" id="s_kasko"></span></span></span><span class="chk-v" id="v_kasko">-0 ₽</span></label>
+          <label class="chk" id="row-online"><span class="chk-l"><input type="checkbox" id="d_online" onchange="onOfferPick('online')"> <span>Онлайн (СберАвто) <small style="color:var(--acc);">(не суммируется с другими программами)</small><span class="chk-sub" id="s_online"></span></span></span><span class="chk-v" id="v_online">-0 ₽</span></label>
           <label class="chk" id="row-leasing"><span class="chk-l"><input type="checkbox" id="d_leasing" onchange="onOfferPick('leasing')"> <span>Лизинг (корп. / юрлица · C1 от 1 а/м) <small style="color:var(--acc);">(не суммируется со скидками для физлиц)</small><span class="chk-sub" id="s_leasing"></span></span></span><span class="chk-v" id="v_leasing">-0 ₽</span></label>
           <label>Дополнительная скидка дилера (₽)</label>
           <input type="number" id="dealerDisc" value="0" min="0" step="10000" oninput="calc()">
@@ -226,6 +227,8 @@
           <input type="number" id="dop" value="0" min="0" step="5000" oninput="calc()">
           <label>Кредитные продукты (КАСКО / СЖ / ГАП) (₽)</label>
           <input type="number" id="credProd" value="0" min="0" step="5000" placeholder="0" oninput="calc()">
+
+
 
                     <!-- === БЛОК 5 из 32 === -->
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
@@ -555,38 +558,39 @@
 
 
 
-      /* === БЛОК 10 из 32 === */
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 4433868, ti: 100000, tiComp: 50000, lti: 200000, ltiComp: 100000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 529900, leasingComp: 368868, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2026)", price: 3999900, dealerPrice: 3773491, ti: 210000, tiComp: 160000, lti: 0, ltiComp: 0, dir: 190000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 529900, leasingComp: 408491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2026)", price: 4199900, dealerPrice: 3962170, ti: 210000, tiComp: 160000, lti: 0, ltiComp: 0, dir: 190000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 529900, leasingComp: 397170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Лимитированная серия 2.0T 8AT (2026)", price: 4399900, dealerPrice: 4150849, ti: 150000, tiComp: 100000, lti: 250000, ltiComp: 150000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 529900, leasingComp: 385849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2025)", price: 3770000, dealerPrice: 3556604, ti: 100000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2025)", price: 3950000, dealerPrice: 3726415, ti: 100000, tiComp: 30000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 70000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Люкс 2.0T 7DCT AWD (2026)", price: 4159000, dealerPrice: 3923585, ti: 80000, tiComp: 40000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 759000, leasingComp: 628585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж 2.0T 7DCT AWD (2026)", price: 4449000, dealerPrice: 4197170, ti: 210000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 310000, dirComp: 260000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 699000, leasingComp: 587170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж плюс 2.0T 8AT AWD (2026)", price: 4449000, dealerPrice: 4197170, ti: 210000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 310000, dirComp: 260000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 199000, leasingComp: 275849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Премиум 2.0T 8AT AWD (2026)", price: 4649000, dealerPrice: 4385849, ti: 290000, tiComp: 170000, lti: 0, ltiComp: 0, dir: 320000, dirComp: 270000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 399000, leasingComp: 275849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X90", name: "Jetour X90+ · Премиум 7 мест 2.0T 8AT AWD (2026)", price: 4199000, dealerPrice: 3961321, ti: 200000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 399000, leasingComp: 261321, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Комфорт 1.6T 7DCT 2WD (2026)", price: 3099000, dealerPrice: 2923585, ti: 150000, tiComp: 90000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 150000, sub: 0, subComp: 0, cred: 200000, credComp: 150000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 709000, leasingComp: 618585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Престиж 1.6T 7DCT 2WD (2026)", price: 3399000, dealerPrice: 3206604, ti: 210000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 150000, sub: 0, subComp: 0, cred: 200000, credComp: 150000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 979000, leasingComp: 871604, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Комфорт 1.5T 6DCT 2WD (2026)", price: 2709900, dealerPrice: 2556509, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 220000, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, leasing: 459900, leasingComp: 386509, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Люкс 1.5T 6DCT 2WD (2026)", price: 2939900, dealerPrice: 2773491, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 220000, sub: 0, subComp: 0, cred: 250000, credComp: 200000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, leasing: 659900, leasingComp: 573491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Престиж 1.5T 6DCT 2WD (2026)", price: 2949900, dealerPrice: 2782925, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 200000, sub: 0, subComp: 0, cred: 120000, credComp: 70000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, leasing: 479900, leasingComp: 392925, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+            /* === БЛОК 10 из 32 === */
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 Гибрид (i-DM) · Премиум (2026)", price: 4699900, dealerPrice: 4433868, ti: 100000, tiComp: 50000, lti: 200000, ltiComp: 100000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 349900, onlineComp: 188868, leasing: 529900, leasingComp: 368868, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2026)", price: 3999900, dealerPrice: 3773491, ti: 210000, tiComp: 160000, lti: 0, ltiComp: 0, dir: 190000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 529900, onlineComp: 408491, leasing: 529900, leasingComp: 408491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2026)", price: 4199900, dealerPrice: 3962170, ti: 210000, tiComp: 160000, lti: 0, ltiComp: 0, dir: 190000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 529900, onlineComp: 397170, leasing: 529900, leasingComp: 397170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Лимитированная серия 2.0T 8AT (2026)", price: 4399900, dealerPrice: 4150849, ti: 150000, tiComp: 100000, lti: 250000, ltiComp: 150000, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 429900, onlineComp: 285849, leasing: 529900, leasingComp: 385849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Престиж 2.0T 8AT AWD (2025)", price: 3770000, dealerPrice: 3556604, ti: 100000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T1", name: "Jetour T1 · Премиум 2.0T 8AT AWD (2025)", price: 3950000, dealerPrice: 3726415, ti: 100000, tiComp: 30000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 120000, credComp: 70000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Люкс 2.0T 7DCT AWD (2026)", price: 4159000, dealerPrice: 3923585, ti: 80000, tiComp: 40000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 759000, onlineComp: 628585, leasing: 759000, leasingComp: 628585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж 2.0T 7DCT AWD (2026)", price: 4449000, dealerPrice: 4197170, ti: 210000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 310000, dirComp: 260000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 759000, onlineComp: 647170, leasing: 699000, leasingComp: 587170, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Престиж плюс 2.0T 8AT AWD (2026)", price: 4449000, dealerPrice: 4197170, ti: 210000, tiComp: 130000, lti: 0, ltiComp: 0, dir: 310000, dirComp: 260000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 759000, onlineComp: 647170, leasing: 199000, leasingComp: 275849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_T2", name: "Jetour T2 · Премиум 2.0T 8AT AWD (2026)", price: 4649000, dealerPrice: 4385849, ti: 290000, tiComp: 170000, lti: 0, ltiComp: 0, dir: 320000, dirComp: 270000, sub: 0, subComp: 0, cred: 50000, credComp: 50000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 299000, onlineComp: 175849, leasing: 399000, leasingComp: 275849, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X90", name: "Jetour X90+ · Премиум 7 мест 2.0T 8AT AWD (2026)", price: 4199000, dealerPrice: 3961321, ti: 200000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 319000, onlineComp: 181321, leasing: 399000, leasingComp: 261321, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Комфорт 1.6T 7DCT 2WD (2026)", price: 3099000, dealerPrice: 2923585, ti: 150000, tiComp: 90000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 150000, sub: 0, subComp: 0, cred: 200000, credComp: 150000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 349000, onlineComp: 253585, leasing: 709000, leasingComp: 618585, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_X70", name: "Jetour X70+ · Престиж 1.6T 7DCT 2WD (2026)", price: 3399000, dealerPrice: 3206604, ti: 210000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 150000, sub: 0, subComp: 0, cred: 200000, credComp: 150000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 549000, onlineComp: 436604, leasing: 979000, leasingComp: 871604, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Комфорт 1.5T 6DCT 2WD (2026)", price: 2709900, dealerPrice: 2556509, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 220000, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, online: 289900, onlineComp: 216509, leasing: 459900, leasingComp: 386509, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Люкс 1.5T 6DCT 2WD (2026)", price: 2939900, dealerPrice: 2773491, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 220000, sub: 0, subComp: 0, cred: 250000, credComp: 200000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, online: 399900, onlineComp: 313491, leasing: 659900, leasingComp: 573491, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Jetour", rateKey: "JETOUR_DASHING", name: "Jetour Dashing · Престиж 1.5T 6DCT 2WD (2026)", price: 2949900, dealerPrice: 2782925, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 250000, dirComp: 200000, sub: 0, subComp: 0, cred: 120000, credComp: 70000, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, online: 259900, onlineComp: 172925, leasing: 479900, leasingComp: 392925, minPv: 0, maxTerm: 120, psk: "Jetour Direct (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
       /* === БЛОК 11 из 32 === */
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Классик 1.5T 6DCT 2WD (2026)", price: 2209900, dealerPrice: 2104667, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 60000, credComp: 35000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 269900, leasingComp: 234667, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Комфорт 1.5T 6DCT 2WD (2026)", price: 2649900, dealerPrice: 2499906, ti: 240000, tiComp: 190000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 150000, credComp: 100000, credWithDirect: true, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, leasing: 494900, leasingComp: 414906, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Престиж 1.5T 6DCT 2WD (2026)", price: 2869900, dealerPrice: 2707453, ti: 190000, tiComp: 170000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 100000, credComp: 80000, credWithDirect: true, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, leasing: 484900, leasingComp: 392453, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.5T 6DCT 2WD (2026)", price: 2999000, dealerPrice: 2802804, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 639000, leasingComp: 512804, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.6T 8AT AWD (2026)", price: 3299900, dealerPrice: 3084019, ti: 250000, tiComp: 200000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 689900, leasingComp: 544019, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S06 · Престиж 1.5T 6DCT 2WD (2026)", price: 3029000, dealerPrice: 2830841, ti: 160000, tiComp: 110000, lti: 0, ltiComp: 0, dir: 170000, dirComp: 140000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 459000, leasingComp: 340841, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S06 · Престиж 1.6T 8AT AWD (2026)", price: 3409900, dealerPrice: 3186822, ti: 160000, tiComp: 110000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 120000, sub: 0, subComp: 0, cred: 200000, credComp: 200000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, leasing: 639900, leasingComp: 496822, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Престиж 1.6T 8AT AWD (2026)", price: 3399000, dealerPrice: 3176636, ti: 150000, tiComp: 75000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 200000, sub: 0, subComp: 0, cred: 150000, credComp: 150000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 799000, leasingComp: 656636, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Премиум 1.6T 8AT AWD (2026)", price: 3549000, dealerPrice: 3316822, ti: 100000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 200000, sub: 0, subComp: 0, cred: 100000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 849000, leasingComp: 696822, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Престиж 1.6T 8AT AWD (2025)", price: 3399000, dealerPrice: 3176636, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Премиум 1.6T 8AT AWD (2025)", price: 3549000, dealerPrice: 3316822, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S09 · Престиж 2.0T 7DCT 2WD (2025)", price: 3899000, dealerPrice: 0, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
-      { brand: "Soueast", rateKey: "", name: "Soueast S09 · Премиум 2.0T 8AT AWD (2025)", price: 4099000, dealerPrice: 0, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" }
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Классик 1.5T 6DCT 2WD (2026)", price: 2209900, dealerPrice: 2104667, ti: 150000, tiComp: 100000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 60000, credComp: 35000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 59900, onlineComp: 24667, leasing: 269900, leasingComp: 234667, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Комфорт 1.5T 6DCT 2WD (2026)", price: 2649900, dealerPrice: 2499906, ti: 240000, tiComp: 190000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 150000, credComp: 100000, credWithDirect: true, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, online: 244900, onlineComp: 164906, leasing: 494900, leasingComp: 414906, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V5", name: "Votour V5 · Престиж 1.5T 6DCT 2WD (2026)", price: 2869900, dealerPrice: 2707453, ti: 190000, tiComp: 170000, lti: 0, ltiComp: 0, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 100000, credComp: 80000, credWithDirect: true, spec: 30000, specComp: 30000, kasko: 50000, kaskoComp: 50000, online: 239900, onlineComp: 147453, leasing: 484900, leasingComp: 392453, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.5T 6DCT 2WD (2026)", price: 2999000, dealerPrice: 2802804, ti: 200000, tiComp: 150000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 100000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 464000, onlineComp: 337804, leasing: 639000, leasingComp: 512804, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Votour", rateKey: "VOTOUR_V6", name: "Votour V6 · Престиж 1.6T 8AT AWD (2026)", price: 3299900, dealerPrice: 3084019, ti: 250000, tiComp: 200000, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 150000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 409900, onlineComp: 264019, leasing: 689900, leasingComp: 544019, minPv: 0, maxTerm: 120, psk: "Votour Finance (Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП, допы до 10%)" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S06 · Престиж 1.5T 6DCT 2WD (2026)", price: 3029000, dealerPrice: 2830841, ti: 160000, tiComp: 110000, lti: 0, ltiComp: 0, dir: 170000, dirComp: 140000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 379000, onlineComp: 260841, leasing: 459000, leasingComp: 340841, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S06 · Престиж 1.6T 8AT AWD (2026)", price: 3409900, dealerPrice: 3186822, ti: 160000, tiComp: 110000, lti: 0, ltiComp: 0, dir: 150000, dirComp: 120000, sub: 0, subComp: 0, cred: 200000, credComp: 200000, spec: 0, specComp: 0, kasko: 50000, kaskoComp: 50000, online: 319900, onlineComp: 176822, leasing: 639900, leasingComp: 496822, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Престиж 1.6T 8AT AWD (2026)", price: 3399000, dealerPrice: 3176636, ti: 150000, tiComp: 75000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 200000, sub: 0, subComp: 0, cred: 150000, credComp: 150000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 649000, onlineComp: 506636, leasing: 799000, leasingComp: 656636, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Премиум 1.6T 8AT AWD (2026)", price: 3549000, dealerPrice: 3316822, ti: 100000, tiComp: 50000, lti: 0, ltiComp: 0, dir: 200000, dirComp: 200000, sub: 0, subComp: 0, cred: 100000, credComp: 100000, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 699000, onlineComp: 546822, leasing: 849000, leasingComp: 696822, minPv: 0, maxTerm: 96, psk: "Программы банков-партнёров Soueast" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Престиж 1.6T 8AT AWD (2025)", price: 3399000, dealerPrice: 3176636, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S07 · Премиум 1.6T 8AT AWD (2025)", price: 3549000, dealerPrice: 3316822, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S09 · Престиж 2.0T 7DCT 2WD (2025)", price: 3899000, dealerPrice: 0, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" },
+      { brand: "Soueast", rateKey: "", name: "Soueast S09 · Премиум 2.0T 8AT AWD (2025)", price: 4099000, dealerPrice: 0, ti: 0, tiComp: 0, lti: 0, ltiComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 0, maxTerm: 96, psk: "Стандартные программы банков-партнёров" }
     ];
+
     /* === БЛОК 12 из 32 === */
     const BANK_PROGRAMS = {
       ESTEO_MX: [
@@ -1293,8 +1297,8 @@
       document.getElementById("rate").value = Math.min(30, Math.max(0.01, rate));
       calc();
     }
-    /* === БЛОК 22 из 32 === */
-    const OFFER_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "spec", "kasko", "leasing"];
+        /* === БЛОК 22 из 32 === */
+    const OFFER_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "spec", "kasko", "online", "leasing"];
     const RETAIL_KEYS = ["ti", "lti", "cash", "dir", "sub", "cred", "spec", "kasko"];
     let noDirectMode = false;
 
@@ -1319,11 +1323,12 @@
     }
     function onOfferPick(key) {
       const c = CARS[+document.getElementById("car").value];
-      if (key === "leasing" && document.getElementById("d_leasing").checked) {
-        RETAIL_KEYS.forEach(k => { document.getElementById("d_" + k).checked = false; });
+      if ((key === "leasing" || key === "online") && document.getElementById("d_" + key).checked) {
+        OFFER_KEYS.forEach(k => { if (k !== key) document.getElementById("d_" + k).checked = false; });
         resetToStandardRate();
-      } else if (key !== "leasing" && document.getElementById("d_" + key).checked) {
+      } else if (key !== "leasing" && key !== "online" && document.getElementById("d_" + key).checked) {
         document.getElementById("d_leasing").checked = false;
+        document.getElementById("d_online").checked = false;
       }
       if (key === "ti" && document.getElementById("d_ti").checked) document.getElementById("d_lti").checked = false;
       if (key === "lti" && document.getElementById("d_lti").checked) document.getElementById("d_ti").checked = false;
@@ -1386,7 +1391,8 @@
     function syncRateFromRng() { selectedBank = ""; noDirectMode = true; document.getElementById("rateInput").value = document.getElementById("rate").value; calc(); }
     function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
 
-        /* === БЛОК 23 из 32 === */
+
+            /* === БЛОК 23 из 32 === */
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
@@ -1396,8 +1402,9 @@
       let approxPct = pvMode === "pct" ? +pvRange.value : (base > 0 ? Math.round(((+pvInput.value || 0) / base) * 100) : 0);
       const rawOffers = getBankOffers(c.rateKey, approxPct, term, base);
       const isLeasing = document.getElementById("d_leasing").checked;
+      const isOnline = document.getElementById("d_online").checked;
       const blockDirectByCred = document.getElementById("d_cred").checked && !c.credWithDirect;
-      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !isLeasing && !document.getElementById("d_cash").checked && !blockDirectByCred);
+      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !isLeasing && !isOnline && !document.getElementById("d_cash").checked && !blockDirectByCred);
 
       const curTiComp = (isDirectActive && c.tiFinComp !== undefined) ? c.tiFinComp : (c.tiComp || 0);
       setOffer("ti", c.ti || 0, curTiComp);
@@ -1422,7 +1429,7 @@
 
       const loan = Math.max(0, total - pvRub + credProd);
       const offers = getBankOffers(c.rateKey, pvPct, term, loan);
-      if (offers.length && !noDirectMode && !isLeasing && !document.getElementById("d_cash").checked && !blockDirectByCred) {
+      if (offers.length && !noDirectMode && !isLeasing && !isOnline && !document.getElementById("d_cash").checked && !blockDirectByCred) {
         const cur = selectedBank ? offers.find(o => o.bank === selectedBank) : offers[0];
         if (cur) {
           selectedBank = cur.bank;
@@ -1435,7 +1442,7 @@
 
       const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
       const pay = calcMonthly(loan, rate, term);
-      const modeTag = isLeasing ? " · Лизинг (юрлица)" : (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : ""));
+      const modeTag = isLeasing ? " · Лизинг (юрлица)" : (isOnline ? " · Онлайн (СберАвто)" : (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : "")));
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
       document.getElementById("rBase").innerText = fmt(base);
@@ -1456,7 +1463,7 @@
         const baseMargin = c.dealerPrice > 0 ? (base - c.dealerPrice) : 0;
         const momentMargin = baseMargin - (disc - subSum);
         let motivBonus = 0, motivTxt = "";
-        if (c.brand === "ESTEO" && c.dealerPrice > 0 && !isLeasing && c.rateKey) {
+        if (c.brand === "ESTEO" && c.dealerPrice > 0 && !isLeasing && !isOnline && c.rateKey) {
           const invoiceExVat = Math.max(0, c.dealerPrice - subSum) / 1.22;
           const isIce = c.rateKey === "ESTEO_MX";
           const motivPct = isIce ? 0.034 : 0.041;
@@ -1485,7 +1492,7 @@
 
       const bBox = document.getElementById("banksBox");
       const bList = document.getElementById("banksList");
-      if (offers.length && !isLeasing) {
+      if (offers.length && !isLeasing && !isOnline) {
         bBox.style.display = "block";
         bList.innerHTML = offers.map((o, i) => {
           const safeBank = o.bank.replace(/'/g, "\\'");
@@ -1502,6 +1509,7 @@
       const txt = ["Расчёт " + c.brand + ": " + c.name, "Базовая цена (РРЦ): " + document.getElementById("rBase").innerText, "Суммарная выгода: " + document.getElementById("rDisc").innerText, "Итоговая стоимость авто: " + document.getElementById("rTotal").innerText, "Первоначальный взнос: " + document.getElementById("rPv").innerText, "Кредитные продукты (КАСКО/СЖ/ГАП): " + document.getElementById("rCredProd").innerText, "Сумма кредита: " + document.getElementById("rLoan").innerText, (selectedBank ? "Программа: " + selectedBank + NL : "") + "Условия: " + document.getElementById("rTermRate").innerText, "Ежемесячный платёж: " + document.getElementById("rPay").innerText].join(NL);
       navigator.clipboard.writeText(txt).then(() => { const t = document.getElementById("toast"); t.style.opacity = "1"; setTimeout(() => t.style.opacity = "0", 2000); });
     }
+
 
     /* === БЛОК 24 из 32 === */
     function switchTab(tab) {
