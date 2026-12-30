@@ -341,7 +341,7 @@
                   <option value="Тест-драйв">Тест-драйв</option>
                   <option value="Сделка">Сделка</option>
                   <option value="Отказ">Отказ</option>
-                  <option value="Покупка">Покупка</option>
+                  <option value="Сделка завершена">Сделка завершена</option>
                 </select>
                 <div id="nbRefusalWrap" style="display:none;">
                   <input type="text" id="nbRefusal" placeholder="Причина отказа..." style="padding:7px 10px;font-size:13px;margin-top:-4px;">
@@ -355,9 +355,8 @@
             </div>
             <label>Тема следующего события (описание задачи)</label>
             <textarea id="nbDesc" rows="3" placeholder="Что обсудили и что сделать при следующем контакте..."></textarea>
-            <div class="nb-btns">
-              <button type="button" class="btn" onclick="saveNote('active')">Записать</button>
-              <button type="button" class="btn btn-ok" onclick="saveNote('done')">ОК</button>
+            <div class="nb-btns" style="grid-template-columns: 1fr auto;">
+              <button type="button" class="btn btn-ok" onclick="saveNote()">ОК (Сохранить)</button>
               <button type="button" class="btn btn-sec" style="width:auto;padding:12px 16px;" onclick="deleteNote()">Удалить</button>
             </div>
             <div class="toast" id="toastNb">Сохранено!</div>
@@ -373,6 +372,7 @@
         </div>
       </div>
     </div>
+
 
 <!-- === БЛОК 7 из 32 === -->
     <div id="viewCmp" style="display:none;">
@@ -1711,7 +1711,7 @@
       document.getElementById("nbPayBoth").checked = v === "Рассмотрит оба варианта";
     }
 
-    /* === БЛОК 27 из 32 === */
+        /* === БЛОК 27 из 32 === */
     function renderHistory(note) {
       const box = document.getElementById("nbHistory");
       const hist = note && Array.isArray(note.history) ? note.history : [];
@@ -1749,13 +1749,14 @@
       document.getElementById("nbCarText").value = n.carText || "";
       document.getElementById("nbDate").value = n.date || "";
       syncDtDisp(); closeDtPicker();
-      document.getElementById("nbResult").value = n.result || "Интерес";
+      const resVal = n.result === "Покупка" ? "Сделка завершена" : (n.result || "Интерес");
+      document.getElementById("nbResult").value = resVal;
       document.getElementById("nbRefusal").value = n.refusal || "";
       setPayVal(n.payType || "");
       document.getElementById("nbDesc").value = n.desc || "";
       toggleRefusal(); renderHistory(n); renderNotes();
     }
-    function saveNote(forceStatus) {
+    function saveNote() {
       const fio = document.getElementById("nbFio").value.trim();
       const phone = document.getElementById("nbPhone").value.trim();
       if (!fio && (!phone || phone === "+7")) { alert("Укажите ФИО клиента или номер телефона"); return; }
@@ -1764,7 +1765,7 @@
       const result = document.getElementById("nbResult").value;
       const refusal = result === "Отказ" ? document.getElementById("nbRefusal").value.trim() : "";
       const payType = getPayVal();
-      const status = forceStatus === "done" ? "done" : (result === "Отказ" ? "closed" : "active");
+      const status = result === "Сделка завершена" ? "done" : (result === "Отказ" ? "closed" : "active");
       const nowStr = new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
       const item = {
         id: nbEditId || ("n_" + Date.now()),
@@ -1793,9 +1794,8 @@
         if ((prev.refusal || "") !== item.refusal) changes.push(`Причина отказа: «${prev.refusal || "—"}» → «${item.refusal || "—"}»`);
         if ((prev.payType || "") !== item.payType) changes.push(`Оплата: «${prev.payType || "—"}» → «${item.payType || "—"}»`);
         if ((prev.desc || "") !== item.desc) changes.push(`Тема события: «${prev.desc || "—"}» → «${item.desc || "—"}»`);
-        if (forceStatus === "done" && prev.status !== "done") changes.push("Задача закрыта (ОК)");
       }
-      if (changes.length) item.history.push({ at: nowStr, by: MANAGER, action: forceStatus === "done" ? "Выполнено (ОК)" : (prev ? "Обновлено" : "Создание"), details: changes.join("; ") });
+      if (changes.length) item.history.push({ at: nowStr, by: MANAGER, action: prev ? "Обновлено" : "Создание", details: changes.join("; ") });
       const idx = list.findIndex(x => x.id === item.id);
       if (idx >= 0) list[idx] = item; else list.unshift(item);
       setNotes(list); pushCloud(list);
@@ -1832,7 +1832,8 @@
       } catch (e) { if (showDiag) setDiag("Ошибка загрузки из таблицы: " + e.message); }
     }
 
-    /* === БЛОК 28 из 32 === */
+
+        /* === БЛОК 28 из 32 === */
     function deleteNote() {
       if (!nbEditId) { newNote(); return; }
       const list = getNotes().filter(x => x.id !== nbEditId);
@@ -1847,19 +1848,23 @@
       const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
       const list = getNotes().slice().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
       const filtered = list.filter(n => !q || (n.fio || "").toLowerCase().includes(q) || (qDigits && (n.phone || "").replace(/\D/g, "").includes(qDigits)));
+      const isFinDone = n => n.result === "Сделка завершена" || n.result === "Покупка";
+      const isFinRefuse = n => n.result === "Отказ";
       const cardHtml = n => {
         const dt = n.date ? new Date(n.date) : null;
-        const isClosed = n.status === "closed" || n.result === "Отказ";
-        const isOver = dt && dt < now && n.status !== "done" && !isClosed;
-        const cls = "nb-item" + (n.id === nbEditId ? " active" : "") + (n.status === "done" ? " done" : (isClosed ? " closed" : (isOver ? " overdue" : "")));
-        const badge = n.status === "done" ? `<span class="nb-badge ok">ОК</span>` : (isClosed ? `<span class="nb-badge err">Отказ</span>` : (isOver ? `<span class="nb-badge err">Просрочено</span>` : `<span class="nb-badge">${escHtml(n.result || "Интерес")}</span>`));
+        const done = isFinDone(n);
+        const closed = isFinRefuse(n);
+        const isOver = dt && dt < now && !done && !closed;
+        const cls = "nb-item" + (n.id === nbEditId ? " active" : "") + (done ? " done" : (closed ? " closed" : (isOver ? " overdue" : "")));
+        const badge = done ? `<span class="nb-badge ok">Сделка завершена</span>` : (closed ? `<span class="nb-badge err">Отказ</span>` : (isOver ? `<span class="nb-badge err">Просрочено</span>` : `<span class="nb-badge">${escHtml(n.result || "Интерес")}</span>`));
         const payTag = n.payType ? `<span class="nb-badge">${escHtml(n.payType)}</span>` : "";
         return `<div class="${cls}" onclick="editNote('${n.id}')"><div class="nb-name">${escHtml(n.fio)}</div><div class="nb-meta"><span>${escHtml(n.phone || "")} · ${fmtDt(n.date)}</span><span style="display:flex;gap:4px;flex-wrap:wrap;">${payTag}${badge}</span></div></div>`;
       };
       document.getElementById("nbList").innerHTML = filtered.length ? filtered.map(cardHtml).join("") : `<div style="font-size:13px;color:var(--mut);padding:8px 0;">Контактов пока нет</div>`;
-      const todayItems = list.filter(n => n.status !== "done" && n.status !== "closed" && n.result !== "Отказ" && n.date && new Date(n.date) <= todayEnd);
+      const todayItems = list.filter(n => !isFinDone(n) && !isFinRefuse(n) && n.date && new Date(n.date) <= todayEnd);
       document.getElementById("nbTodayList").innerHTML = todayItems.length ? todayItems.map(cardHtml).join("") : `<div style="font-size:13px;color:var(--mut);padding:8px 0;">На сегодня задач нет</div>`;
     }
+
 
     /* === БЛОК 29 из 32 === */
     const OUR_CMP = [
