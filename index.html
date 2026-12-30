@@ -2019,22 +2019,24 @@
       { title: "Evolute · i-SPACE", url: "prices/new-i-space-pricelist.pdf" },
       { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" }
     ];
-           /* === БЛОК 32Б из 32 === */
+               /* === БЛОК 32Б из 32 === */
     let pdfPagesCache = [], pdfCurUrl = "", pdfJsReady = null, pdfLoading = false;
     function loadPdfJs() {
       if (window.pdfjsLib) return Promise.resolve();
       if (pdfJsReady) return pdfJsReady;
-      const cdn = "https://cdnjs." + "https://cloudflare.com";
-      pdfJsReady = new Promise((res, rej) => {
+      const u1 = atob("aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0Lw==");
+      const u2 = atob("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9wZGZqcy1kaXN0QDMuMTEuMTc0L2J1aWxkLw==");
+      const tryCdn = base => new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = cdn + "pdf.min.js";
+        s.src = base + "pdf.min.js";
         s.onload = () => {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn + "pdf.worker.min.js";
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
           res();
         };
-        s.onerror = rej;
+        s.onerror = () => rej(new Error("Не загружен скрипт PDF.js"));
         document.head.appendChild(s);
       });
+      pdfJsReady = tryCdn(u1).catch(() => tryCdn(u2));
       return pdfJsReady;
     }
     function initPrices() {
@@ -2082,7 +2084,7 @@
         }
       } catch (e) {
         pdfLoading = false;
-        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Не удалось прочитать текст PDF в браузере. <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть прайс напрямую</a></div>`;
+        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Ошибка чтения PDF (${escHtml(e && e.message ? e.message : "сбой загрузки")}). <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть прайс напрямую</a></div>`;
       }
     }
     function searchInPrice() {
@@ -2154,6 +2156,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
