@@ -1960,7 +1960,7 @@
       { name: "Tank 400 · Premium (2.0T 9AT AWD)", price: 5799000, len: 4985, wid: 1960, hgt: 1900, wb: 2850, cl: 224, hp: 245, trq: 380, acc: 9.7, fuel: 10.2, trunk: 566, drive: "Полный (рама + 3 блок.)", box: "9AT (гидротрансф.)", seats: "5 мест", warr: "5 лет / 150 000 км" },
       { name: "Tank 500 · Urban / Premium (3.0 V6 / 2.0T PHEV)", price: 6799000, len: 5078, wid: 1934, hgt: 1905, wb: 2850, cl: 224, hp: 299, trq: 500, acc: 9.6, fuel: 11.5, trunk: 795, drive: "Полный (рама + 3 блок.)", box: "9AT (гидротрансф.)", seats: "7 мест (2+3+2)", warr: "5 лет / 150 000 км" },
       { name: "Tank 700 · Superior (3.0 V6 9AT AWD)", price: 9499000, len: 5090, wid: 2061, hgt: 1952, wb: 3000, cl: 245, hp: 354, trq: 560, acc: 8.8, fuel: 12.5, trunk: 490, drive: "Полный (рама + пневмо)", box: "9AT (гидротрансф.)", seats: "5 мест", warr: "5 лет / 150 000 км" },
-      /* === БЛОК 31 из 32 === */
+            /* === БЛОК 31 из 32 === */
       { name: "WEY 07 · Premium (1.5T DHT PHEV AWD)", price: 6799000, len: 5156, wid: 1980, hgt: 1805, wb: 3050, cl: 190, hp: 517, trq: 930, acc: 4.9, fuel: 1.5, trunk: 315, drive: "Полный (гибрид PHEV)", box: "2-ступ. DHT", seats: "6 мест (2+2+2)", warr: "5 лет / 150 000 км" },
       { name: "WEY 80 · Premium (1.5T DHT PHEV AWD)", price: 7299000, len: 5045, wid: 1960, hgt: 1900, wb: 3085, cl: 155, hp: 487, trq: 762, acc: 5.7, fuel: 1.8, trunk: 435, drive: "Полный (гибрид PHEV)", box: "2-ступ. DHT", seats: "7 мест (2+2+3)", warr: "5 лет / 150 000 км" },
       { name: "Tenet T7 · Prime (1.6T 7DCT AWD)", price: 3080000, len: 4553, wid: 1862, hgt: 1696, wb: 2670, cl: 190, hp: 150, trq: 275, acc: 9.7, fuel: 7.7, trunk: 475, drive: "Полный (AWD)", box: "7DCT (робот)", seats: "5 мест", warr: "5 лет / 150 000 км" },
@@ -1977,14 +1977,17 @@
       { name: "Li Auto L9 · Ultra (1.5 REEV AWD)", price: 8990000, len: 5218, wid: 1998, hgt: 1800, wb: 3105, cl: 180, hp: 449, trq: 620, acc: 5.3, fuel: 1.6, trunk: 332, drive: "Полный (2 электромотора)", box: "Редуктор (пневмо + CDC)", seats: "6 мест (2+2+2)", warr: "Нет офиц. гарантии РФ" },
       { name: "Zeekr 001 · Z-Sport (100 кВт·ч AWD)", price: 7300000, len: 4977, wid: 1999, hgt: 1545, wb: 3005, cl: 174, hp: 544, trq: 686, acc: 3.8, fuel: 0, trunk: 539, drive: "Полный (2 электромотора)", box: "Редуктор (пневмо + CDC)", seats: "5 мест", warr: "Нет офиц. гарантии РФ" }
     ];
+    let ALL_RIVAL_CMP = [];
     function initCompare() {
+      ALL_RIVAL_CMP = [...OUR_CMP, ...RIVAL_CMP];
       document.getElementById("cmpOur").innerHTML = OUR_CMP.map((x, i) => `<option value="${i}">${x.name}</option>`).join("");
-      document.getElementById("cmpRival").innerHTML = RIVAL_CMP.map((x, i) => `<option value="${i}">${x.name}</option>`).join("");
+      document.getElementById("cmpRival").innerHTML = ALL_RIVAL_CMP.map((x, i) => `<option value="${i}">${x.name}</option>`).join("");
+      document.getElementById("cmpRival").value = String(OUR_CMP.length);
       renderCompare();
     }
     function renderCompare() {
       const a = OUR_CMP[+document.getElementById("cmpOur").value];
-      const b = RIVAL_CMP[+document.getElementById("cmpRival").value];
+      const b = ALL_RIVAL_CMP[+document.getElementById("cmpRival").value];
       document.getElementById("cmpOurHdr").innerText = a.name;
       document.getElementById("cmpRivalHdr").innerText = b.name;
       const rows = [
@@ -2018,6 +2021,7 @@
         return `<tr><td style="color:var(--mut);">${r.lbl}</td><td><b>${r.v1}</b></td><td>${r.v2}</td><td class="${cls}">${diffTxt}</td></tr>`;
       }).join("");
     }
+
             /* === БЛОК 32А из 32 === */
     const PRICES_DATA = [
       { title: "ESTEO · V27", url: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
