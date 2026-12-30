@@ -101,7 +101,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
-    /* === БЛОК 3 из 32 === */
+        /* === БЛОК 3 из 32 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
     .nb-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; margin-top: 10px; }
@@ -154,6 +154,12 @@
     @media (max-width: 1180px) { .guide-wrap { grid-template-columns: 1fr; } }
     .c1-item { display: flex; align-items: flex-start; gap: 10px; background: var(--inp); border: 1px solid var(--brd); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; line-height: 1.35; }
     .c1-dot { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px; border: 1px solid rgba(255,255,255,0.22); }
+    .pr-bar { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 12px; }
+    @media (max-width: 640px) { .pr-bar { grid-template-columns: 1fr; } }
+    .pr-bar select { margin-bottom: 0; }
+    .pr-hit { background: var(--inp); border: 1px solid var(--brd); border-left: 3px solid var(--acc); border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+    .pr-hit-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--acc); margin-bottom: 5px; }
+    .pr-hit mark { background: #facc15; color: #0f1115; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
     #starsLayer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sparkle { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #fff8dc 0%, #e0be82 45%, transparent 72%); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; }
     .sparkle.dot { clip-path: circle(22% at 50% 50%); }
@@ -166,6 +172,7 @@
     body[data-theme="light"] .btn-sec { color: var(--mut); }
   </style>
 </head>
+
 <!-- === БЛОК 4 из 32 === -->
 <body>
   <div id="starsLayer"></div>
@@ -393,9 +400,16 @@
 
     <div id="viewPrices" style="display:none;">
       <div class="card">
-        <div class="ptitle">Прайсы авто</div>
-        <label>Выберите автомобиль — прайс откроется сразу в новой вкладке</label>
-        <select id="priceSel" onchange="openSelectedPrice()"></select>
+        <div class="ptitle">Прайсы авто и поиск по опциям</div>
+        <label>1. Выберите автомобиль</label>
+        <div class="pr-bar">
+          <select id="priceSel" onchange="onPriceSelect()"></select>
+          <button type="button" class="btn btn-sec" id="priceOpenBtn" style="width:auto;padding:10px 14px;display:none;" onclick="openPricePdf()">Открыть PDF</button>
+        </div>
+        <div id="priceSearchWrap" style="display:none;">
+          <label>2. Поиск по горячему слову внутри прайса (например: обогрев руля, вентиляция, панорама)</label>
+          <input type="text" id="priceQuery" placeholder="Введите слово или фразу для поиска по прайсу..." oninput="searchInPrice()">
+        </div>
         <div id="priceContent"></div>
       </div>
     </div>
@@ -519,6 +533,7 @@
       </div>
     </div>
   </div>
+
 
 
   <!-- === БЛОК 8 из 32 === -->
@@ -1944,7 +1959,7 @@
         return `<tr><td style="color:var(--mut);">${r.lbl}</td><td><b>${r.v1}</b></td><td>${r.v2}</td><td class="${cls}">${diffTxt}</td></tr>`;
       }).join("");
     }
-        /* === БЛОК 32 из 32 === */
+            /* === БЛОК 32А из 32 === */
     const PRICES_DATA = [
       { title: "ESTEO · V27", url: "prices/SD1nMH__prajs-list-esteo-v27-web.pdf" },
       { title: "ESTEO · MX", url: "prices/price-mx.pdf" },
@@ -2004,17 +2019,99 @@
       { title: "Evolute · i-SPACE", url: "prices/new-i-space-pricelist.pdf" },
       { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" }
     ];
+    /* === БЛОК 32Б из 32 === */
+    let pdfPagesCache = [], pdfCurUrl = "", pdfJsReady = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      if (pdfJsReady) return pdfJsReady;
+      const cdn = "https://cloudflare.com" + "/ajax/libs/pdf.js/3.11.174/";
+      pdfJsReady = new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = cdn + "pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn + "pdf.worker.min.js";
+          res();
+        };
+        s.onerror = rej;
+        document.head.appendChild(s);
+      });
+      return pdfJsReady;
+    }
     function initPrices() {
       document.getElementById("priceSel").innerHTML = `<option value="">-- Выберите модель --</option>` + PRICES_DATA.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
     }
-    function openSelectedPrice() {
+    function openPricePdf(page) {
+      if (!pdfCurUrl) return;
+      window.open(pdfCurUrl + (page ? "#page=" + page : ""), "_blank");
+    }
+    async function onPriceSelect() {
       const idx = document.getElementById("priceSel").value;
       const box = document.getElementById("priceContent");
-      if (idx === "") { box.innerHTML = ""; return; }
+      const btn = document.getElementById("priceOpenBtn");
+      const sWrap = document.getElementById("priceSearchWrap");
+      pdfPagesCache = [];
+      if (idx === "") {
+        pdfCurUrl = "";
+        btn.style.display = "none";
+        sWrap.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
       const p = PRICES_DATA[+idx];
-      const safeUrl = encodeURI(p.url);
-      window.open(safeUrl, "_blank");
-      box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Прайс <b>${p.title}</b> открыт в новой вкладке. <a href="${safeUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть повторно</a></div>`;
+      pdfCurUrl = encodeURI(p.url);
+      btn.style.display = "block";
+      sWrap.style.display = "block";
+      box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Загрузка и индексация текста прайса <b>${escHtml(p.title)}</b>...</div>`;
+      try {
+        await loadPdfJs();
+        const pdf = await window.pdfjsLib.getDocument(pdfCurUrl).promise;
+        const pages = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const tc = await page.getTextContent();
+          const txt = tc.items.map(it => it.str).join(" ").replace(/\s+/g, " ").trim();
+          pages.push({ page: i, text: txt });
+        }
+        pdfPagesCache = pages;
+        if (document.getElementById("priceQuery").value.trim()) {
+          searchInPrice();
+        } else {
+          box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Прайс <b>${escHtml(p.title)}</b> готов (${pdf.numPages} стр.). Введите ключевое слово выше или нажмите <b>«Открыть PDF»</b>.</div>`;
+        }
+      } catch (e) {
+        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Не удалось прочитать текст PDF в браузере (откройте сайт через GitHub Pages). <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть прайс напрямую</a></div>`;
+      }
+    }
+    function searchInPrice() {
+      const box = document.getElementById("priceContent");
+      const rawQ = document.getElementById("priceQuery").value.trim();
+      if (!pdfCurUrl) return;
+      if (!rawQ) {
+        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Прайс загружен (${pdfPagesCache.length} стр.). Введите слово для поиска.</div>`;
+        return;
+      }
+      if (!pdfPagesCache.length) return;
+      const qLow = rawQ.toLowerCase();
+      const escRe = rawQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(${escRe})`, "gi");
+      const hits = [];
+      pdfPagesCache.forEach(pg => {
+        const low = pg.text.toLowerCase();
+        let pos = 0, lastEnd = -1;
+        while ((pos = low.indexOf(qLow, pos)) !== -1) {
+          if (pos > lastEnd) {
+            const st = Math.max(0, pos - 90);
+            const en = Math.min(pg.text.length, pos + rawQ.length + 110);
+            lastEnd = en;
+            const snip = (st > 0 ? "…" : "") + escHtml(pg.text.slice(st, en)).replace(re, "<mark>$1</mark>") + (en < pg.text.length ? "…" : "");
+            hits.push(`<div class="pr-hit"><div class="pr-hit-hdr"><span>Страница ${pg.page}</span><a href="${pdfCurUrl}#page=${pg.page}" target="_blank" style="color:var(--acc);text-decoration:none;">Открыть стр. ${pg.page} ↗</a></div><div>${snip}</div></div>`);
+          }
+          pos += qLow.length;
+        }
+      });
+      box.innerHTML = hits.length
+        ? `<div style="font-size:12px;color:var(--ok);margin-bottom:8px;font-weight:600;">Найдено совпадений: ${hits.length}</div>` + hits.join("")
+        : `<div class="prog-info" style="margin-bottom:0;">По запросу «<b>${escHtml(rawQ)}</b>» в этом прайсе ничего не найдено. Попробуйте изменить формулировку (например, «обогрев» вместо «обогрева»).</div>`;
     }
     function doLogin() {
       if (document.getElementById("login").value.trim() === USER && document.getElementById("pass").value === PASS) {
@@ -2051,3 +2148,4 @@
   </script>
 </body>
 </html>
+
