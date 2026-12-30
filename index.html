@@ -2019,12 +2019,12 @@
       { title: "Evolute · i-SPACE", url: "prices/new-i-space-pricelist.pdf" },
       { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" }
     ];
-    /* === БЛОК 32Б из 32 === */
-    let pdfPagesCache = [], pdfCurUrl = "", pdfJsReady = null;
+       /* === БЛОК 32Б из 32 === */
+    let pdfPagesCache = [], pdfCurUrl = "", pdfJsReady = null, pdfLoading = false;
     function loadPdfJs() {
       if (window.pdfjsLib) return Promise.resolve();
       if (pdfJsReady) return pdfJsReady;
-      const cdn = "https://cloudflare.com" + "/ajax/libs/pdf.js/3.11.174/";
+      const cdn = "https://" + "https://cloudflare.com";
       pdfJsReady = new Promise((res, rej) => {
         const s = document.createElement("script");
         s.src = cdn + "pdf.min.js";
@@ -2061,6 +2061,7 @@
       pdfCurUrl = encodeURI(p.url);
       btn.style.display = "block";
       sWrap.style.display = "block";
+      pdfLoading = true;
       box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Загрузка и индексация текста прайса <b>${escHtml(p.title)}</b>...</div>`;
       try {
         await loadPdfJs();
@@ -2073,24 +2074,29 @@
           pages.push({ page: i, text: txt });
         }
         pdfPagesCache = pages;
+        pdfLoading = false;
         if (document.getElementById("priceQuery").value.trim()) {
           searchInPrice();
         } else {
           box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Прайс <b>${escHtml(p.title)}</b> готов (${pdf.numPages} стр.). Введите ключевое слово выше или нажмите <b>«Открыть PDF»</b>.</div>`;
         }
       } catch (e) {
-        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Не удалось прочитать текст PDF в браузере (откройте сайт через GitHub Pages). <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть прайс напрямую</a></div>`;
+        pdfLoading = false;
+        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Не удалось прочитать текст PDF в браузере. <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть прайс напрямую</a></div>`;
       }
     }
     function searchInPrice() {
       const box = document.getElementById("priceContent");
       const rawQ = document.getElementById("priceQuery").value.trim();
-      if (!pdfCurUrl) return;
+      if (!pdfCurUrl || pdfLoading) return;
+      if (!pdfPagesCache.length) {
+        box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Текст прайса не загружен. <a href="${pdfCurUrl}" target="_blank" style="color:var(--acc);font-weight:600;">Открыть PDF напрямую</a></div>`;
+        return;
+      }
       if (!rawQ) {
         box.innerHTML = `<div class="prog-info" style="margin-bottom:0;">Прайс загружен (${pdfPagesCache.length} стр.). Введите слово для поиска.</div>`;
         return;
       }
-      if (!pdfPagesCache.length) return;
       const qLow = rawQ.toLowerCase();
       const escRe = rawQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const re = new RegExp(`(${escRe})`, "gi");
@@ -2148,4 +2154,5 @@
   </script>
 </body>
 </html>
+
 
