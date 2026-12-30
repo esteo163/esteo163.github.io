@@ -39,7 +39,7 @@
     .tab-btn { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--acc); color: #0f1115; font-weight: 600; }
     .out-btn { background: transparent; border: 1px solid var(--brd); color: var(--mut); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-    /* === БЛОК 2 из 32 === */
+        /* === БЛОК 2 === */
     .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .ptitle { font-size: 16px; font-weight: 600; color: var(--acc); margin-bottom: 16px; }
@@ -61,6 +61,11 @@
     .row.g { color: var(--ok); font-weight: 500; }
     .tot { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; }
     .price { font-size: 28px; font-weight: 700; margin: 4px 0 14px; }
+    .tot-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 4px 0 14px; }
+    .tot-row .price { margin: 0; white-space: nowrap; }
+    .plan-pill { background: var(--inp); border: 1px solid var(--brd); border-left: 3px solid var(--acc); border-radius: 9px; padding: 7px 10px; font-size: 11px; line-height: 1.35; color: var(--mut); max-width: 290px; }
+    .plan-pill b { color: var(--acc); font-weight: 600; }
+    @media (max-width: 560px) { .tot-row { flex-direction: column; align-items: flex-start; } .plan-pill { max-width: 100%; } }
     .cbox { background: rgba(200,164,110,0.1); border: 1px solid rgba(200,164,110,0.3); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .cmodel { font-size: 14px; font-weight: 600; color: var(--txt); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .cpay { font-size: 21px; font-weight: 700; color: var(--acc); margin-top: 4px; }
@@ -101,6 +106,7 @@
     .salon-items { display: flex; flex-wrap: wrap; gap: 10px; }
     .s-item { display: flex; align-items: center; gap: 8px; background: var(--inp); border: 1px solid var(--brd); padding: 7px 11px; border-radius: 8px; font-size: 13px; }
     .cl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 520px; margin: 0 auto; }
+
         /* === БЛОК 3 из 32 === */
     .nb-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px; align-items: start; }
     @media (max-width: 1120px) { .nb-grid { grid-template-columns: 1fr; } }
@@ -237,7 +243,7 @@
 
 
 
-                    <!-- === БЛОК 5 из 32 === -->
+                              <!-- === БЛОК 5 === -->
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
           <div class="prog-info" id="progInfo"></div>
           <div class="r-hdr"><span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span><span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span></div>
@@ -253,13 +259,19 @@
           <div class="row"><span>Базовая цена (РРЦ):</span><span id="rBase">0 ₽</span></div>
           <div class="row"><span>Доп. оборудование:</span><span id="rDop">0 ₽</span></div>
           <div class="row g"><span>Суммарная выгода:</span><span id="rDisc">-0 ₽</span></div>
-          <div class="tot"><div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div><div class="price" id="rTotal">0 ₽</div></div>
+          <div class="tot">
+            <div style="font-size:13px;color:var(--mut)">Итоговая стоимость авто:</div>
+            <div class="tot-row">
+              <div class="price" id="rTotal">0 ₽</div>
+              <div class="plan-pill" id="planNoteBox"></div>
+            </div>
+          </div>
           <div class="margin-box" id="marginBox" style="display:none;">
             <div class="margin-hdr">Экономика сделки для ДЦ (внутр.)</div>
             <div class="row"><span>Закупка ДЦ / базовая маржа:</span><span id="mBase">0 ₽</span></div>
             <div class="row"><span>Маржа в моменте (по договору):</span><span id="mMoment">0 ₽</span></div>
             <div class="row g"><span>Ожидаемый бонус дистрибьютора (УКД):<span class="chk-sub">В графу 1С «Возмещение импортера»</span></span><span id="mBonus">+0 ₽</span></div>
-            <div class="row g" id="mMotivRow" style="display:none;"><span id="mMotivLbl">Мотивац. премия:</span><span id="mMotiv">+0 ₽</span></div>
+            <div class="row g" id="mMotivRow" style="display:none;"><span><span id="mMotivLbl">Мотивац. премия:</span><span class="chk-sub" id="mMotivSub"></span></span><span id="mMotiv">+0 ₽</span></div>
             <div class="row" style="margin-bottom:0;align-items:center;"><span>Итоговая прибыль ДЦ (с учётом премий):</span><span class="margin-net" id="mNet">0 ₽</span></div>
           </div>
           <div class="cbox">
@@ -280,6 +292,7 @@
         </div>
       </div>
     </div>
+
 
 
 <!-- === БЛОК 6 из 32 === -->
@@ -556,20 +569,22 @@
     let calcBrand = "ESTEO", pvMode = "pct", selectedBank = "", nbEditId = null, dtYear = 2026, dtMonth = 11;
 
 
-        /* === БЛОК 9 из 32 === */
+            /* === БЛОК 9 === */
     const CARS = [
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 150000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 150000, leasingComp: 150000, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 150000, leasingComp: 150000, minPv: 0, maxTerm: 120, psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 150000, lti: 0, ltiComp: 0, cash: 450000, cashComp: 200000, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 600000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, tiFinComp: 100000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 700000, leasingComp: 700000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 350000, cashComp: 220000, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 600000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
-      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Премиум (2.0T 8AT AWD)", price: 3990000, dealerPrice: 3830400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 150000, dirComp: 150000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 150000, leasingComp: 150000, minPv: 0, maxTerm: 120, note: "Прямая скидка с кредитом — только для а/м рапорта с 01.12.2026; премия 2,4% / 3,4% / 4,1%", psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман BL · чёрный салон (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 250000, cashComp: 250000, dir: 100000, dirComp: 100000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 150000, leasingComp: 150000, minPv: 0, maxTerm: 120, note: "Чёрный салон BL: прямая с кредитом 100 тыс. (рапорт с 01.12.26), без кредита 250 тыс.", psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_MX", name: "ESTEO MX · Флагман BR · коричневый салон (2.0T 8AT AWD)", price: 4290000, dealerPrice: 4118400, ti: 150000, tiComp: 50000, tiFinComp: 50000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 200000, dir: 50000, dirComp: 50000, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 150000, leasingComp: 150000, minPv: 0, maxTerm: 120, note: "Коричневый салон BR: прямая ниже на 50 тыс. (50 тыс. с кредитом / 200 тыс. без кредита)", psk: "Сбер / Альфа / Совком / Т-Банк / ВТБ / ОТП / МБ РУС (от 0,01%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (белый BW)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 150000, lti: 0, ltiComp: 0, cash: 450000, cashComp: 200000, dir: 300000, dirComp: 50000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 600000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Белый BW: Трейд-ин компенс. 150 тыс. даже с ESTEO Финанс; премия 2,6% / 4,1% / 4,8%", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · ТОП (остальные цвета)", price: 6990000, dealerPrice: 6675450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Не белый цвет: при кредите ESTEO Финанс компенсация Трейд-ин 0 ₽ (без кредита 150 тыс.)", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET (2026) · TOP Black Edition (CO)", price: 7190000, dealerPrice: 6866450, ti: 200000, tiComp: 150000, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 250000, cashComp: 0, dir: 100000, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Black Edition: при кредите ESTEO Финанс компенсация Трейд-ин 0 ₽ (без кредита 150 тыс.)", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO EXLANTIX ET8 · ТОП (2026)", price: 7690000, dealerPrice: 7343950, ti: 200000, tiComp: 100000, tiFinComp: 100000, lti: 0, ltiComp: 0, cash: 200000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 700000, leasingComp: 700000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Прямой скидки с кредитом нет; без кредита 200 тыс. (доля ДЦ); премия 2,6% / 4,1% / 4,8%", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (бежевый QT / белый BW)", price: 5920000, dealerPrice: 5653600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 350000, cashComp: 220000, dir: 200000, dirComp: 70000, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 600000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Ключевая модель плана (нужно от 100%): макс. поддержка + премия 2,6% / 4,1% / 4,8%", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (чёрный CL / серый GO)", price: 5970000, dealerPrice: 5703600, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Ключевая модель плана (нужно от 100%): прямой скидки с кредитом нет; премия 2,6% / 4,1% / 4,8%", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "ESTEO_PREM", name: "ESTEO V27 · Премиум (зелёный S1)", price: 5995000, dealerPrice: 5725225, ti: 230000, tiComp: 130000, tiFinComp: 130000, lti: 0, ltiComp: 0, cash: 150000, cashComp: 0, dir: 0, dirComp: 0, sub: 500000, subComp: 500000, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 600000, leasingComp: 500000, leasingSub: 500000, minPv: 20, maxTerm: 60, note: "Ключевая модель плана (нужно от 100%): прямой скидки с кредитом нет; премия 2,6% / 4,1% / 4,8%", psk: "Сбер / Совком / МБ РУС / ВТБ / ОТП (от 0,01%, допы до 5%)" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (кроме матового CO)", price: 6170000, dealerPrice: 5661000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, note: "Авто 2025 г.в.: тариф ESTEO Финанс и мотивац. премия 2027 не применяются", psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · 2025 (матовый CO)", price: 6270000, dealerPrice: 5712000, ti: 300000, tiComp: 200000, tiFinComp: 200000, lti: 500000, ltiComp: 400000, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, note: "Авто 2025 г.в.: тариф ESTEO Финанс и мотивац. премия 2027 не применяются", psk: "Стандартная программа банков-партнёров" },
+      { brand: "ESTEO", rateKey: "", name: "ESTEO EXLANTIX ES · Спорт 2025 (кроме CO)", price: 6850000, dealerPrice: 6188000, ti: 0, tiComp: 0, tiFinComp: 0, lti: 0, ltiComp: 0, cash: 0, cashComp: 0, dir: 0, dirComp: 0, sub: 0, subComp: 0, cred: 0, credComp: 0, spec: 0, specComp: 0, kasko: 0, kaskoComp: 0, online: 0, onlineComp: 0, leasing: 0, leasingComp: 0, minPv: 20, maxTerm: 60, note: "Авто 2025 г.в.: тариф ESTEO Финанс и мотивац. премия 2027 не применяются", psk: "Стандартная программа банков-партнёров" },
+
 
 
 
@@ -1407,7 +1422,7 @@
     function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
 
 
-            /* === БЛОК 23 из 32 === */
+                /* === БЛОК 23 === */
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
@@ -1464,6 +1479,20 @@
       document.getElementById("rDop").innerText = fmt(dop);
       document.getElementById("rDisc").innerText = "-" + fmt(disc);
       document.getElementById("rTotal").innerText = fmt(total);
+
+      const pBox = document.getElementById("planNoteBox");
+      if (pBox) {
+        if (c.brand === "ESTEO") {
+          pBox.style.display = "block";
+          const genRule = "<b>План Янв. 2027:</b> общий ≥80% + V27 ≥100% (иначе премия 0%) · 35% до 22.01";
+          const carRule = c.note ? `<br><span>${escHtml(c.note)}</span>` : "";
+          pBox.innerHTML = genRule + carRule;
+        } else {
+          pBox.style.display = "none";
+          pBox.innerHTML = "";
+        }
+      }
+
       document.getElementById("rModel").innerText = c.name + modeTag;
       document.getElementById("rPv").innerText = fmt(pvRub) + ` (${pvPct}%)`;
       document.getElementById("rCredProd").innerText = fmt(credProd);
@@ -1488,6 +1517,7 @@
         if (motivBonus > 0) {
           mMotivRow.style.display = "flex";
           document.getElementById("mMotivLbl").innerText = motivTxt;
+          document.getElementById("mMotivSub").innerText = "При невыполнении плана (общий <80% или V27 <100%) — 0 ₽";
           document.getElementById("mMotiv").innerText = "+" + fmt(motivBonus);
         } else {
           mMotivRow.style.display = "none";
