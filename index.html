@@ -243,7 +243,7 @@
 
 
 
-                              <!-- === БЛОК 5 === -->
+                                        <!-- === БЛОК 5 === -->
           <div class="ptitle" style="margin-top:16px">2. Параметры кредита</div>
           <div class="prog-info" id="progInfo"></div>
           <div class="r-hdr"><span>Первоначальный взнос (<span id="pvMinTxt">от 0%</span>)</span><span id="pvLbl" style="color:var(--acc); font-weight:600;">30%</span></div>
@@ -272,6 +272,7 @@
             <div class="row"><span>Маржа в моменте (по договору):</span><span id="mMoment">0 ₽</span></div>
             <div class="row g"><span>Ожидаемый бонус дистрибьютора (УКД):<span class="chk-sub">В графу 1С «Возмещение импортера»</span></span><span id="mBonus">+0 ₽</span></div>
             <div class="row g" id="mMotivRow" style="display:none;"><span><span id="mMotivLbl">Мотивац. премия:</span><span class="chk-sub" id="mMotivSub"></span></span><span id="mMotiv">+0 ₽</span></div>
+            <div class="row" id="mNoPlanRow" style="display:none;"><span>При невыполнении плана (мотивация = 0 ₽):<span class="chk-sub">Если общий план &lt;80% или V27 &lt;100% (остаётся только УКД)</span></span><span id="mNoPlan" style="font-weight:600;">0 ₽</span></div>
             <div class="row" style="margin-bottom:0;align-items:center;"><span>Итоговая прибыль ДЦ (с учётом премий):</span><span class="margin-net" id="mNet">0 ₽</span></div>
           </div>
           <div class="cbox">
@@ -292,6 +293,8 @@
         </div>
       </div>
     </div>
+
+
 
 
 
@@ -1422,7 +1425,7 @@
     function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
 
 
-                /* === БЛОК 23 === */
+                    /* === БЛОК 23 === */
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
@@ -1502,10 +1505,12 @@
 
       const mBox = document.getElementById("marginBox");
       const mMotivRow = document.getElementById("mMotivRow");
+      const mNoPlanRow = document.getElementById("mNoPlanRow");
       if (c.dealerPrice > 0 || bonusSum > 0 || subSum > 0) {
         mBox.style.display = "block";
         const baseMargin = c.dealerPrice > 0 ? (base - c.dealerPrice) : 0;
         const momentMargin = baseMargin - (disc - subSum);
+        const noPlanMargin = momentMargin + bonusSum;
         let motivBonus = 0, motivTxt = "";
         if (c.brand === "ESTEO" && c.dealerPrice > 0 && !isLeasing && !isOnline && c.rateKey) {
           const invoiceExVat = Math.max(0, c.dealerPrice - subSum) / 1.22;
@@ -1517,12 +1522,19 @@
         if (motivBonus > 0) {
           mMotivRow.style.display = "flex";
           document.getElementById("mMotivLbl").innerText = motivTxt;
-          document.getElementById("mMotivSub").innerText = "При невыполнении плана (общий <80% или V27 <100%) — 0 ₽";
+          document.getElementById("mMotivSub").innerText = "Нужны оба порога: общий ≥80% И V27 ≥100%";
           document.getElementById("mMotiv").innerText = "+" + fmt(motivBonus);
+          if (mNoPlanRow) {
+            mNoPlanRow.style.display = "flex";
+            const npEl = document.getElementById("mNoPlan");
+            npEl.innerText = c.dealerPrice > 0 ? `${fmt(noPlanMargin)} (${base > 0 ? (noPlanMargin / base * 100).toFixed(2) : 0}%)` : fmt(noPlanMargin);
+            npEl.style.color = (c.dealerPrice > 0 && noPlanMargin < 0) ? "var(--err)" : "var(--acc)";
+          }
         } else {
           mMotivRow.style.display = "none";
+          if (mNoPlanRow) mNoPlanRow.style.display = "none";
         }
-        const netMargin = momentMargin + bonusSum + motivBonus;
+        const netMargin = noPlanMargin + motivBonus;
         document.getElementById("mBase").innerText = c.dealerPrice > 0 ? `${fmt(c.dealerPrice)} / ${fmt(baseMargin)}` : "нет закупа в прайсе";
         const mMomEl = document.getElementById("mMoment");
         mMomEl.innerText = c.dealerPrice > 0 ? fmt(momentMargin) : fmt(-(disc - subSum));
