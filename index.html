@@ -2019,12 +2019,12 @@
       { title: "Evolute · i-SPACE", url: "prices/new-i-space-pricelist.pdf" },
       { title: "Evolute · i-SPACE 4x4", url: "prices/i-space-4x4-pricelist.pdf" }
     ];
-       /* === БЛОК 32Б из 32 === */
+           /* === БЛОК 32Б из 32 === */
     let pdfPagesCache = [], pdfCurUrl = "", pdfJsReady = null, pdfLoading = false;
     function loadPdfJs() {
       if (window.pdfjsLib) return Promise.resolve();
       if (pdfJsReady) return pdfJsReady;
-      const cdn = "https://" + "https://cloudflare.com";
+      const cdn = "https://cdnjs." + "https://cloudflare.com";
       pdfJsReady = new Promise((res, rej) => {
         const s = document.createElement("script");
         s.src = cdn + "pdf.min.js";
@@ -2154,5 +2154,6 @@
   </script>
 </body>
 </html>
+
 
 
