@@ -1426,7 +1426,7 @@
     function syncRateFromInp() { selectedBank = ""; noDirectMode = true; document.getElementById("rate").value = Math.min(30, Math.max(0.01, +document.getElementById("rateInput").value || 0.01)); calc(); }
 
 
-                        /* === БЛОК 23 === */
+                            /* === БЛОК 23 === */
     function calc() {
       const c = CARS[+document.getElementById("car").value];
       const base = c.price, dop = +document.getElementById("dop").value || 0, credProd = +document.getElementById("credProd").value || 0, dealerDisc = +document.getElementById("dealerDisc").value || 0;
@@ -1437,8 +1437,10 @@
       const rawOffers = getBankOffers(c.rateKey, approxPct, term, base);
       const isLeasing = document.getElementById("d_leasing").checked;
       const isOnline = document.getElementById("d_online").checked;
+      const isCash = document.getElementById("d_cash").checked;
       const blockDirectByCred = document.getElementById("d_cred").checked && !c.credWithDirect;
-      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !isLeasing && !isOnline && !document.getElementById("d_cash").checked && !blockDirectByCred);
+      const hideDirects = isLeasing || isOnline || isCash || blockDirectByCred;
+      const isDirectActive = Boolean(rawOffers.length && !noDirectMode && !hideDirects);
 
       const curTiComp = (isDirectActive && c.tiFinComp !== undefined) ? c.tiFinComp : (c.tiComp || 0);
       setOffer("ti", c.ti || 0, curTiComp);
@@ -1463,7 +1465,7 @@
 
       const loan = Math.max(0, total - pvRub + credProd);
       const offers = getBankOffers(c.rateKey, pvPct, term, loan);
-      if (offers.length && !noDirectMode && !isLeasing && !isOnline && !document.getElementById("d_cash").checked && !blockDirectByCred) {
+      if (offers.length && !noDirectMode && !hideDirects) {
         const cur = selectedBank ? offers.find(o => o.bank === selectedBank) : offers[0];
         if (cur) {
           selectedBank = cur.bank;
@@ -1476,7 +1478,7 @@
 
       const rate = Math.max(0.01, +document.getElementById("rateInput").value || 0.01);
       const pay = calcMonthly(loan, rate, term);
-      const modeTag = isLeasing ? " · Лизинг (юрлица)" : (isOnline ? " · Онлайн (СберАвто)" : (selectedBank ? ` · ${selectedBank}` : (document.getElementById("d_cash").checked ? " · Наличные / обычный кредит" : "")));
+      const modeTag = isLeasing ? " · Лизинг (юрлица)" : (isOnline ? " · Онлайн (СберАвто)" : (selectedBank ? ` · ${selectedBank}` : (isCash ? " · Наличные / обычный кредит" : "")));
       document.getElementById("pvLbl").innerText = pvPct + "%";
       document.getElementById("termLbl").innerText = term + " мес.";
       document.getElementById("rBase").innerText = fmt(base);
@@ -1558,7 +1560,7 @@
 
       const bBox = document.getElementById("banksBox");
       const bList = document.getElementById("banksList");
-      if (offers.length && !isLeasing && !isOnline) {
+      if (offers.length && !hideDirects) {
         bBox.style.display = "block";
         bList.innerHTML = offers.map((o, i) => {
           const safeBank = o.bank.replace(/'/g, "\\'");
